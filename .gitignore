@@ -1,0 +1,10 @@
+# local / editor
+.vscode/
+.idea/
+*.tmp
+Thumbs.db
+Desktop.ini
+
+# python / node caches (if helper scripts are added later)
+__pycache__/
+node_modules/
