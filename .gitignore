@@ -8,3 +8,6 @@ Desktop.ini
 # python / node caches (if helper scripts are added later)
 __pycache__/
 node_modules/
+
+# local diagnostic dump (not a publication artifact)
+data/new-comments.txt

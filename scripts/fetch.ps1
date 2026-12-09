@@ -17,6 +17,9 @@ $i = 0
 foreach ($it in $x.rss.channel.item) {
   $i++
   $desc = [string]$it.description
+  # Notification links may carry personal unsubscribe/session material.
+  $desc = $desc -replace 'https://github\.com/notifications/[^\s"<>]+', '[notification-link-redacted]'
+  $desc = $desc -replace '(email_token=)[^&\s"<>]+', '$1[redacted]'
   $plain = [System.Net.WebUtility]::HtmlDecode($desc)
   $plain = ($plain -replace '<[^>]+>', ' ') -replace '\s+', ' '
   $issue = ''
