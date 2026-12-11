@@ -1,79 +1,46 @@
 [
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14084",
-    "工具": "待识别 #14084",
-    "分类": "待分类",
-    "介绍": " 补充一下：项目已于 12 月 10 日发布正式版，正文信息也已同步更新（90 个组件 / 0.0.12）。 ew-solid-ui@0.0.12 ：新增 8 个组件 —— Canvas （WebGL / 2D 画布，含 DPR 与像素预算、帧率上限、上下文丢失恢复）、 LoadingOverlay （遮罩 / 内联 / 进度条三形态，带失败重试）、 ControlPanel （schema 驱动的调试面板）、 RichTextEditor 与 CodeEditor （适配器",
+    "工具": "ew-solid-ui",
+    "分类": "开发与前端工程",
+    "介绍": "Solid.js 组件库，提供约 90 个组件、CSS 变量主题及 CLI 模板；本周评论提到 0.0.12 版。",
     "项目链接": "https://github.com/eveningwater/ew-solid-ui/releases/tag/v0.0.12",
     "投稿时间": "",
     "本周最后评论": "2026-12-10 17:58",
     "评论数": 1,
-    "状态": "待核验"
+    "状态": "已分类；投稿时间待核验"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14610",
-    "工具": "待识别 #14610",
-    "分类": "待分类",
-    "介绍": " 来更新一下，我们最近写了一篇小嗨的使用指南。 大家可以试着找一件平时需要反复关注的事情，把它作为一个长期目标交给小嗨，让它自己关注变化、跟进进展，有需要时再来找你。 如果你已经在用 Codex 或 OpenClaw，上手会很简单。也期待大家探索出一些有意思的用法，欢迎来交流！ https://hi-harness.github.io/zh/blog/user-guide/ ",
+    "工具": "hi harness（小嗨）",
+    "分类": "AI 与 Agent",
+    "介绍": "持续推进长期目标的 Personal Agent，可持续跟进变化并在需要时联系用户。",
     "项目链接": "https://hi-harness.github.io/zh/blog/user-guide/",
     "投稿时间": "",
     "本周最后评论": "2026-12-10 13:06",
     "评论数": 1,
-    "状态": "待核验"
+    "状态": "已分类；投稿时间待核验"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14653",
-    "工具": "待识别 #14653",
-    "分类": "待分类",
-    "介绍": " Screenshot 划词翻译： 工具栏面板： 全文翻译： 扩展选项： ",
+    "工具": "译无界（Beyond Translate）",
+    "分类": "翻译与语言",
+    "介绍": "可接入大模型的浏览器翻译扩展，主打无账号、无遥测及免营销打扰。",
     "项目链接": "",
     "投稿时间": "",
     "本周最后评论": "2026-12-10 13:37",
     "评论数": 1,
-    "状态": "待核验"
-  },
-  {
-    "Issue": "https://github.com/ruanyf/weekly/issues/14686",
-    "工具": "待识别 #14686",
-    "分类": "待分类",
-    "介绍": " ",
-    "项目链接": "",
-    "投稿时间": "",
-    "本周最后评论": "2026-12-11 12:16",
-    "评论数": 1,
-    "状态": "待核验"
+    "状态": "已分类；投稿时间待核验"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14689",
-    "工具": "待识别 #14689",
-    "分类": "待分类",
-    "介绍": " Congrats on building this! Self-hosted VDRs are a huge pain point for enterprise compliance, especially when dealing with dynamic watermarks and NDA gates. If you ever look into adding MCP tool-poisoning defenses for automated document par",
+    "工具": "Coneshare",
+    "分类": "文档与知识管理",
+    "介绍": "可自托管的文档分享与虚拟资料室工具，支持动态水印、逐页阅读统计和转发追踪。",
     "项目链接": "",
     "投稿时间": "",
     "本周最后评论": "2026-12-10 21:32",
     "评论数": 1,
-    "状态": "待核验"
-  },
-  {
-    "Issue": "https://github.com/ruanyf/weekly/issues/5965",
-    "工具": "待识别 #5965",
-    "分类": "待分类",
-    "介绍": " 大佬要是还能生成工作地址就好了 可以许愿吗 借楼回复一下，你可以顺便试试 mockaddress.com 。 地址数据源都是真实的，里面本来就收录了很多商业和工作地址。而且生成的地址支持一键验证，能直接跳转到地图看卫星实景图，一眼就能确认是住宅还是写字楼/商业地址。 你提到的单独生成“工作地址”很实用，我近期也准备把现有数据重新筛选分类一下，单独把这个功能加上。 ",
-    "项目链接": "",
-    "投稿时间": "",
-    "本周最后评论": "2026-12-11 15:19",
-    "评论数": 2,
-    "状态": "待核验"
-  },
-  {
-    "Issue": "https://github.com/ruanyf/weekly/issues/8918",
-    "工具": "拼豆生成大师",
-    "分类": "设计与内容制作",
-    "介绍": "浏览器本地将图片转换为拼豆图纸，支持品牌色卡和移动端操作。",
-    "项目链接": "https://yuepindou.com/",
-    "投稿时间": "2026-02-03 22:54",
-    "本周最后评论": "2026-12-11 16:29",
-    "评论数": 1,
-    "状态": "已核验"
+    "状态": "已分类；投稿时间待核验"
   }
 ]

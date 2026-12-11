@@ -53,3 +53,7 @@ issue	category	name	intro
 14553	AI 与 Agent	Codex Co²	面向结对开发、Bug 排查、技术答疑和任务交接的协作工具；介绍来自作者评论，投稿时间待核验。
 14399	媒体与下载	Maqam Pulse	Rust 桌面音频组件，新增 WASAPI 频谱、应用音频捕获和环境音循环导出；投稿时间待核验。
 13436	设计与内容制作	Oil Studio	屏幕录制与自动缩放工具，新增 Windows 11 版，支持本地 Whisper 按字剪辑和 CLI；投稿时间待核验。
+14084	开发与前端工程	ew-solid-ui	Solid.js 组件库，提供约 90 个组件、CSS 变量主题及 CLI 模板；本周评论提到 0.0.12 版。
+14610	AI 与 Agent	hi harness（小嗨）	持续推进长期目标的 Personal Agent，可持续跟进变化并在需要时联系用户。
+14653	翻译与语言	译无界（Beyond Translate）	可接入大模型的浏览器翻译扩展，主打无账号、无遥测及免营销打扰。
+14689	文档与知识管理	Coneshare	可自托管的文档分享与虚拟资料室工具，支持动态水印、逐页阅读统计和转发追踪。
