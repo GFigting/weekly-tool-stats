@@ -5,9 +5,13 @@
 Thumbs.db
 Desktop.ini
 
-# python / node caches (if helper scripts are added later)
+# python / node caches
 __pycache__/
 node_modules/
 
-# local diagnostic dump (not a publication artifact)
+# local diagnostic or generated intermediate files
 data/new-comments.txt
+data/enriched-urls.csv
+reports/test-*.html
+scripts/gen-report-test.ps1
+scripts/extract-urls.ps1

@@ -1,7 +1,16 @@
 $ErrorActionPreference = 'stop'
 $root = Split-Path -Parent $PSScriptRoot
+
+# ① 抓取自上次 checkpoint 以来的新评论，并合并保留历史快照
 & (Join-Path $PSScriptRoot 'fetch.ps1')
+
+# ② 刷新 GitHub Issue 元数据（有缓存则直接使用，遇到 403 rate‑limit 则跳过重试，保留上次快照）
 & (Join-Path $PSScriptRoot 'issues.ps1')
-& (Join-Path $PSScriptRoot 'export.ps1')
+
+# ③ 生成年度 HTML 报告（不再产生 CSV）
+& (Join-Path $PSScriptRoot 'gen-report.ps1')
+
+# ④ 生成带当日日期的本周动态报告（HTML）
 & (Join-Path $PSScriptRoot 'period-report.ps1')
+
 Write-Output ("DONE. reports -> {0}" -f (Join-Path $root 'reports'))
