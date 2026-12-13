@@ -1,5 +1,27 @@
 [
   {
+    "Issue": "https://github.com/ruanyf/weekly/issues/12737",
+    "工具": "Knovum",
+    "分类": "文档与知识管理",
+    "介绍": "本地知识画布汇集文档、网页和音视频，支持 AI 写作及页码、段落、时间点引用。",
+    "项目链接": "https://github.com/madebyzan/knovum/releases/tag/v0.6.0",
+    "投稿时间": "2026-10-24 16:25",
+    "本周最后评论": "2026-12-11 20:12",
+    "评论数": 1,
+    "状态": "已分类"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/13991",
+    "工具": "待识别 #13991",
+    "分类": "待分类（名称已识别）",
+    "介绍": "补充最新大版本进展（v0.6.23）： 正式上线原生 macOS 桌面端（Apple 芯片 & Intel，macOS 14.2+） ：基于 Core Audio Process Tap 免装虚拟声卡直接内录 Zoom / 腾讯会议 / 飞书 / 钉钉与麦克风，支持按住右 Option + BlackHole 2ch 实时同声传译及实时面板打字转译播报，与 Windows 功能完全对齐。 新增轻量化云端识别（Remote ASR）与混合精修 ：不想下载 240 MB+ 本机模型时，可仅下 1.8 MB Silero VAD 切 Groq / OpenAI / 硅基流动等云端识别。 新增 And",
+    "项目链接": "https://huiyi.cturing.cn/",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-12 14:00",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
     "Issue": "https://github.com/ruanyf/weekly/issues/14084",
     "工具": "ew-solid-ui",
     "分类": "开发与前端工程",
@@ -9,6 +31,17 @@
     "本周最后评论": "2026-12-10 17:58",
     "评论数": 1,
     "状态": "已分类；投稿时间待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14211",
+    "工具": "待识别 #14211",
+    "分类": "待分类（名称已识别）",
+    "介绍": "补充：项目已从 DSH 插件扩展为通用 coding agent 编排层，提供 CLI / MCP / DSH 插件三种用法，可直接接入 Codex 和 Claude Code；已发布官方 MCP Registry，Node >= 22.15，零运行时依赖。仓库名已改为 teamlead，旧链接会自动跳转。",
+    "项目链接": "",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-12 18:50",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14610",
@@ -42,5 +75,27 @@
     "本周最后评论": "2026-12-10 21:32",
     "评论数": 1,
     "状态": "已分类；投稿时间待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14746",
+    "工具": "待识别 #14746",
+    "分类": "待分类（名称已识别）",
+    "介绍": "https://github.com/user-attachments/assets/9ab29292-775a-4cdd-9328-6ecb48a6bc34",
+    "项目链接": "https://github.com/user-attachments/assets/9ab29292-775a-4cdd-9328-6ecb48a6bc34",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-11 21:51",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14786",
+    "工具": "待识别 #14786",
+    "分类": "待分类（名称已识别）",
+    "介绍": "抱歉，网络重试导致重复提交，保留信息更完整的 #14787，本条先行关闭。",
+    "项目链接": "",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-12 11:33",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
   }
 ]
