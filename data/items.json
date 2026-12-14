@@ -138,5 +138,55 @@
     "utc": "Sat, 12 Dec 2026 10:50:01 GMT",
     "links": "",
     "text": " 补充：项目已从 DSH 插件扩展为通用 coding agent 编排层，提供 CLI / MCP / DSH 插件三种用法，可直接接入 Codex 和 Claude Code；已发布官方 MCP Registry，Node >= 22.15，零运行时依赖。仓库名已改为 teamlead，旧链接会自动跳转。 "
+  },
+  {
+    "idx": 5,
+    "issue": "13191",
+    "author": "zcyoung2000",
+    "date": "2026-12-13",
+    "time": "2026-12-13 10:20",
+    "utc": "Sun, 13 Dec 2026 10:20:56 GMT",
+    "links": "",
+    "text": " 项目已停止维护并删除仓库，撤销自荐，感谢。 "
+  },
+  {
+    "idx": 4,
+    "issue": "14058",
+    "author": "karahansezer",
+    "date": "2026-12-13",
+    "time": "2026-12-13 12:53",
+    "utc": "Sun, 13 Dec 2026 12:53:02 GMT",
+    "links": "",
+    "text": " 【深圳 · 远程 · 全职】Demcore Technology — 机器人工程师（2027届 / 2026届） 公司简介 ：Demcore Technology 是一家总部位于土耳其、面向全球市场的家用小型机器人公司。 岗位 ：机器人工程师，1 人，全职，远程工作（人需在深圳） 工作内容 ：和创始人一起开发家用小型机器人，包括总线舵机驱动、STM32 固件、Python/C++ 控制程序、仿真（MuJoCo / 强化学习）和样机调试。 要求 ： 2027 届或 2026 届（本科或硕士），人在深圳 自己从零做过机器人（如 RoboMaster、Robocon、足式/轮足机器人、机械臂） 总线舵机、STM32、Python 或 C++；MuJoCo、强化学习加分 能用英语读写 待遇 ：约 7000 元/月；以后有机会随团队去海外工作。 投递方式 ：发邮件到 karahansezer1@gmail.com，附简历和一段你自己做的机器人视频。 [Shenzhen · Remote · Full-time] Demcore Technology — Robotics Engineer (class of 2027 / 2026) Demcore Technology is a home-robot company based in Turkey and working globally. We are hiring one full-time robotics engineer who lives in Shenzhen and has built robots from scratch (bus servos, STM32, Python/C++; MuJoCo / RL a plus; English reading and writing). About 7,000 RMB/month, with a chance to move abroad with the team later. Apply: email karahansezer1@gmail.com with a CV and a short video of a robot you built. "
+  },
+  {
+    "idx": 3,
+    "issue": "14873",
+    "author": "mikedillion",
+    "date": "2026-12-13",
+    "time": "2026-12-13 14:03",
+    "utc": "Sun, 13 Dec 2026 14:03:06 GMT",
+    "links": "",
+    "text": " Absolute slop. "
+  },
+  {
+    "idx": 2,
+    "issue": "8776",
+    "author": "Unlimited10Sky",
+    "date": "2026-12-13",
+    "time": "2026-12-13 14:42",
+    "utc": "Sun, 13 Dec 2026 14:42:51 GMT",
+    "links": "",
+    "text": " 牛逼 "
+  },
+  {
+    "idx": 1,
+    "issue": "13803",
+    "author": "lifan-builds",
+    "date": "2026-12-14",
+    "time": "2026-12-14 00:42",
+    "utc": "Mon, 14 Dec 2026 00:42:38 GMT",
+    "links": "",
+    "text": " 阮老师好，补一个 v1.0.1 进展，顺便把之前那张静态封面换成了两段 Mac 实屏 1× 原速录屏。 这版做了三件实在的改动。先是把启动命令精简成了一行 uvx faster-mac-use mcp ，顺手拆出 4 个独立的 MIT 技能包，Claude Code、Cursor、Codex 跑一行 npx skills add lifan-builds/faster-mac-use 就能直接接上。然后新增了 fmu headlessify 和 fmu site ，高频网页探一次就能降维成 0 标签页 CLI，关掉所有标签页照样 300ms 左右出 JSON；同一套 Chrome MV3 扩展也直接兼容了 171+ 个 OpenCLI 站点，不用再装第二个插件。 前台继续写代码、右侧后台同时操作已登录 Chrome 和原生计算器（50Hz 采样 1,260 次，鼠标偏移 0.0 px，焦点切换 0 次）： 关掉全部标签页后直接跑 fmu site 与 fmu opencli ： 不用装本地环境，页面上直接能拖时间轴对比 4 个工具的耗时和 token 消耗，也能搜索 186 个站点和原生 Mac 命令：https://clifan.com/faster-mac-use/ npx skills add lifan-builds/faster-mac-use uvx faster-mac-use mcp fmu opencli hackernews top --limit 5 "
   }
 ]
