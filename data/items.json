@@ -188,5 +188,75 @@
     "utc": "Mon, 14 Dec 2026 00:42:38 GMT",
     "links": "",
     "text": " 阮老师好，补一个 v1.0.1 进展，顺便把之前那张静态封面换成了两段 Mac 实屏 1× 原速录屏。 这版做了三件实在的改动。先是把启动命令精简成了一行 uvx faster-mac-use mcp ，顺手拆出 4 个独立的 MIT 技能包，Claude Code、Cursor、Codex 跑一行 npx skills add lifan-builds/faster-mac-use 就能直接接上。然后新增了 fmu headlessify 和 fmu site ，高频网页探一次就能降维成 0 标签页 CLI，关掉所有标签页照样 300ms 左右出 JSON；同一套 Chrome MV3 扩展也直接兼容了 171+ 个 OpenCLI 站点，不用再装第二个插件。 前台继续写代码、右侧后台同时操作已登录 Chrome 和原生计算器（50Hz 采样 1,260 次，鼠标偏移 0.0 px，焦点切换 0 次）： 关掉全部标签页后直接跑 fmu site 与 fmu opencli ： 不用装本地环境，页面上直接能拖时间轴对比 4 个工具的耗时和 token 消耗，也能搜索 186 个站点和原生 Mac 命令：https://clifan.com/faster-mac-use/ npx skills add lifan-builds/faster-mac-use uvx faster-mac-use mcp fmu opencli hackernews top --limit 5 "
+  },
+  {
+    "idx": 7,
+    "issue": "14820",
+    "author": "HansRove",
+    "date": "2026-12-14",
+    "time": "2026-12-14 05:59",
+    "utc": "Mon, 14 Dec 2026 05:59:47 GMT",
+    "links": "",
+    "text": " 要是能AI还原高清就更好了 "
+  },
+  {
+    "idx": 6,
+    "issue": "14928",
+    "author": "Edifier-Ai",
+    "date": "2026-12-14",
+    "time": "2026-12-14 06:15",
+    "utc": "Mon, 14 Dec 2026 06:15:28 GMT",
+    "links": "",
+    "text": " 补充更新：项目仓库已按 MIT 协议正式公开源码，欢迎查阅或自部署：https://github.com/Edifier-Ai/EasyResume （当前版本 v0.4.0，新增本地 PDF 文字层 ATS 检测、简历七维体检打分、JD 关键词匹配、纯前端证件照换底 5 个独立工具页与 30 份岗位简历范文）。 "
+  },
+  {
+    "idx": 5,
+    "issue": "14647",
+    "author": "Harrison-Yuan",
+    "date": "2026-12-14",
+    "time": "2026-12-14 09:50",
+    "utc": "Mon, 14 Dec 2026 09:50:23 GMT",
+    "links": "",
+    "text": " 大家好，我是墨鱼书 Cuttlebook 的开发者，做了一个面向长篇小说写作的网页工作台，想自荐给周刊。 它把章节正文、故事线卡片、人物和笔记放在一起，支持中文和英文界面。AI 助手可以通过工具整理卡片或修改段落；作者需要检查结果，再决定保留哪些改动。章节历史支持对比和恢复。 我关注的问题是：正文里人物的决定改了，大纲或后续章节却还保留旧版本。项目提供一份虚构的五章练习，演示从正文整理卡片、改稿后复查关联条目以及查看历史。卡片的待更新状态只是复查提示，不代表全书矛盾已自动解决。 官网：https://cuttlebook.com/?lang=zh-CN 五章练习和样本下载：https://cuttlebook.com/guide?doc=novel-timeline-five-chapters&lang=zh-CN 免费大纲模板（Markdown／TXT）：https://cuttlebook.com/guide?doc=novel-outline-template&lang=zh-CN 工作台需要登录，有免费额度和付费订阅，书籍额度与 AI 使用次数分别计算；公开教程和模板无需登录。支持 EPUB、DOCX、TXT 导入，以及 EPUB、DOCX 导出。第一次试用请使用独立练习书或备份副本，导入确认后会替换当前作品内容。 下面是虚构样本的时间线截图，来自本地示例，不是客户书稿或实际 AI 执行录像： 希望听听已有稿件的作者在改稿后如何找到需要复查的大纲条目，也欢迎指出卡片状态与下一步操作是否清楚。 同样项目官网 https://novel.cosvast.com ， github：https://github.com/Harrison-Yuan/NovelAI 可以交流下 "
+  },
+  {
+    "idx": 4,
+    "issue": "14701",
+    "author": "Peteroooooooo",
+    "date": "2026-12-14",
+    "time": "2026-12-14 09:54",
+    "utc": "Mon, 14 Dec 2026 09:54:54 GMT",
+    "links": "",
+    "text": " 已同步更新主楼（v1.3.2）：补齐了 macOS / Linux（桌面版 + 无头服务版）/ iOS 测试版，以及五端双向文件与文本传输。 "
+  },
+  {
+    "idx": 3,
+    "issue": "14429",
+    "author": "cp3hxc",
+    "date": "2026-12-14",
+    "time": "2026-12-14 11:44",
+    "utc": "Mon, 14 Dec 2026 11:44:37 GMT",
+    "links": "https://github.com/Hithink-Tech-Org/ThsFund-Skill/releases/tag/v0.3.0",
+    "text": " 补充项目近期更新进展（供周刊编辑评估参考）： 版本更新至 v0.3.0 ：新增中文/英文终端演示动图，方便读者直观了解交互流程： 默认纯只读持仓体检 ：无需触发真实下单，即可让 AI 自动核对每笔持仓的 FIFO 持有天数、标红 1.5% 惩罚性赎回费雷区并穿透重仓集中度；走同花顺钱包申购大部分场外基金享 0 折免申购费，真实交易环节强制人工二次确认与单笔限额护栏。 社区反馈 ：目前仓库 62 Stars，已被 VoltAgent/claude-code-skills 、 thuquant/awesome-quant 、 hashgraph-online/awesome-ai-plugins 等开源榜单收录。 "
+  },
+  {
+    "idx": 2,
+    "issue": "14034",
+    "author": "ry12233",
+    "date": "2026-12-14",
+    "time": "2026-12-14 13:31",
+    "utc": "Mon, 14 Dec 2026 13:31:22 GMT",
+    "links": "",
+    "text": " 补充一下项目近期的新版进展（原帖里提到的 /methodology 已整合升级到全站监测页）： 近期在原有兼容检查的基础上，补齐了面向 30 家在营第三方 AI API 中转站的持续监测与横向对比，主要包含三块公开数据： 稳定性与延迟 ：按 GPT / Claude / Gemini / DeepSeek 拆分的近 72 小时真实调用通过率、首字延迟（TTFT）与缓存观测记录； 公开分组比价 ：汇总 4,000+ 条公开模型与缓存报价，区分「已连续实测」与「仅价目表上架」； 9 题同题实测 ：结合 QuickJS 代码边界用例、常识题和 SVG 画图题，近期补测了 14 家 gpt-6.3-astra 与 7 家 claude-opus-5-5 的同题对比。 全站免费免登录查看，不含邀请码或返佣链接： 综合总览：https://zhongzhuancha.com/transit GPT 稳定性 / 速度 / 9 题对比三榜：https://zhongzhuancha.com/transit/gpt 附上新版三榜实测页面截图： "
+  },
+  {
+    "idx": 1,
+    "issue": "14884",
+    "author": "LeiEdward",
+    "date": "2026-12-14",
+    "time": "2026-12-14 22:30",
+    "utc": "Mon, 14 Dec 2026 22:30:35 GMT",
+    "links": "",
+    "text": " 补充项目最新进展（2026-12-15）： 我们把核心目标聚焦在「不靠运营商、没有网络也能打电话」。在开源实验室之外，端侧引擎与移动端已完成三项里程碑： 29.61 MB 纯 C++17 端侧引擎（UltraLow Lite） ：零 Python 依赖，Apple M4 纯 CPU 处理 320 ms 语音中位数 34.84 ms（9.2 倍实时），60 秒流式内存稳定在 152.84 MB，24 kHz 未见说话人频谱清晰度追平 385 MB 原版。 2.88 kbps 端到端加密 UDP 通话 ：集成 X25519 4-DH 双向认证、60 位离线安全码与 ChaCha20-Poly1305 AEAD，实测在 23.5% 突发丢包下找回 7/8 丢失封包，双向流量每小时不足 3 MB（100 MB 约可通话 35 小时）。 iOS 实机 App 已提交审查 ：UltraLow Call iOS v1.0（68 MB 原生包）已送交 Apple App Review，支持免 SIM 卡、免网络的点对点 Wi-Fi／蓝牙近距加密对讲（30–100 米），以及跨网弱网盲转发加密通话（跨太平洋实测往返 149.5 ms）。 未见说话人的 24 kHz 真实中英文人声（AISHELL-3 / LibriTTS-R）与 23.5% 突发丢包加密 UDP 实测音频已更新至在线试听页：https://leiedward.github.io/ultralow-voice-lab/#sdk-bench "
   }
 ]
