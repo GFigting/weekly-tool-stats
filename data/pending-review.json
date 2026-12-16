@@ -1,5 +1,16 @@
 [
   {
+    "Issue": "https://github.com/ruanyf/weekly/issues/12842",
+    "工具": "待识别 #12842",
+    "分类": "待核验（身份未识别）",
+    "介绍": "补充一下项目最新大版本 v0.15.0 的关键进展（距离提交时的 v0.8.3 已迭代了 7 个大版本，产品定位也更清晰为面向 AI Agent 的单二进制 信息引擎 ）： Release（五平台单二进制预编译包） ：https://github.com/yinnho/diting/releases/tag/v0.15.0 多 Isolate 可抢占 Web Workers ：每个 new Worker() 惰性拉起独立 OS 线程 + 快照恢复 v8::Isolate （静态与无 Worker 页面零额外线程， /health 冷启动整进程 RSS 23.38 MB ，空载 CPU 0.00",
+    "项目链接": "https://github.com/yinnho/diting/releases/tag/v0.15.0",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-16 08:58",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
     "Issue": "https://github.com/ruanyf/weekly/issues/13803",
     "工具": "待识别 #13803",
     "分类": "待核验（身份未识别）",
@@ -18,6 +29,17 @@
     "项目链接": "https://zhongzhuancha.com/transit",
     "投稿时间": "",
     "本周最后评论": "2026-12-14 21:31",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14242",
+    "工具": "待识别 #14242",
+    "分类": "待核验（身份未识别）",
+    "介绍": "更新一下项目信息：下载页已换到自有域名 https://sena.douqu.online/ ，定位一句话：解决「AI 理解人类话语的最后一公里」——任意文本框按 ⌥E，粗糙草稿原地改写成结构化提示词。现行稳定版 v2.3.0，零配置免费中转 100 次/月或自带 Key，开源 Apache-2.0。源码 https://github.com/tomato-hug/sena-prompt-pet 。我是作者本人，感谢考虑。",
+    "项目链接": "https://sena.douqu.online/",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-15 19:59",
     "评论数": 1,
     "状态": "Issue 元数据待核验"
   },
@@ -66,6 +88,17 @@
     "状态": "Issue 元数据待核验"
   },
   {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14826",
+    "工具": "待识别 #14826",
+    "分类": "待核验（身份未识别）",
+    "介绍": "补充 v2.0 升级进展：仓库现已覆盖 50 大稀缺场景中英双语放号规律百科 ，并从原有 4 个扩展至 7 个零依赖 Node.js 18+ 直查 CLI （新增 CISA KEV 零日漏洞清单、硅谷 AI/科技厂 Greenhouse/Ashby 官方直招板、Shadeform+Akash 云端 AI GPU 实时底价 3 个工具），5 份 MIT 数据集与直连官方公开源的每日自动快照均已跑通；正文链接亦已清理为无参数直达页。",
+    "项目链接": "",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-15 15:56",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
     "Issue": "https://github.com/ruanyf/weekly/issues/14884",
     "工具": "待识别 #14884",
     "分类": "待核验（身份未识别）",
@@ -84,6 +117,17 @@
     "项目链接": "https://github.com/Edifier-Ai/EasyResume",
     "投稿时间": "",
     "本周最后评论": "2026-12-14 14:15",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/15028",
+    "工具": "待识别 #15028",
+    "分类": "待核验（身份未识别）",
+    "介绍": "MailCode 的思路非常清晰，把邮箱做成 CLI agent 的异步控制台，线程续聊和 git diff 卡片都很实用。 如果你后续想把这个能力接到更通用的邮件工作流里（比如让 agent 去搜索旧邮件、写回复、查日程、发件人记忆），GigaMail 是一个本地 MCP 桥接，支持 Microsoft 365 / Gmail IMAP / Aruba，默认 semi 模式需要人站在循环外审批 send 参数。不过它没有内置多引擎路由或持久化 CLI session 管理，这些更适合 MailCode 自己保留。 I'm the developer https://github.com/ad",
+    "项目链接": "https://github.com/adecubed/gigamail",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-15 19:28",
     "评论数": 1,
     "状态": "Issue 元数据待核验"
   }
