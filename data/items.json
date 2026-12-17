@@ -308,5 +308,45 @@
     "utc": "Wed, 16 Dec 2026 00:58:28 GMT",
     "links": "",
     "text": " 补充一下项目最新大版本 v0.15.0 的关键进展（距离提交时的 v0.8.3 已迭代了 7 个大版本，产品定位也更清晰为面向 AI Agent 的单二进制 信息引擎 ）： Release（五平台单二进制预编译包） ：https://github.com/yinnho/diting/releases/tag/v0.15.0 多 Isolate 可抢占 Web Workers ：每个 new Worker() 惰性拉起独立 OS 线程 + 快照恢复 v8::Isolate （静态与无 Worker 页面零额外线程， /health 冷启动整进程 RSS 23.38 MB ，空载 CPU 0.00% ），支持 ≤ 5 ms 抢占式 terminate() 。 原生 WebMCP 默认开启 & Agent 降本实测 ：支持声明式 HTML 零 JS 工具发现 + 标准 MCP JSON-RPC 2.0 stdio 桥接；仓内 5 秒可复现的 10 项多步 Agent 任务基准（ bench/agent-e2e/ ）较传统「CDP 截图 + DOM 循环」减少 92.0% 上下文 Token （1,517 vs 18,907），延迟快 1.95×；WebMCP 实战 Demo 从 14 轮 3 截图压至 3 轮 0 截图（-86.8% Token） 。 官方上游 WPT 公开可复现成绩单 ：在未修改的官方 web-platform-tests 47 个 Tier-A 核心套件（10,167 条可执行用例）单次无剔除实测通过 7,359 / 10,167（72.38%） 、子断言 97.77% （47 套件完整明细与复现命令：https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md ）；18 套件核心基线 867 / 870（99.66%） 追平真实 Chrome 157 上限；CDP 冒烟可运行组 62 / 62（100%） ，Playwright（含 new_context() ）可零 Chromium 直连。 能力与安全拓展 ：聚合搜索扩展至 7 类 21 个原生引擎 （含中文互联网），并完成了 65 轮 全引擎安全与防 OOM/栈溢出/SSRF 加固。 "
+  },
+  {
+    "idx": 4,
+    "issue": "15053",
+    "author": "cp3hxc",
+    "date": "2026-12-16",
+    "time": "2026-12-16 03:31",
+    "utc": "Wed, 16 Dec 2026 03:31:10 GMT",
+    "links": "https://github.com/Hithink-Tech-Org/ThsFund-Skill",
+    "text": " 补充一个最新进展： daily-100-fund 已正式被同花顺官方开源仓库 Hithink-Tech-Org/ThsFund-Skill 收录进 README「社区实战参考」（原仓库同步移除了此前的静态模拟案例）。在线实盘看板 https://cp3hxc.github.io/daily-100-fund/ 持续公开运行，默认零依赖纯只读演练，方便读者直接对照源码体验。 "
+  },
+  {
+    "idx": 3,
+    "issue": "9010",
+    "author": "yy63070405-jpg",
+    "date": "2026-12-16",
+    "time": "2026-12-16 08:34",
+    "utc": "Wed, 16 Dec 2026 08:34:24 GMT",
+    "links": "",
+    "text": " 2分钟的爱情故事提示词 "
+  },
+  {
+    "idx": 2,
+    "issue": "14610",
+    "author": "GenerousMan",
+    "date": "2026-12-16",
+    "time": "2026-12-16 13:20",
+    "utc": "Wed, 16 Dec 2026 13:20:44 GMT",
+    "links": "",
+    "text": " 来更新一下之前提到的多端和 Harness 接入进展。感谢这段时间参与开发的 38 位贡献者！ v1.2.0 支持从手机、浏览器连接同一个 Runtime，任务仍在原电脑运行。不同 Harness 之间的上下文也可以迁移了，同一段对话可以从 Codex 切换到 Claude Code，下一轮接着做，不用重新交代背景。 https://github.com/hi-harness/hi-harness/releases/tag/v1.2.0 "
+  },
+  {
+    "idx": 1,
+    "issue": "11679",
+    "author": "djdavidhung",
+    "date": "2026-12-17",
+    "time": "2026-12-17 01:00",
+    "utc": "Thu, 17 Dec 2026 01:00:15 GMT",
+    "links": "",
+    "text": " 你好，有兴趣更加深入了解你跟单的产品，方便请联系我的WX：lovedahouse，谢谢。 "
   }
 ]

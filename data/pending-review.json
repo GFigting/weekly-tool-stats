@@ -1,5 +1,16 @@
 [
   {
+    "Issue": "https://github.com/ruanyf/weekly/issues/11679",
+    "工具": "待识别 #11679",
+    "分类": "待核验（身份未识别）",
+    "介绍": "你好，有兴趣更加深入了解你跟单的产品，方便请联系我的WX：lovedahouse，谢谢。",
+    "项目链接": "",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-17 09:00",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
     "Issue": "https://github.com/ruanyf/weekly/issues/12842",
     "工具": "待识别 #12842",
     "分类": "待核验（身份未识别）",
@@ -53,6 +64,17 @@
     "本周最后评论": "2026-12-14 19:44",
     "评论数": 1,
     "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14610",
+    "工具": "hi harness（小嗨）",
+    "分类": "AI 与 Agent",
+    "介绍": "持续推进长期目标的 Personal Agent，可持续跟进变化并在需要时联系用户。",
+    "项目链接": "https://github.com/hi-harness/hi-harness/releases/tag/v1.2.0",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-16 21:20",
+    "评论数": 1,
+    "状态": "已分类；投稿时间待核验"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14647",
@@ -128,6 +150,28 @@
     "项目链接": "https://github.com/adecubed/gigamail",
     "投稿时间": "",
     "本周最后评论": "2026-12-15 19:28",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/15053",
+    "工具": "待识别 #15053",
+    "分类": "待核验（身份未识别）",
+    "介绍": "补充一个最新进展： daily-100-fund 已正式被同花顺官方开源仓库 Hithink-Tech-Org/ThsFund-Skill 收录进 README「社区实战参考」（原仓库同步移除了此前的静态模拟案例）。在线实盘看板 https://cp3hxc.github.io/daily-100-fund/ 持续公开运行，默认零依赖纯只读演练，方便读者直接对照源码体验。",
+    "项目链接": "https://cp3hxc.github.io/daily-100-fund/",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-16 11:31",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/9010",
+    "工具": "待识别 #9010",
+    "分类": "待核验（身份未识别）",
+    "介绍": "2分钟的爱情故事提示词",
+    "项目链接": "",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-16 16:34",
     "评论数": 1,
     "状态": "Issue 元数据待核验"
   }
