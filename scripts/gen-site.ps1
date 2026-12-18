@@ -153,7 +153,8 @@ AddLine '<html lang="zh-CN"><head><meta charset="utf-8">'
 AddLine '<meta name="viewport" content="width=device-width,initial-scale=1">'
 AddLine '<meta name="theme-color" content="#f8fafc">'
 AddLine "<title>周刊工具统计 · ruanyf/weekly</title>"
-AddLine '<link rel="stylesheet" href="site.css">'
+$cssVersion = [datetimeoffset]::Now.ToUnixTimeSeconds()
+AddLine "<link rel=`"stylesheet`" href=`"site.css?v=$cssVersion`">"
 AddLine '<link rel="alternate" type="application/rss+xml" title="周刊工具统计 RSS" href="feed.xml">'
 AddLine '</head><body>'
 AddLine '<a class="skip-link" href="#directory">跳转到工具目录</a>'
@@ -165,7 +166,7 @@ AddLine '</div></header><div class="wrap">'
 
 # 概览卡片
 AddLine '<div class="cards">'
-AddLine "<div class='card'><div class='num'>$($catRows.Count)</div><div class='lab'>已收录工具项目</div></div>"
+AddLine "<div class='card'><div class='num'>$($catRows.Count)</div><div class='lab'>目录收录项目（含待核验）</div></div>"
 AddLine "<div class='card'><div class='num'>$($catGroups.Count)</div><div class='lab'>分类数</div></div>"
 AddLine "<div class='card'><div class='num'>$($items.Count)</div><div class='lab'>RSS 评论快照</div></div>"
 if ($latest) {
@@ -208,7 +209,7 @@ if ($dailyMeta.Count) {
 
 # 年度工具目录
 AddLine '<h2>年度工具目录（人工整理）</h2>'
-AddLine '<p class="muted">以下为已核实并归类的工具项目目录，按分类分组；介绍与类别需以对应 Issue 正文为准。</p>'
+AddLine '<p class="muted">人工整理的项目目录，按分类分组；目录含有待核验条目，介绍与类别以对应 Issue 正文为准。</p>'
 $categoryNames = @('全部') + @($catGroups | ForEach-Object { $_.Name })
 AddLine '<div class="directory-tools" role="search"><div class="search-row">'
 AddLine '<input id="tool-search" type="search" placeholder="搜索工具、介绍或 Issue 号…" aria-label="搜索工具目录" autocomplete="off">'
