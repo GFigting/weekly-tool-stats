@@ -1,4 +1,14 @@
 {
-  "fetchedCount": 7,
-  "lastFetchedUtc": "2026-12-18T09:11:55.9479643+08:00"
+  "lastSyncAtUtc": "2026-12-18T03:01:25.1255293+00:00",
+  "lastFetchedUtc": "2026-12-18T03:01:25.1255293+00:00",
+  "lastRunStartedUtc": "2026-12-18T03:01:25.1255293+00:00",
+  "lastRunCompletedUtc": "2026-12-18T03:01:27.0194177+00:00",
+  "windowFromUtc": "2026-12-18T01:11:55.0000000+00:00",
+  "windowToUtc": "2026-12-18T03:01:25.1255293+00:00",
+  "fetchedCount": 1,
+  "totalComments": 43,
+  "feedItemCount": 100,
+  "feedOldestUtc": "2026-11-29T07:39:16.0000000+00:00",
+  "feedNewestUtc": "2026-12-18T02:30:35.0000000+00:00",
+  "coverageGap": false
 }

@@ -6,18 +6,21 @@
 
 - 数据源：`http://127.0.0.1:1200/github/comments/ruanyf/weekly`
 - RSS 只返回**最近 100 条评论**，`limit` / `offset` 参数无效，因此报告是**评论快照**，不是全年全量。
-- **当前快照覆盖**：`2026-11-22 23:26` 至 `2026-12-10 11:39`（北京时间）。
+- 当前快照覆盖时间随每日同步更新，以 `reports/YYYY-MM-DD-tools.html` 中的 RSS 快照覆盖区间为准；最新成功同步的上下界记录在 `data/run-log.json`。
 - `data/catalog.tsv` 是人工整理的项目目录，一列一个项目：`issue / category / name / intro`。同一项目的重复 Issue 在 `gen-report.ps1` 中按别名合并。
 - `data/items.json` 是 RSS 评论快照；`data/issues.json` 是 GitHub Issue 元数据快照。
 - 时间统一为北京时间 `Asia/Shanghai`（UTC+8）；「投稿时间」取 Issue 创建时间，非软件首发时间。
-- **每日运行只抓“昨日 +  previously‑missed”**（见 `data/run‑log.json` 里的 `lastFetchedUtc`）。
+- 每次运行先固定同步上界，再抓取 `(上次成功同步时间, 本次同步上界]`；边界使用 RSS 发布时间（UTC）比较，避免脚本运行期间到达的新评论被提前越过。
+- `data/run-log.json` 记录 `lastSyncAtUtc`、`windowFromUtc`、`windowToUtc`、本次新增条数、RSS 窗口覆盖范围和完成时间。迁移旧日志时兼容读取 `lastFetchedUtc`；首跑回溯 30 天。
+- 快照文件成功落盘后才推进同步检查点；RSS/解析/快照写入失败时检查点保持不变，下次运行重试相同区间。RSS 评论按 Issue、发布时间、作者去重，重复区间可安全重跑。
+- RSSHub 目前只返回最新 100 条评论。若最早返回评论晚于上次检查点，日志与周报标记 `coverageGap`；快照会收录可取得的评论并继续推进检查点，避免重复卡在同一窗口。此时来源本身的 100 条上限可能导致区间历史遗漏。
 - 排除招聘帖、周刊勘误、撤回项与跨年旧帖；作者声称的性能/隐私特性未经独立验证。
 
 ## 运行结果
 
 - `reports/YYYY‑MM‑DD-tools.html`：分类统计表 + 逐项介绍（含「项目链接」列）。
 - `data/enriched-urls.csv`：100 条评论的首次 URL 提取结果（中间产物，不作为最终交付品）。
-- `data/run-log.json`：上次抓取时间与本次抓取条目数，供次日 `fetch.ps1` 判定「只抓新评论」。
+- `data/run-log.json`：上次成功同步检查点、每次同步窗口上下界、计数与 RSS 覆盖状态。
 
 ## 用法
 
@@ -35,12 +38,12 @@
 
 已注册系统定时任务「统计每周周刊工具情况」，每日 09:00（北京时间）在独立会话执行，操作目录为本仓库。
 
-每次生成年度 HTML `reports/YYYY-tools.html` 和当日周报 `reports/YYYY-MM-DD-tools.html`。当日周报统计本周（周一零时至运行时间）的工具评论线索，读取 Issue 标题/正文和评论，将已识别工具归类并附项目相关链接；缺少证据的记录标注待核验。评论数不等同于新工具数。RSS 最新 100 条窗口之外的数据可能遗漏；`data/items.json` 会累积已抓取评论，避免滚动窗口覆盖旧条目。GitHub 元数据限流时保留缓存并在报告中注明。
+每次生成年度 HTML `reports/YYYY-tools.html` 和当日周报 `reports/YYYY-MM-DD-tools.html`。当日周报统计本周（周一零时至运行时间）的工具评论线索，读取 Issue 标题/正文和评论，将已识别工具归类并附项目相关链接；缺少证据的记录标注待核验。评论数不等同于新工具数。`data/items.json` 累积已抓取评论，`data/run-log.json` 保存同步窗口与成功检查点。RSS 最新 100 条窗口之外的数据可能遗漏；报告会注明同步窗口和覆盖缺口。GitHub 元数据限流时保留缓存并在报告中注明。
 
 ## GitHub Pages 部署
 
 - 站点由 `scripts/gen-site.ps1` 从 `data/` 快照与 `reports/` 历史周报生成到 `docs/`（纯静态，含 `.nojekyll`）。
 - 仓库需开启 Pages：**Settings → Pages → Source** 选「Deploy from a branch」→ 分支 `main` / 目录 `/docs`。
 - 访问地址：`https://GFigting.github.io/weekly-tool-stats/`。
-- RSS 订阅：`https://GFigting.github.io/weekly-tool-stats/feed.xml`（每期周报一个条目，含摘要与发布时间，RFC822）。
+- RSS 订阅：`https://GFigting.github.io/weekly-tool-stats/feed.xml`（每期周报一个条目，摘要含评论/线索数、分类分布和同步窗口；`content:encoded` 内含完整 HTML 周报，含项目介绍、Issue 与项目链接、状态及数据口径；发布时间使用 RFC822）。
 - 数据源（`127.0.0.1:1200` 的 RSSHub）仅在本地可用，因此抓取在本地完成后推送；`run-all.ps1` 已包含站点生成步骤，推送 `docs/` 后 Pages 自动发布。

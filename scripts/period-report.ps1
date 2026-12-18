@@ -44,14 +44,19 @@ $rows = @(foreach ($g in $groups) {
 $pending = @($rows | Where-Object { $_.状态 -notlike '已分类*' })
 $unverified = @($rows | Where-Object { $_.状态 -eq 'Issue 元数据待核验' })
 $refresh = Get-Content -Raw "$root/data/refresh-status.json" | ConvertFrom-Json
+$sync = Get-Content -Raw "$root/data/run-log.json" | ConvertFrom-Json
 $refreshNote = if ($refresh.rateLimited) { "GitHub Issue 接口限流；使用缓存 $($refresh.cached) 条，新增投稿时间待补核。" } else { "本次刷新 $($refresh.fetched) 条 Issue 元数据，缓存 $($refresh.cached) 条。" }
+$syncFrom = if ($sync.windowFromUtc) { ([datetimeoffset]$sync.windowFromUtc).ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss') } else { '未记录' }
+$syncTo = if ($sync.windowToUtc) { ([datetimeoffset]$sync.windowToUtc).ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss') } else { '未记录' }
+$syncNote = "同步窗口：$syncFrom 至 $syncTo（北京时间，左开右闭）；本次新增评论 $($sync.fetchedCount) 条。"
+if ($sync.coverageGap) { $syncNote += ' RSS 最近 100 条窗口未覆盖完整检查点，存在历史遗漏线索。' }
 $dates = @($items | ForEach-Object { [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture) } | Sort-Object)
 $groupsByCategory = $rows | Group-Object 分类 | Sort-Object Count -Descending
 $esc = { param($v) [System.Net.WebUtility]::HtmlEncode([string]$v) }
 $lines = @('<!doctype html>','<html lang="zh-CN"><head><meta charset="utf-8">',"<meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>$stamp 周刊工具统计</title>",'')
 $lines += '<style>body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:1200px;margin:32px auto;padding:0 18px;color:#202124}h1{font-size:30px}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{border:1px solid #d9dee7;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f3f6fa}a{color:#1769aa;overflow-wrap:anywhere}.muted{color:#596579}.pill{white-space:nowrap}</style></head><body>'
 $lines += "<h1>$stamp 周刊工具统计</h1><p class=""muted"">本周区间：$($start.ToString('yyyy-MM-dd HH:mm')) 至 $($now.ToString('yyyy-MM-dd HH:mm'))（北京时间 UTC+8）</p>"
-$lines += "<ul><li>本周 RSS 评论：$($week.Count) 条；工具项目及待核验线索：$($rows.Count) 项。</li><li>已知工具（已分类）：$(@($rows | Where-Object { $_.状态 -like '已分类*' }).Count) 项；名称已识别待分类：$(@($rows | Where-Object { $_.状态 -like '*分类待复核*' }).Count) 项；元数据/身份待核验：$($unverified.Count) 项；待核验线索合计：$($pending.Count) 项。</li><li>RSS 快照：$($items.Count) 条，覆盖 $($dates[0].ToOffset($zone).ToString('yyyy-MM-dd HH:mm')) 至 $($dates[-1].ToOffset($zone).ToString('yyyy-MM-dd HH:mm'))。</li><li>$refreshNote</li><li>RSS 仅提供最近 100 条评论；评论数不等于新增工具数，线索数量不等同于全部新增投稿。</li></ul>"
+$lines += "<ul><li>本周 RSS 评论：$($week.Count) 条；工具项目及待核验线索：$($rows.Count) 项。</li><li>已知工具（已分类）：$(@($rows | Where-Object { $_.状态 -like '已分类*' }).Count) 项；名称已识别待分类：$(@($rows | Where-Object { $_.状态 -like '*分类待复核*' }).Count) 项；元数据/身份待核验：$($unverified.Count) 项；待核验线索合计：$($pending.Count) 项。</li><li>RSS 快照：$($items.Count) 条，覆盖 $($dates[0].ToOffset($zone).ToString('yyyy-MM-dd HH:mm')) 至 $($dates[-1].ToOffset($zone).ToString('yyyy-MM-dd HH:mm'))。</li><li>$syncNote</li><li>$refreshNote</li><li>RSS 仅提供最近 100 条评论；评论数不等于新增工具数，线索数量不等同于全部新增投稿。</li></ul>"
 $lines += '<h2>分类线索统计</h2><table><thead><tr><th>分类</th><th>项目数</th></tr></thead><tbody>'
 foreach ($g in $groupsByCategory) { $lines += "<tr><td>$(& $esc $g.Name)</td><td>$($g.Count)</td></tr>" }
 $lines += '</tbody></table><h2>项目明细</h2><table><thead><tr><th>工具 / Issue</th><th>分类</th><th>介绍</th><th>项目相关链接</th><th>投稿时间<br>北京时间</th><th>最后评论<br>北京时间</th><th>状态</th></tr></thead><tbody>'

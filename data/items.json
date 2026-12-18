@@ -418,5 +418,15 @@
     "utc": "Thu, 17 Dec 2026 20:09:18 GMT",
     "links": "",
     "text": " The \"knock before enter\" scope model is a solid approach—explicit expiry and per-action scoping beats blanket permissions. One detail worth comparing: with MCP over stdio, how are you handling concurrent agent requests when the human isn't at the desk? We ended up defaulting to semi-mode (human out-of-band approval of exact send args) specifically because scope pre-auth still leaves room for argument rewriting between \"knock\" and execution. Also curious about your TOTP isolation. We mask sensitive text patterns at the MCP boundary too, but sender identities and filenames remain visible by design complete anonymization turned out to be harder than expected for practical email workflows. I'm the developer https://github.com/adecubed/gigamail "
+  },
+  {
+    "idx": 1,
+    "issue": "4657",
+    "author": "JufengHan",
+    "date": "2026-12-18",
+    "time": "2026-12-18 10:30",
+    "utc": "Fri, 18 Dec 2026 02:30:35 GMT",
+    "links": "",
+    "text": " .cn的网站加载不出来了 .com的用github或者google登录一直显示失败。我有大量待投/已投的latex文件在上面，怎么解决？？？ "
   }
 ]

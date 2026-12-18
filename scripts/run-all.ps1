@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'stop'
 $root = Split-Path -Parent $PSScriptRoot
 
-# ① 抓取自上次 checkpoint 以来的新评论，并合并保留历史快照
+# ① 捕获本次同步上界，抓取 (上次成功检查点, 本次上界] 的评论并合并快照
 & (Join-Path $PSScriptRoot 'fetch.ps1')
 
 # ② 刷新 GitHub Issue 元数据（有缓存则直接使用，遇到 403 rate‑limit 则跳过重试，保留上次快照）
