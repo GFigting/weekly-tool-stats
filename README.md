@@ -45,5 +45,5 @@
 - 站点由 `scripts/gen-site.ps1` 从 `data/` 快照与 `reports/` 历史周报生成到 `docs/`（纯静态，含 `.nojekyll`）。
 - 仓库需开启 Pages：**Settings → Pages → Source** 选「Deploy from a branch」→ 分支 `main` / 目录 `/docs`。
 - 访问地址：`https://GFigting.github.io/weekly-tool-stats/`。
-- RSS 订阅：`https://GFigting.github.io/weekly-tool-stats/feed.xml`（每期周报一个条目，摘要含评论/线索数、分类分布和同步窗口；`content:encoded` 内含完整 HTML 周报，含项目介绍、Issue 与项目链接、状态及数据口径；发布时间使用 RFC822）。
+- RSS 订阅：`https://GFigting.github.io/weekly-tool-stats/feed.xml`（每期周报一个条目，摘要含评论/线索数、分类分布和同步窗口；`content:encoded` 为独立移动优先卡片正文，含项目介绍、Issue/项目链接、状态与口径说明，手机窄屏单列、桌面双列；发布时间使用 RFC822）。
 - 数据源（`127.0.0.1:1200` 的 RSSHub）仅在本地可用，因此抓取在本地完成后推送；`run-all.ps1` 已包含站点生成步骤，推送 `docs/` 后 Pages 自动发布。

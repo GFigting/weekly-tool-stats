@@ -47,6 +47,109 @@ function Clean-Links([string]$html) {
   } catch { return $html }
 }
 
+# ── RSS 正文专用移动优先模板：将周报表格转换为易读的项目卡片
+function Convert-HtmlFragmentToText([string]$fragment) {
+  $text = [regex]::Replace($fragment, '<br\s*/?>', ' ' , 'IgnoreCase')
+  $text = [regex]::Replace($text, '<[^>]+>', ' ')
+  $text = [System.Net.WebUtility]::HtmlDecode($text)
+  return (($text -replace '\s+', ' ').Trim())
+}
+
+function New-RssMobileContent($meta, [string]$baseUrl) {
+  $html = [string]$meta.Html
+  $esc = { param($v) [System.Net.WebUtility]::HtmlEncode([string]$v) }
+  $zone = [TimeSpan]::FromHours(8)
+  $reportUrl = "${baseUrl}weekly/$($meta.Name).html"
+  $weekRange = ''
+  if ($html -match '本周区间：([^<]+)') { $weekRange = [System.Net.WebUtility]::HtmlDecode($Matches[1]).Trim() }
+
+  $stats = New-Object System.Collections.Generic.List[object]
+  $summaryMatch = [regex]::Match([string]$meta.Summary, '(\d+)\s*条.*?线索：\s*(\d+)\s*项')
+  if ($summaryMatch.Success) {
+    $stats.Add([pscustomobject]@{ Label='本周评论'; Value="$($summaryMatch.Groups[1].Value) 条" })
+    $stats.Add([pscustomobject]@{ Label='项目与线索'; Value="$($summaryMatch.Groups[2].Value) 项" })
+  } elseif ($meta.Summary) {
+    $stats.Add([pscustomobject]@{ Label='本期摘要'; Value=[string]$meta.Summary })
+  }
+  $classificationMatch = [regex]::Match([string]$meta.ClassificationSummary, '已知工具（已分类）：\s*(\d+)\s*项；名称已识别待分类：\s*(\d+)\s*项；元数据/身份待核验：\s*(\d+)\s*项；待核验线索合计：\s*(\d+)\s*项')
+  if ($classificationMatch.Success) {
+    $stats.Add([pscustomobject]@{ Label='已分类'; Value="$($classificationMatch.Groups[1].Value) 项" })
+    $stats.Add([pscustomobject]@{ Label='待核验'; Value="$($classificationMatch.Groups[4].Value) 项" })
+  }
+
+  $categoryRows = @()
+  $tables = [regex]::Matches($html, '(?is)<table\b[^>]*>.*?</table>')
+  if ($tables.Count -gt 0) {
+    $catRows = [regex]::Matches($tables[0].Value, '(?is)<tr\b[^>]*>(.*?)</tr>')
+    foreach ($row in $catRows) {
+      $cells = [regex]::Matches($row.Groups[1].Value, '(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>')
+      if ($cells.Count -ge 2) {
+        $category = Convert-HtmlFragmentToText $cells[0].Groups[1].Value
+        $count = Convert-HtmlFragmentToText $cells[1].Groups[1].Value
+        if ($category -and $category -ne '分类' -and $count -match '^\d+$') {
+          $categoryRows += [pscustomobject]@{ Category=$category; Count=$count }
+        }
+      }
+    }
+  }
+
+  $toolCards = New-Object System.Collections.Generic.List[string]
+  if ($tables.Count -gt 1) {
+    $detailRows = [regex]::Matches($tables[1].Value, '(?is)<tr\b[^>]*>(.*?)</tr>')
+    foreach ($row in $detailRows) {
+      $cells = [regex]::Matches($row.Groups[1].Value, '(?is)<td\b[^>]*>(.*?)</td>')
+      if ($cells.Count -lt 7) { continue }
+      $nameHtml = $cells[0].Groups[1].Value
+      $nameAnchor = [regex]::Match($nameHtml, '(?is)<a\b[^>]*>(.*?)</a>')
+      $name = if ($nameAnchor.Success) { Convert-HtmlFragmentToText $nameAnchor.Groups[1].Value } else { Convert-HtmlFragmentToText $nameHtml }
+      if (-not $name -or $name -match '^工具 / Issue$') { continue }
+      $category = Convert-HtmlFragmentToText $cells[1].Groups[1].Value
+      $intro = Convert-HtmlFragmentToText $cells[2].Groups[1].Value
+      $projectLink = ''
+      $projectAnchor = [regex]::Match($cells[3].Groups[1].Value, '(?is)<a\b[^>]*href=["'']([^"'']+)["''][^>]*>.*?</a>')
+      if ($projectAnchor.Success) { $projectLink = [System.Net.WebUtility]::HtmlDecode($projectAnchor.Groups[1].Value) }
+      $created = Convert-HtmlFragmentToText $cells[4].Groups[1].Value
+      $commented = Convert-HtmlFragmentToText $cells[5].Groups[1].Value
+      $status = Convert-HtmlFragmentToText $cells[6].Groups[1].Value
+      $issueAnchor = [regex]::Match($cells[0].Groups[1].Value, '(?is)<a\b[^>]*href=["'']([^"'']+)["''][^>]*>.*?</a>')
+      $issueLink = if ($issueAnchor.Success) { [System.Net.WebUtility]::HtmlDecode($issueAnchor.Groups[1].Value) } else { '' }
+      $issueNumber = if ($issueLink -match '/issues/(\d+)') { $Matches[1] } else { '' }
+      $createdText = if ($created) { "投稿 $created" } else { '投稿时间待核验' }
+      $commentText = if ($commented) { "最近评论 $commented" } else { '' }
+      $safeName = & $esc $name
+      $safeCategory = & $esc $category
+      $safeIntro = & $esc $intro
+      $safeStatus = & $esc $status
+      $safeMeta = & $esc (($createdText, $commentText | Where-Object { $_ }) -join ' · ')
+      $issueHtml = if ($issueLink) { "<a class=`"rss-issue`" href=`"$(& $esc $issueLink)`">Issue #$issueNumber ↗</a>" } else { '' }
+      $projectHtml = if ($projectLink) { "<a class=`"rss-project`" href=`"$(& $esc $projectLink)`">打开项目 ↗</a>" } else { '' }
+      $toolCards.Add("<article class=`"rss-tool`"><div class=`"rss-card-top`"><span class=`"rss-category`">$safeCategory</span>$issueHtml</div><h3>$safeName</h3><p>$safeIntro</p><div class=`"rss-status`">$safeStatus</div><div class=`"rss-card-bottom`"><span>$safeMeta</span>$projectHtml</div></article>")
+    }
+  }
+
+  $body = New-Object System.Text.StringBuilder
+  [void]$body.AppendLine('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>周刊工具统计</title>')
+  [void]$body.AppendLine('<style>body{margin:0;background:#f4f6f4;color:#172638;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}.rss-shell{max-width:820px;margin:0 auto;padding:18px 14px 32px}.rss-head{background:#10243a;color:#f5f7f8;border-radius:14px;padding:20px 18px;margin-bottom:14px}.rss-kicker{font-size:10px;letter-spacing:.12em;color:#d7fa70;text-transform:uppercase}.rss-head h1{font-size:24px;line-height:1.25;margin:7px 0}.rss-range{font-size:12px;color:#c5d0d9}.rss-open{display:inline-block;margin-top:12px;background:#d7fa70;color:#1b2a23;text-decoration:none;font-weight:700;font-size:12px;padding:8px 12px;border-radius:7px}.rss-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.rss-stat{background:#fff;border:1px solid #dce4e9;border-radius:9px;padding:9px 10px;font-size:12px}.rss-stat strong{display:block;font-size:10px;color:#687789;margin-bottom:2px}.rss-stat-value{display:block;font-size:15px;font-weight:750;color:#172638;line-height:1.35;overflow-wrap:anywhere}.rss-sync{background:#e7eeea;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:12px;color:#536359}.rss-section-title{font-size:17px;margin:22px 2px 10px}.rss-category-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.rss-category-pill{background:#e4eeea;color:#176b70;padding:4px 8px;border-radius:999px;font-size:11px}.rss-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rss-tool{background:#fff;border:1px solid #dce4e9;border-radius:11px;padding:12px;min-width:0;break-inside:avoid}.rss-card-top,.rss-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.rss-category{font-size:10px;font-weight:700;color:#176b70;background:#e8f1ed;border-radius:5px;padding:3px 6px}.rss-issue,.rss-project{font-size:10px;color:#176b70;text-decoration:none}.rss-tool h3{font-size:15px;line-height:1.35;margin:10px 0 5px;overflow-wrap:anywhere}.rss-tool p{font-size:12px;color:#566779;margin:0 0 9px;overflow-wrap:anywhere}.rss-status{font-size:10px;color:#687789;border-top:1px solid #edf0f1;padding-top:7px}.rss-card-bottom{margin-top:7px;align-items:flex-end;font-size:10px;color:#84909a}.rss-card-bottom span{min-width:0}.rss-project{font-weight:700;white-space:nowrap}.rss-method{margin-top:18px;background:#fff;border:1px solid #dce4e9;border-radius:10px;padding:12px;font-size:11px;color:#687789}.rss-method h2{font-size:13px;color:#172638;margin:0 0 6px}.rss-method p{margin:4px 0}.rss-foot{font-size:10px;color:#84909a;margin:12px 2px}@media(max-width:560px){.rss-shell{padding:10px 10px 24px}.rss-head{padding:17px 15px;border-radius:12px}.rss-head h1{font-size:21px}.rss-stats{grid-template-columns:1fr 1fr;gap:6px}.rss-stat{padding:8px;font-size:11px}.rss-tools{grid-template-columns:1fr;gap:8px}.rss-tool{padding:11px}.rss-tool h3{font-size:15px}.rss-section-title{margin-top:18px}}@media(min-width:561px){.rss-shell{padding-top:24px}}@media(prefers-color-scheme:dark){body{background:#111923;color:#edf2f5}.rss-head{background:#0b1c2d}.rss-stat,.rss-tool,.rss-method{background:#182431;border-color:#30404d;color:#edf2f5}.rss-tool p,.rss-sync,.rss-method{color:#b6c2cc}.rss-status{border-color:#30404d}.rss-stat strong,.rss-card-bottom,.rss-foot{color:#a0acb8}.rss-stat-value{color:#edf2f5}}</style></head><body><main class="rss-shell">')
+  [void]$body.AppendLine("<header class=`"rss-head`"><div class=`"rss-kicker`">RUANYF WEEKLY · TOOL DIGEST</div><h1>$(& $esc $meta.Title)</h1><div class=`"rss-range`">$(& $esc $weekRange)</div><a class=`"rss-open`" href=`"$(& $esc $reportUrl)`">打开网页完整周报 ↗</a></header>")
+  [void]$body.AppendLine('<section class="rss-stats" aria-label="本期统计">')
+  foreach ($stat in $stats) {
+    [void]$body.AppendLine("<div class=`"rss-stat`"><strong>$(& $esc $stat.Label)</strong><span class=`"rss-stat-value`">$(& $esc $stat.Value)</span></div>")
+  }
+  [void]$body.AppendLine('</section>')
+  if ($meta.SyncSummary) { [void]$body.AppendLine("<div class=`"rss-sync`">$(& $esc $meta.SyncSummary)</div>") }
+  if ($categoryRows.Count -gt 0) {
+    [void]$body.AppendLine('<h2 class="rss-section-title">分类概览</h2><div class="rss-category-list">')
+    foreach ($item in $categoryRows) { [void]$body.AppendLine("<span class=`"rss-category-pill`">$(& $esc $item.Category) · $($item.Count)</span>") }
+    [void]$body.AppendLine('</div>')
+  }
+  [void]$body.AppendLine("<h2 class=`"rss-section-title`">项目与待核验线索（$($toolCards.Count)）</h2><section class=`"rss-tools`">")
+  foreach ($card in $toolCards) { [void]$body.AppendLine($card) }
+  [void]$body.AppendLine('</section>')
+  [void]$body.AppendLine('<section class="rss-method"><h2>统计口径</h2><p>数据来自 ruanyf/weekly Issue 评论 RSS 与本地 Issue 元数据缓存。RSS 最多返回最近 100 条评论；评论数不等于新增工具数。</p><p>重复 Issue 合并；待核验项目的名称、分类、介绍和项目链接仍需人工复核。投稿时间取 Issue 创建时间。</p></section>')
+  [void]$body.AppendLine("<div class=`"rss-foot`">生成时间：$($meta.Generated.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')) Asia/Shanghai · <a href=`"$(& $esc $BaseUrl)`">周刊工具库首页</a></div></main></body></html>")
+  return $body.ToString()
+}
+
 # ── 读取数据快照
 $catalog = @(Import-Csv (Join-Path $data 'catalog.tsv') -Delimiter "`t" -Encoding utf8)
 $items   = @(Get-Content -Raw (Join-Path $data 'items.json') -Encoding utf8 | ConvertFrom-Json)
@@ -227,9 +330,9 @@ foreach ($m in $dailyMeta) {
   $link = "${BaseUrl}weekly/$($m.Name).html"
   $descriptionParts = @($m.Summary, $m.ClassificationSummary, $m.SyncSummary) | Where-Object { $_ }
   $description = $descriptionParts -join ' '
-  # RSS content:encoded carries the full self-contained report. Split the rare
+  # RSS content:encoded is a standalone, responsive card layout. Split the rare
   # CDATA terminator safely so user-submitted text cannot close the XML section.
-  $contentHtml = [string]$m.Html
+  $contentHtml = New-RssMobileContent $m $BaseUrl
   $contentHtml = $contentHtml.Replace(']]>', ']]]]><![CDATA[>')
   AddXml '<item>'
   AddXml "<title>$(& $esc $m.Title)</title>"

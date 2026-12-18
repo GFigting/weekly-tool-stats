@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243a">
 <title>周刊工具统计 · ruanyf/weekly</title>
-<link rel="stylesheet" href="site.css?v=1797564695">
+<link rel="stylesheet" href="site.css?v=1797565904">
 <link rel="alternate" type="application/rss+xml" title="周刊工具统计 RSS" href="feed.xml">
 </head><body>
 <a class="skip-link" href="#directory">跳转到工具目录</a>
@@ -101,7 +101,7 @@
 <li>最近同步窗口：2026-12-18 09:11:55 至 2026-12-18 11:01:25（北京时间）；新增 1 条。</li><li>GitHub Issue 接口限流（403），使用缓存 68 条元数据。</li>
 <li>目录按人工整理归类，含待核验条目；投稿时间取 Issue 创建时间，非软件首发时间。重复 Issue 合并，招聘、勘误及撤回项排除。</li>
 </ul></details></section></div>
-<footer>《ruanyf/weekly》工具发现页 · 生成时间 2026-12-18 11:31:35 Asia/Shanghai · <a href='https://github.com/GFigting/weekly-tool-stats'>查看数据仓库 ↗</a></footer>
+<footer>《ruanyf/weekly》工具发现页 · 生成时间 2026-12-18 11:51:44 Asia/Shanghai · <a href='https://github.com/GFigting/weekly-tool-stats'>查看数据仓库 ↗</a></footer>
 </main>
 <script>(function(){const input=document.getElementById("tool-search"),clear=document.getElementById("clear-search"),count=document.getElementById("result-count"),empty=document.getElementById("empty-state"),grid=document.getElementById("tool-grid"),cards=[...grid.querySelectorAll(".tool-card")],filters=[...document.querySelectorAll(".category-option")],sort=document.getElementById("sort-select"),views=[...document.querySelectorAll(".view-toggle")];let category="*",view="grid";function render(){const q=input.value.trim().toLocaleLowerCase();const visible=[];for(const card of cards){const match=(category==="*"||card.dataset.category===category)&&(!q||card.dataset.search.toLocaleLowerCase().includes(q));card.hidden=!match;if(match)visible.push(card)}const mode=sort.value;visible.sort((a,b)=>mode==="category"?a.dataset.category.localeCompare(b.dataset.category)||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):mode==="newest"?(b.dataset.created||"").localeCompare(a.dataset.created||"")||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):a.dataset.name.localeCompare(b.dataset.name,"zh-CN"));visible.forEach(card=>grid.appendChild(card));grid.classList.toggle("list-view",view==="list");count.textContent=q||category!=="*"?`显示 ${visible.length} / ${cards.length} 个项目`:`共 ${cards.length} 个项目`;clear.disabled=!q&&category==="*";empty.style.display=visible.length?"none":"block"}function reset(){input.value="";category="*";filters.forEach(button=>button.setAttribute("aria-pressed",button.dataset.filter==="*"?"true":"false"));render()}input.addEventListener("input",render);sort.addEventListener("change",render);clear.addEventListener("click",()=>{reset();input.focus()});filters.forEach(button=>button.addEventListener("click",()=>{category=button.dataset.filter;filters.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));views.forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;views.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));document.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();input.focus()}if(event.key==="Escape"&&document.activeElement===input)reset()});render()})();</script>
 </body></html>
