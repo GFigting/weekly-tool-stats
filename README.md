@@ -8,6 +8,8 @@
 - RSS 只返回**最近 100 条评论**，`limit` / `offset` 参数无效，因此报告是**评论快照**，不是全年全量。
 - 当前快照覆盖时间随每日同步更新，以 `reports/YYYY-MM-DD-tools.html` 中的 RSS 快照覆盖区间为准；最新成功同步的上下界记录在 `data/run-log.json`。
 - `data/catalog.tsv` 是人工整理的项目目录，一列一个项目：`issue / category / name / intro`。同一项目的重复 Issue 在 `gen-report.ps1` 中按别名合并。
+- **分类采用双信号规则**（`scripts/classify.ps1`）：Issue 标题与正文关键词必须同时命中同一分类才自动归类；只命中一侧则保留「待分类」，交由人工复核。人工目录（`catalog.tsv`）始终优先，自动判定与其冲突时在状态里标注。
+- Issue 元数据（标题、正文、创建时间）通过已认证的 `gh` CLI 获取（5000 次/小时），失败时才回退匿名 REST；旧缓存缺少 `title`/`body` 会被视为无效并重新抓取。这是「待核验」曾经偏高的根因：匿名接口限流导致标题与正文缺失。
 - `data/items.json` 是 RSS 评论快照；`data/issues.json` 是 GitHub Issue 元数据快照。
 - 时间统一为北京时间 `Asia/Shanghai`（UTC+8）；「投稿时间」取 Issue 创建时间，非软件首发时间。
 - 每次运行先固定同步上界，再抓取 `(上次成功同步时间, 本次同步上界]`；边界使用 RSS 发布时间（UTC）比较，避免脚本运行期间到达的新评论被提前越过。

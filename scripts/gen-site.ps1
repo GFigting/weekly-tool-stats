@@ -55,6 +55,21 @@ function Convert-HtmlFragmentToText([string]$fragment) {
   return (($text -replace '\s+', ' ').Trim())
 }
 
+# Issue 正文常带 Markdown 标记；转纯文本时一并清理，避免 `**加粗**`、`### 标题` 露在卡片里。
+function Clear-MarkdownNoise([string]$text) {
+  if (-not $text) { return '' }
+  $t = $text
+  $t = [regex]::Replace($t, '!\[[^\]]*\]\([^)]*\)', ' ')          # 图片
+  $t = [regex]::Replace($t, '\[([^\]]*)\]\([^)]*\)', '$1')          # 链接保留文字
+  $t = [regex]::Replace($t, '#{1,6}\s+', '')                        # 标题井号（含换行被折叠后的行中情况）
+  $t = [regex]::Replace($t, '\*\*|__|~~|`', '')                     # 强调与行内代码
+  $t = [regex]::Replace($t, '(?:^|\s)[-*]\s+', ' ')                 # 列表符号（不处理 + 以免破坏 "A + B"）
+  $t = [regex]::Replace($t, '(?m)^\s*>\s*', '')                     # 引用
+  $t = [regex]::Replace($t, '(?m)^\s*\|?[\s:|-]{4,}\|?\s*$', ' ')   # 表格分隔线
+  $t = [regex]::Replace($t, '\|', ' ')                              # 表格竖线
+  return (($t -replace '\s+', ' ').Trim())
+}
+
 function New-RssMobileContent($meta, [string]$baseUrl) {
   $html = [string]$meta.Html
   $esc = { param($v) [System.Net.WebUtility]::HtmlEncode([string]$v) }
@@ -129,7 +144,7 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
 
   $body = New-Object System.Text.StringBuilder
   [void]$body.AppendLine('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>周刊工具统计</title>')
-  [void]$body.AppendLine('<style>body{margin:0;background:#f4f6f4;color:#172638;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}.rss-shell{max-width:820px;margin:0 auto;padding:18px 14px 32px}.rss-head{background:#10243a;color:#f5f7f8;border-radius:14px;padding:20px 18px;margin-bottom:14px}.rss-kicker{font-size:10px;letter-spacing:.12em;color:#d7fa70;text-transform:uppercase}.rss-head h1{font-size:24px;line-height:1.25;margin:7px 0}.rss-range{font-size:12px;color:#c5d0d9}.rss-open{display:inline-block;margin-top:12px;background:#d7fa70;color:#1b2a23;text-decoration:none;font-weight:700;font-size:12px;padding:8px 12px;border-radius:7px}.rss-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.rss-stat{background:#fff;border:1px solid #dce4e9;border-radius:9px;padding:9px 10px;font-size:12px}.rss-stat strong{display:block;font-size:10px;color:#687789;margin-bottom:2px}.rss-stat-value{display:block;font-size:15px;font-weight:750;color:#172638;line-height:1.35;overflow-wrap:anywhere}.rss-sync{background:#e7eeea;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:12px;color:#536359}.rss-section-title{font-size:17px;margin:22px 2px 10px}.rss-category-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.rss-category-pill{background:#e4eeea;color:#176b70;padding:4px 8px;border-radius:999px;font-size:11px}.rss-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rss-tool{background:#fff;border:1px solid #dce4e9;border-radius:11px;padding:12px;min-width:0;break-inside:avoid}.rss-card-top,.rss-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.rss-category{font-size:10px;font-weight:700;color:#176b70;background:#e8f1ed;border-radius:5px;padding:3px 6px}.rss-issue,.rss-project{font-size:10px;color:#176b70;text-decoration:none}.rss-tool h3{font-size:15px;line-height:1.35;margin:10px 0 5px;overflow-wrap:anywhere}.rss-tool p{font-size:12px;color:#566779;margin:0 0 9px;overflow-wrap:anywhere}.rss-status{font-size:10px;color:#687789;border-top:1px solid #edf0f1;padding-top:7px}.rss-card-bottom{margin-top:7px;align-items:flex-end;font-size:10px;color:#84909a}.rss-card-bottom span{min-width:0}.rss-project{font-weight:700;white-space:nowrap}.rss-method{margin-top:18px;background:#fff;border:1px solid #dce4e9;border-radius:10px;padding:12px;font-size:11px;color:#687789}.rss-method h2{font-size:13px;color:#172638;margin:0 0 6px}.rss-method p{margin:4px 0}.rss-foot{font-size:10px;color:#84909a;margin:12px 2px}@media(max-width:560px){.rss-shell{padding:10px 10px 24px}.rss-head{padding:17px 15px;border-radius:12px}.rss-head h1{font-size:21px}.rss-stats{grid-template-columns:1fr 1fr;gap:6px}.rss-stat{padding:8px;font-size:11px}.rss-tools{grid-template-columns:1fr;gap:8px}.rss-tool{padding:11px}.rss-tool h3{font-size:15px}.rss-section-title{margin-top:18px}}@media(min-width:561px){.rss-shell{padding-top:24px}}@media(prefers-color-scheme:dark){body{background:#111923;color:#edf2f5}.rss-head{background:#0b1c2d}.rss-stat,.rss-tool,.rss-method{background:#182431;border-color:#30404d;color:#edf2f5}.rss-tool p,.rss-sync,.rss-method{color:#b6c2cc}.rss-status{border-color:#30404d}.rss-stat strong,.rss-card-bottom,.rss-foot{color:#a0acb8}.rss-stat-value{color:#edf2f5}}</style></head><body><main class="rss-shell">')
+  [void]$body.AppendLine('<style>body{margin:0;background:#f4f6f4;color:#172638;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}.rss-shell{max-width:1180px;margin:0 auto;padding:22px 20px 40px}.rss-head{background:#10243a;color:#f5f7f8;border-radius:14px;padding:20px 18px;margin-bottom:14px}.rss-kicker{font-size:10px;letter-spacing:.12em;color:#d7fa70;text-transform:uppercase}.rss-head h1{font-size:24px;line-height:1.25;margin:7px 0}.rss-range{font-size:12px;color:#c5d0d9}.rss-open{display:inline-block;margin-top:12px;background:#d7fa70;color:#1b2a23;text-decoration:none;font-weight:700;font-size:12px;padding:8px 12px;border-radius:7px}.rss-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.rss-stat{background:#fff;border:1px solid #dce4e9;border-radius:9px;padding:9px 10px;font-size:12px}.rss-stat strong{display:block;font-size:10px;color:#687789;margin-bottom:2px}.rss-stat-value{display:block;font-size:15px;font-weight:750;color:#172638;line-height:1.35;overflow-wrap:anywhere}.rss-sync{background:#e7eeea;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:12px;color:#536359}.rss-section-title{font-size:17px;margin:22px 2px 10px}.rss-category-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.rss-category-pill{background:#e4eeea;color:#176b70;padding:4px 8px;border-radius:999px;font-size:11px}.rss-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}.rss-tool{background:#fff;border:1px solid #dce4e9;border-radius:11px;padding:12px;min-width:0;break-inside:avoid}.rss-card-top,.rss-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.rss-category{font-size:10px;font-weight:700;color:#176b70;background:#e8f1ed;border-radius:5px;padding:3px 6px}.rss-issue,.rss-project{font-size:10px;color:#176b70;text-decoration:none}.rss-tool h3{font-size:15px;line-height:1.35;margin:10px 0 5px;overflow-wrap:anywhere}.rss-tool p{font-size:12px;color:#566779;margin:0 0 9px;overflow-wrap:anywhere}.rss-status{font-size:10px;color:#687789;border-top:1px solid #edf0f1;padding-top:7px}.rss-card-bottom{margin-top:7px;align-items:flex-end;font-size:10px;color:#84909a}.rss-card-bottom span{min-width:0}.rss-project{font-weight:700;white-space:nowrap}.rss-method{margin-top:18px;background:#fff;border:1px solid #dce4e9;border-radius:10px;padding:12px;font-size:11px;color:#687789}.rss-method h2{font-size:13px;color:#172638;margin:0 0 6px}.rss-method p{margin:4px 0}.rss-foot{font-size:10px;color:#84909a;margin:12px 2px}@media(max-width:560px){.rss-shell{padding:10px 10px 24px}.rss-head{padding:17px 15px;border-radius:12px}.rss-head h1{font-size:21px}.rss-stats{grid-template-columns:1fr 1fr;gap:6px}.rss-stat{padding:8px;font-size:11px}.rss-tools{grid-template-columns:1fr;gap:8px}.rss-tool{padding:11px}.rss-tool h3{font-size:15px}.rss-section-title{margin-top:18px}}@media(min-width:561px){.rss-shell{padding-top:24px}}@media(prefers-color-scheme:dark){body{background:#111923;color:#edf2f5}.rss-head{background:#0b1c2d}.rss-stat,.rss-tool,.rss-method{background:#182431;border-color:#30404d;color:#edf2f5}.rss-tool p,.rss-sync,.rss-method{color:#b6c2cc}.rss-status{border-color:#30404d}.rss-stat strong,.rss-card-bottom,.rss-foot{color:#a0acb8}.rss-stat-value{color:#edf2f5}}</style></head><body><main class="rss-shell">')
   [void]$body.AppendLine("<header class=`"rss-head`"><div class=`"rss-kicker`">RUANYF WEEKLY · TOOL DIGEST</div><h1>$(& $esc $meta.Title)</h1><div class=`"rss-range`">$(& $esc $weekRange)</div><a class=`"rss-open`" href=`"$(& $esc $reportUrl)`">打开网页完整周报 ↗</a></header>")
   [void]$body.AppendLine('<section class="rss-stats" aria-label="本期统计">')
   foreach ($stat in $stats) {
@@ -142,7 +157,7 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
     foreach ($item in $categoryRows) { [void]$body.AppendLine("<span class=`"rss-category-pill`">$(& $esc $item.Category) · $($item.Count)</span>") }
     [void]$body.AppendLine('</div>')
   }
-  [void]$body.AppendLine("<h2 class=`"rss-section-title`">项目与待核验线索（$($toolCards.Count)）</h2><section class=`"rss-tools`">")
+  [void]$body.AppendLine("<h2 class=`"rss-section-title`">本周工具线索（$($toolCards.Count)）</h2><section class=`"rss-tools`">")
   foreach ($card in $toolCards) { [void]$body.AppendLine($card) }
   [void]$body.AppendLine('</section>')
   [void]$body.AppendLine('<section class="rss-method"><h2>统计口径</h2><p>数据来自 ruanyf/weekly Issue 评论 RSS 与本地 Issue 元数据缓存。RSS 最多返回最近 100 条评论；评论数不等于新增工具数。</p><p>重复 Issue 合并；待核验项目的名称、分类、介绍和项目链接仍需人工复核。投稿时间取 Issue 创建时间。</p></section>')
@@ -200,8 +215,38 @@ $catRows = foreach ($c in $catalog) {
     Intro    = $c.intro
     Issue    = "https://github.com/ruanyf/weekly/issues/$($c.issue)"
     Created  = if ($iss) { ([datetimeoffset]$iss.created).ToOffset($zone).ToString('yyyy-MM-dd') } else { '' }
+    Title    = if ($iss) { [string]$iss.title } else { '' }
   }
 }
+
+# ── 补充本周新线索：目录里没有、但 Issue 已能取到标题+正文的自动分类项目
+# 分类由 classify.ps1 的双信号规则决定；未双命中则标记待核验，不猜分类。
+. (Join-Path $PSScriptRoot 'classify.ps1')
+$catalogIssues = @{}
+foreach ($c in $catalog) { $catalogIssues[[string]$c.issue] = $true }
+$weekCutoff = [datetimeoffset]::Now.ToOffset($zone).AddDays(-30)
+# 非工具类 Issue：招聘、勘误、错别字、404 反馈等，不作为工具条目展示。
+$nonToolPattern = '谁在招人|招聘|勘误|错别字|事实错误|错误指正|404|撤回|已关闭|测试'
+$autoRows = foreach ($iss in $issues) {
+  $num = [string]$iss.number
+  if ($catalogIssues.ContainsKey($num)) { continue }
+  if (-not $iss.title -or -not $iss.created) { continue }
+  if ([string]$iss.title -match $nonToolPattern) { continue }
+  if (([datetimeoffset]$iss.created).ToOffset($zone) -lt $weekCutoff) { continue }
+  $bodyText = Clear-MarkdownNoise ((([string]$iss.body) -replace '<[^>]+>', ' ') -replace '\s+', ' ')
+  $auto = Get-CategoryFromTwoSignals -Title ([string]$iss.title) -Body $bodyText.Trim()
+  $name = (([string]$iss.title) -replace '^\[[^\]]+\]\s*','' -replace '^【[^】]+】\s*','' -replace '^(工具推荐|网站推荐)[:：]?\s*','')
+  [pscustomobject]@{
+    Category = if ($auto) { $auto.Category } else { '待核验（身份未识别）' }
+    Name     = if ($name) { $name } else { "待识别 #$num" }
+    Intro    = if ($bodyText.Trim()) { $bodyText.Trim().Substring(0, [Math]::Min(160, $bodyText.Trim().Length)) } else { 'Issue 正文为空，待补充。' }
+    Issue    = "https://github.com/ruanyf/weekly/issues/$num"
+    Created  = ([datetimeoffset]$iss.created).ToOffset($zone).ToString('yyyy-MM-dd')
+    Title    = [string]$iss.title
+    Verified = [bool]$auto
+  }
+}
+$catRows = @($catRows) + @($autoRows)
 $catGroups = $catRows | Group-Object Category | Sort-Object Count -Descending
 
 # ── RSS 快照覆盖与统计

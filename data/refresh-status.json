@@ -1,7 +1,9 @@
 {
-  "fetched": 0,
+  "fetched": 31,
   "requested": 90,
-  "cached": 68,
-  "rateLimited": true,
-  "generatedAt": "2026-12-18T11:01:27.7280966+08:00"
+  "cached": 99,
+  "missing": 31,
+  "ghMode": true,
+  "rateLimited": false,
+  "generatedAt": "2026-12-18T13:48:00.5123767+08:00"
 }
