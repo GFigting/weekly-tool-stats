@@ -123,7 +123,7 @@ a:hover{text-decoration:underline}
 .card .num{font-size:28px;font-weight:700;color:var(--accent)}
 .card .lab{color:var(--muted);font-size:13px}
 table{border-collapse:collapse;width:100%;margin:10px 0}
-th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:14px}
 th{background:var(--bg)}
 .muted{color:var(--muted)}
 .pill{white-space:nowrap}
@@ -132,7 +132,15 @@ ul.report-list li{border:1px solid var(--line);border-radius:10px;padding:12px 1
 ul.report-list li .date{font-weight:600}
 footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .badge{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
-@media (max-width:640px){table{font-size:13px}th,td{padding:6px 8px}}
+.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:20;background:#fff;padding:10px;border:2px solid var(--accent)}
+.category-table a{display:block;color:var(--ink)}.category-table tr:hover td{background:#f4f8fc}
+.directory-tools{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
+.search-row{display:flex;gap:10px;align-items:center}.search-row input{flex:1;min-width:0;font:inherit;padding:10px 13px;border:1px solid #cbd5e1;border-radius:8px}.search-row input:focus{outline:3px solid #bfdbfe;border-color:var(--accent)}
+.search-row button,.filter-chip{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:9px 13px;background:#fff;color:var(--ink);cursor:pointer}.search-row button:hover,.filter-chip:hover{background:#eff6ff;border-color:#93c5fd}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}.filter-chip{white-space:nowrap;font-size:13px;padding:6px 11px}.filter-chip[aria-pressed="true"]{background:#eaf3ff;border-color:#93c5fd;color:#124e84;font-weight:600}
+.result-count{font-size:13px;color:var(--muted);margin:7px 0 0}.tool-group{scroll-margin-top:145px}.tool-table th:first-child{width:22%}.tool-table th:last-child{width:90px}.tool-name{font-weight:650}.tool-table tbody tr:hover td{background:#fafcff}
+.empty-state{display:none;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+@media (max-width:640px){.wrap{padding-left:15px;padding-right:15px}header{padding:20px 0;margin-bottom:16px}header .wrap{align-items:flex-start}h1{font-size:22px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:12px}.card .num{font-size:24px}table{display:block;overflow-x:auto;white-space:normal}th,td{padding:7px 9px;font-size:13px;min-width:90px}.tool-table th:first-child{min-width:125px}.tool-table td:nth-child(2){min-width:240px}.tool-table td:last-child{min-width:70px}.search-row button{padding:9px}.directory-tools{margin:0 -15px;padding:10px 15px}.tool-group{scroll-margin-top:155px}.badge{margin-left:0;margin-top:5px}}
 '@
 Set-Content -Path (Join-Path $docs 'site.css') -Value $css -Encoding utf8
 Set-Content -Path (Join-Path $docs '.nojekyll') -Value '' -Encoding ascii
@@ -143,10 +151,12 @@ function AddLine($s){ [void]$sb.AppendLine($s) }
 AddLine '<!doctype html>'
 AddLine '<html lang="zh-CN"><head><meta charset="utf-8">'
 AddLine '<meta name="viewport" content="width=device-width,initial-scale=1">'
+AddLine '<meta name="theme-color" content="#f8fafc">'
 AddLine "<title>周刊工具统计 · ruanyf/weekly</title>"
 AddLine '<link rel="stylesheet" href="site.css">'
 AddLine '<link rel="alternate" type="application/rss+xml" title="周刊工具统计 RSS" href="feed.xml">'
 AddLine '</head><body>'
+AddLine '<a class="skip-link" href="#directory">跳转到工具目录</a>'
 AddLine '<header><div class="wrap"><div>'
 AddLine '<h1>《ruanyf/weekly》周刊工具统计</h1>'
 AddLine '<div class="sub">从科技爱好者周刊 Issue 评论中识别、分类并持续跟踪的工具项目</div>'
@@ -179,8 +189,9 @@ if ($latest) {
 
 # 分类统计
 AddLine '<h2>分类统计</h2>'
-AddLine '<table><thead><tr><th>分类</th><th>项目数</th></tr></thead><tbody>'
-foreach ($g in $catGroups) { AddLine "<tr><td>$(& $esc $g.Name)</td><td>$($g.Count)</td></tr>" }
+AddLine '<table class="category-table"><thead><tr><th>分类</th><th>项目数</th></tr></thead><tbody>'
+$groupIndex = 0
+foreach ($g in $catGroups) { AddLine "<tr><td><a href='#category-$groupIndex'>$(& $esc $g.Name)</a></td><td>$($g.Count)</td></tr>"; $groupIndex++ }
 AddLine '</tbody></table>'
 
 # 最近周报列表
@@ -198,14 +209,32 @@ if ($dailyMeta.Count) {
 # 年度工具目录
 AddLine '<h2>年度工具目录（人工整理）</h2>'
 AddLine '<p class="muted">以下为已核实并归类的工具项目目录，按分类分组；介绍与类别需以对应 Issue 正文为准。</p>'
-foreach ($g in $catGroups) {
-  AddLine "<h3>$(& $esc $g.Name)（$($g.Count)）</h3>"
-  AddLine '<table><thead><tr><th>工具</th><th>介绍</th><th>Issue</th></tr></thead><tbody>'
-  foreach ($r in ($g.Group | Sort-Object Name)) {
-    AddLine "<tr><td>$(& $esc $r.Name)</td><td>$(& $esc $r.Intro)</td><td><a href='$($r.Issue)'>#$($r.Issue -replace '.*/','')</a></td></tr>"
-  }
-  AddLine '</tbody></table>'
+$categoryNames = @('全部') + @($catGroups | ForEach-Object { $_.Name })
+AddLine '<div class="directory-tools" role="search"><div class="search-row">'
+AddLine '<input id="tool-search" type="search" placeholder="搜索工具、介绍或 Issue 号…" aria-label="搜索工具目录" autocomplete="off">'
+AddLine '<button id="clear-search" type="button">清除</button></div><div class="filter-chips" aria-label="按分类筛选">'
+$groupIndex = 0
+foreach ($name in $categoryNames) {
+  $label = if ($name -eq '全部') { '全部分类' } else { $name }
+  $filter = if ($name -eq '全部') { '*' } else { "cat-$groupIndex" }
+  $pressed = if ($name -eq '全部') { 'true' } else { 'false' }
+  AddLine "<button class='filter-chip' type='button' data-filter='$filter' aria-pressed='$pressed'>$(& $esc $label)</button>"
+  if ($name -ne '全部') { $groupIndex++ }
 }
+AddLine '</div><p class="result-count" id="result-count" aria-live="polite">显示全部工具</p></div>'
+$groupIndex = 0
+foreach ($g in $catGroups) {
+  AddLine "<section class='tool-group' id='category-$groupIndex' data-category='cat-$groupIndex'><h3>$(& $esc $g.Name)（$($g.Count)）</h3>"
+  AddLine '<table class="tool-table"><thead><tr><th>工具</th><th>介绍</th><th>Issue</th></tr></thead><tbody>'
+  foreach ($r in ($g.Group | Sort-Object Name)) {
+    $searchText = [System.Net.WebUtility]::HtmlEncode("$($r.Name) $($r.Intro) $($g.Name) $($r.Issue)")
+    AddLine "<tr data-search='$searchText'><td class='tool-name'>$(& $esc $r.Name)</td><td>$(& $esc $r.Intro)</td><td><a href='$($r.Issue)'>#$($r.Issue -replace '.*/','')</a></td></tr>"
+  }
+  AddLine "</tbody></table></section>"
+  $groupIndex++
+}
+AddLine '<p class="empty-state" id="empty-state">没有匹配的工具，试试其他关键词或分类。</p>'
+AddLine '<script>(function(){const input=document.getElementById("tool-search"),clear=document.getElementById("clear-search"),count=document.getElementById("result-count"),empty=document.getElementById("empty-state"),groups=[...document.querySelectorAll(".tool-group")],rows=groups.flatMap(g=>[...g.querySelectorAll("tbody tr")]),chips=[...document.querySelectorAll(".filter-chip")];let category="*";function update(){const q=input.value.trim().toLocaleLowerCase();let shown=0;for(const group of groups){let inCategory=category==="*"||group.dataset.category===category;let n=0;for(const row of group.querySelectorAll("tbody tr")){const match=inCategory&&(!q||row.dataset.search.toLocaleLowerCase().includes(q));row.hidden=!match;if(match)n++}group.hidden=n===0;shown+=n}count.textContent=q||category!=="*"?`显示 ${shown} / ${rows.length} 个工具`: `显示全部 ${rows.length} 个工具`;empty.style.display=shown?"none":"block"}input.addEventListener("input",update);clear.addEventListener("click",()=>{input.value="";category="*";chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.filter==="*"?"true":"false"));update();input.focus()});chips.forEach(c=>c.addEventListener("click",()=>{category=c.dataset.filter;chips.forEach(x=>x.setAttribute("aria-pressed",x===c?"true":"false"));update()}));update()})();</script>'
 
 # 数据口径
 AddLine '<h2>数据口径</h2>'
