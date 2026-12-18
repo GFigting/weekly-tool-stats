@@ -1,25 +1,25 @@
 [
   {
-    "Issue": "https://github.com/ruanyf/weekly/issues/11679",
-    "工具": "待识别 #11679",
-    "分类": "待核验（身份未识别）",
-    "介绍": "你好，有兴趣更加深入了解你跟单的产品，方便请联系我的WX：lovedahouse，谢谢。",
+    "Issue": "https://github.com/ruanyf/weekly/issues/12705",
+    "工具": "Snow Shot：拥有超丰富功能的高性能截图工具",
+    "分类": "待分类（名称已识别）",
+    "介绍": "- 项目地址：https://github.com/mg-chao/snow-apps - 技术栈：Qt Widgets/C++、Rust - 项目介绍：基于 Qt Widgets 实现高性能的截图工具，具有现代、美观的 UI并且功能全面。支持滚动截图、屏幕录制、文本识别、表格/公式识别等高阶功能。并提供拼图、分割等便捷图片处理功能。",
     "项目链接": "",
-    "投稿时间": "",
-    "本周最后评论": "2026-12-17 09:00",
+    "投稿时间": "2026-10-23 20:27",
+    "本周最后评论": "2026-12-17 12:50",
     "评论数": 1,
-    "状态": "Issue 元数据待核验"
+    "状态": "名称已识别；分类待复核"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/12842",
-    "工具": "待识别 #12842",
-    "分类": "待核验（身份未识别）",
-    "介绍": "补充一下项目最新大版本 v0.15.0 的关键进展（距离提交时的 v0.8.3 已迭代了 7 个大版本，产品定位也更清晰为面向 AI Agent 的单二进制 信息引擎 ）： Release（五平台单二进制预编译包） ：https://github.com/yinnho/diting/releases/tag/v0.15.0 多 Isolate 可抢占 Web Workers ：每个 new Worker() 惰性拉起独立 OS 线程 + 快照恢复 v8::Isolate （静态与无 Worker 页面零额外线程， /health 冷启动整进程 RSS 23.38 MB ，空载 CPU 0.00",
+    "工具": "Diting v0.16.1：7 MB 冷启动单二进制 Rust+V8 引擎，平替 Firecrawl + Playwright",
+    "分类": "待分类（名称已识别）",
+    "介绍": "阮老师好，更新一下自荐的开源项目 **Diting**（现已发布 **v0.16.1**，Apache-2.0）。 - **仓库**：https://github.com/yinnho/diting - **官网与 47 套件 WPT 交互看板**：https://diting.aginx.net/ · https://diting.aginx.net/wpt.html **一句话定位**：面向 AI Agent 的单二进制 Rust + V8 Web 信息引擎（零 Chromium、零 Docker、零 Node.js），可在本地直接平替 Firecrawl + Playwright。 现在",
     "项目链接": "https://github.com/yinnho/diting/releases/tag/v0.15.0",
-    "投稿时间": "",
+    "投稿时间": "2026-10-28 13:34",
     "本周最后评论": "2026-12-16 08:58",
     "评论数": 1,
-    "状态": "Issue 元数据待核验"
+    "状态": "名称已识别；分类待复核"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/13803",
@@ -44,6 +44,17 @@
     "状态": "Issue 元数据待核验"
   },
   {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14122",
+    "工具": "待识别 #14122",
+    "分类": "待核验（身份未识别）",
+    "介绍": "补充一下近两周的进展（已发布 v1.9.37 (build 284) ）： 新增 28 秒横屏演示视频 （仅含合成交互音效，无版权歌曲）：https://github.com/user-attachments/assets/80a72b49-6ac1-4494-9845-627ff66719b4 上线 官网与智能选包下载页 （按设备区分 32/64 位架构，含国内镜像与 GitHub 直连切换）：https://kaoszl.github.io/ZL_Musicos/ v1.9.36–v1.9.37 完成两轮低配电视流畅度深度优化：默认「流畅模式」（偏好页可切回标准流光特效）、顶栏按 OK 确",
+    "项目链接": "https://github.com/user-attachments/assets/80a72b49-6ac1-4494-9845-627ff66719b4",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-17 09:31",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
     "Issue": "https://github.com/ruanyf/weekly/issues/14242",
     "工具": "待识别 #14242",
     "分类": "待核验（身份未识别）",
@@ -51,6 +62,17 @@
     "项目链接": "https://sena.douqu.online/",
     "投稿时间": "",
     "本周最后评论": "2026-12-15 19:59",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14382",
+    "工具": "待识别 #14382",
+    "分类": "待核验（身份未识别）",
+    "介绍": "作者注：本仓库目前正在进行 2.0 架构与性能重构，暂先关闭旧版 1.0 自荐以免耽误编辑审核；待 v2.0.0 正式发布并补齐最新基准与演示后重新提交新版自荐，感谢！",
+    "项目链接": "",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-17 22:34",
     "评论数": 1,
     "状态": "Issue 元数据待核验"
   },
@@ -84,6 +106,17 @@
     "项目链接": "https://cuttlebook.com/?lang=zh-CN",
     "投稿时间": "",
     "本周最后评论": "2026-12-14 17:50",
+    "评论数": 1,
+    "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14665",
+    "工具": "待识别 #14665",
+    "分类": "待核验（身份未识别）",
+    "介绍": "补充一下近一周的新进展，主帖信息也已一并更新：独立官网 https://githalo.dev/（含 30 秒交互演示）和最新正式版 v0.10.5 已上线，补齐了 Linux（Ubuntu .deb 与通用 AppImage ）、Windows setup.exe 安装包及原生 WSL2 路由，另外新增了多仓标签页、跨仓库提交历史搜索、原生图片对比（Compare / Swipe）、 .gitignore 树状态标识、侧栏拖拽排序和仓库多行备注。",
+    "项目链接": "https://githalo.dev/（含",
+    "投稿时间": "",
+    "本周最后评论": "2026-12-17 16:43",
     "评论数": 1,
     "状态": "Issue 元数据待核验"
   },
@@ -165,14 +198,25 @@
     "状态": "Issue 元数据待核验"
   },
   {
-    "Issue": "https://github.com/ruanyf/weekly/issues/9010",
-    "工具": "待识别 #9010",
+    "Issue": "https://github.com/ruanyf/weekly/issues/15249",
+    "工具": "待识别 #15249",
     "分类": "待核验（身份未识别）",
-    "介绍": "2分钟的爱情故事提示词",
-    "项目链接": "",
+    "介绍": "The \"knock before enter\" scope model is a solid approach—explicit expiry and per-action scoping beats blanket permissions. One detail worth comparing: with MCP over stdio, how are you handling concurrent agent requests when the human isn't at the desk? We ended up defaulting to semi-mode (human out-",
+    "项目链接": "https://github.com/adecubed/gigamail",
     "投稿时间": "",
-    "本周最后评论": "2026-12-16 16:34",
+    "本周最后评论": "2026-12-18 04:09",
     "评论数": 1,
     "状态": "Issue 元数据待核验"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/9010",
+    "工具": "Seedance 2.0 提示词集合站 — 200+ 高质量视频生成提示词，免费、多语言、持续更新",
+    "分类": "待分类（名称已识别）",
+    "介绍": "很多朋友会发 AI 视频，但是提示词却很少发。 我们整理了 200+ 条高质量 Seedance 2.0 提示词，做成了一个开源集合站，持续从 X/Twitter 顶级创作者那里收录更新。 亮点： - 🔍 支持 AI 搜索（不只是关键词搜索） - 🌍 翻译为 16 种语言 - 📥 全量提示词可一键下载 - 🖼️ 部分提示词附带参考图，方便复现 - 🆓 完全免费，开源 在线 Gallery： https://youmind.com/seedance-2-0-prompts GitHub 仓库： https://github.com/YouMind-OpenLab/awesome-see",
+    "项目链接": "",
+    "投稿时间": "2026-02-13 23:17",
+    "本周最后评论": "2026-12-16 16:34",
+    "评论数": 1,
+    "状态": "名称已识别；分类待复核"
   }
 ]

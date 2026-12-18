@@ -348,5 +348,75 @@
     "utc": "Thu, 17 Dec 2026 01:00:15 GMT",
     "links": "",
     "text": " 你好，有兴趣更加深入了解你跟单的产品，方便请联系我的WX：lovedahouse，谢谢。 "
+  },
+  {
+    "idx": 7,
+    "issue": "14122",
+    "author": "kaosZL",
+    "date": "2026-12-17",
+    "time": "2026-12-17 01:31",
+    "utc": "Thu, 17 Dec 2026 01:31:04 GMT",
+    "links": "",
+    "text": " 补充一下近两周的进展（已发布 v1.9.37 (build 284) ）： 新增 28 秒横屏演示视频 （仅含合成交互音效，无版权歌曲）：https://github.com/user-attachments/assets/80a72b49-6ac1-4494-9845-627ff66719b4 上线 官网与智能选包下载页 （按设备区分 32/64 位架构，含国内镜像与 GitHub 直连切换）：https://kaoszl.github.io/ZL_Musicos/ v1.9.36–v1.9.37 完成两轮低配电视流畅度深度优化：默认「流畅模式」（偏好页可切回标准流光特效）、顶栏按 OK 确认切页、Fresco PNG/WebP 降采样、消除圆角 clipPath 与隐藏屏级联重渲染、收紧音频缓冲至 180s 、列表按需滚屏，并新增忽略电池优化（后台防杀）入口；纯逻辑单测扩充至 123 项 。 v1.9.37 实测包体： arm64-v8a 约 16.2 MB 、 armeabi-v7a 约 15.3 MB 、 universal 约 30.5 MB ；同步补齐了英文 README.en.md 与最低/推荐硬件配置参考表。 "
+  },
+  {
+    "idx": 6,
+    "issue": "14058",
+    "author": "qiu86851-debug",
+    "date": "2026-12-17",
+    "time": "2026-12-17 03:26",
+    "utc": "Thu, 17 Dec 2026 03:26:14 GMT",
+    "links": "",
+    "text": " 影刀（杭州分叉智能科技有限公司）｜Java 架构 / Java 技术专家 杭州｜全职｜30–50K·15薪｜AI Native 在 AI 时代，用 Agent 重新定义工程师的工作方式。影刀是一家 AI Native 公司，专注企业自动化，正把 RPA 和 AI Agent 推向真实的企业业务。 我们寻找的不只是画架构图的人：你将定方向，也亲手写核心代码，让系统从设计走向上线并稳定运行。 你将做什么 架构设计与演进： 设计核心系统与平台架构，推动模块拆分、跨系统交付和技术方案取舍。 高并发与稳定性： 治理容量、限流、缓存、消息积压、慢查询，排查线上故障。 推动落地： 跨团队推进技术方案，对上线结果和系统稳定性负责。 期待你 全日制本科及以上，5年以上分布式互联网系统开发经验；有互联网大厂高并发经验优先。主导过平台、中台或核心业务链路系统，能够从方案设计、核心开发到上线交付持续负责。对架构演进、工程质量和真实业务问题有热情，愿意动手解决难题。 想一起把 AI 和自动化真正带进企业业务？欢迎发送简历或介绍到 qiu.qiu@yingdao.com 。 "
+  },
+  {
+    "idx": 5,
+    "issue": "12705",
+    "author": "Spicyfish95",
+    "date": "2026-12-17",
+    "time": "2026-12-17 04:50",
+    "utc": "Thu, 17 Dec 2026 04:50:24 GMT",
+    "links": "",
+    "text": " 没有linux版本的啊 "
+  },
+  {
+    "idx": 4,
+    "issue": "14665",
+    "author": "chobitsX",
+    "date": "2026-12-17",
+    "time": "2026-12-17 08:43",
+    "utc": "Thu, 17 Dec 2026 08:43:11 GMT",
+    "links": "",
+    "text": " 补充一下近一周的新进展，主帖信息也已一并更新：独立官网 https://githalo.dev/（含 30 秒交互演示）和最新正式版 v0.10.5 已上线，补齐了 Linux（Ubuntu .deb 与通用 AppImage ）、Windows setup.exe 安装包及原生 WSL2 路由，另外新增了多仓标签页、跨仓库提交历史搜索、原生图片对比（Compare / Swipe）、 .gitignore 树状态标识、侧栏拖拽排序和仓库多行备注。 "
+  },
+  {
+    "idx": 3,
+    "issue": "13002",
+    "author": "xilanhua12138",
+    "date": "2026-12-17",
+    "time": "2026-12-17 08:49",
+    "utc": "Thu, 17 Dec 2026 08:49:30 GMT",
+    "links": "",
+    "text": " 项目已从早期 v0.5.3 大幅迭代至可开箱体验的主动式个人 Agent（含 Apple 公证安装包与在线互动演示），为避免重复，先关闭本旧帖并重新提交精简版自荐。 "
+  },
+  {
+    "idx": 2,
+    "issue": "14382",
+    "author": "7owel",
+    "date": "2026-12-17",
+    "time": "2026-12-17 14:34",
+    "utc": "Thu, 17 Dec 2026 14:34:12 GMT",
+    "links": "",
+    "text": " 作者注：本仓库目前正在进行 2.0 架构与性能重构，暂先关闭旧版 1.0 自荐以免耽误编辑审核；待 v2.0.0 正式发布并补齐最新基准与演示后重新提交新版自荐，感谢！ "
+  },
+  {
+    "idx": 1,
+    "issue": "15249",
+    "author": "adecubed",
+    "date": "2026-12-17",
+    "time": "2026-12-17 20:09",
+    "utc": "Thu, 17 Dec 2026 20:09:18 GMT",
+    "links": "",
+    "text": " The \"knock before enter\" scope model is a solid approach—explicit expiry and per-action scoping beats blanket permissions. One detail worth comparing: with MCP over stdio, how are you handling concurrent agent requests when the human isn't at the desk? We ended up defaulting to semi-mode (human out-of-band approval of exact send args) specifically because scope pre-auth still leaves room for argument rewriting between \"knock\" and execution. Also curious about your TOTP isolation. We mask sensitive text patterns at the MCP boundary too, but sender identities and filenames remain visible by design complete anonymization turned out to be harder than expected for practical email workflows. I'm the developer https://github.com/adecubed/gigamail "
   }
 ]

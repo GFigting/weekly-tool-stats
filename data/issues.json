@@ -1,5 +1,14 @@
 [
   {
+    "number": 5965,
+    "title": "【工具自荐】美国随机地址生成器 - Random Generator Address US",
+    "state": "open",
+    "labels": "",
+    "created": "2025-01-19T08:30:54Z",
+    "comments": 11,
+    "body": "**什么是美国随机地址生成器呢？**\n\n随着全球化进程的推进，越来越多的人需要准确的国外身份地址信息。无论是为了注册国际网站、购买跨境商品，还是进行市场调研，拥有一个有效的国外地址变得至关重要。\n\n美国地址生成器是一种工具，可以随机生成美国地区的虚拟地址。它的主要功能是为那些没有美国真实地址的用户提供一个有效的替代地址，帮助用户完成各种需求，比如填写订单、注册账户等，只需输入我们提供的美国地址，即可顺利完成相关操作。\n\n**如何使用美国地址生成器？**\n\n打开：[https://addressgenerator.top/us-address-generator](https://addressgenerator.top/us-address-generator)，点击生成新信息即可自动生成一个虚拟信息。\n\n美国地址生成器是一款非常实用的工具，非常容易操作的。\n\n可随机生成美国、荷兰地址、身份信息、手机号码等等基本信息，内容非常详细，该生成器还会随机生成用户名等信息。\n\n生成其他国家地址：\n\n[美国随机地址生成](https://addressgenerator.top/us-address-generator)\n\n[荷兰随机地址生成](https://addressgenerator.top/netherlands-address-generator)\n\n[澳大利亚随机地址生成](https://addressgenerator.top/australian-address-generator)\n\n[英国随机地址生成](https://addressgenerator.top/zh/uk-address-generator)\n\n[香港随机地址生成](https://addressgenerator.top/zh/hk-address-generator)\n\n[法国随机地址生成](https://addressgenerator.top/zh/fr-address-generator)\n\n<img width=\"990\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ee21442b-4f97-4ded-9a4c-002018e11fcb\" />\n\n**其他工具：**\n\n![Image](https://github.com/user-attachments/assets/638129ba-d124-4ca5-b501-e5c7e2911508)"
+  },
+  {
     "number": 6884,
     "title": "【开源自荐】一款免费，易用的变速精灵OpenSpeedy",
     "state": "open",
@@ -18,13 +27,31 @@
     "body": "### 项目名称\nQDav\n### 项目地址\nhttps://qdav.top/\n\n### 功能简介\n方便的将夸克网盘转化为webdav服务，并提供公网访问地址，用户只需花费五分钟，即可将夸克网盘的文件源添加到网易爆米花、vidhub、infuse等主流网盘聚合播放器中\n\n### 解决痛点\n网易爆米花等播放器本身不支持夸克网盘文件源的添加，但支持了webdav协议，通过使用QDav工具，可以快速的将夸克网盘转换为webdav服务，添加到播放器中，并支持媒体的刮削和播放。让用户在没有公网服务器、不懂Alist和OpenList部署的情况下，也能在爆米花等播放器内随时随地观看夸克网盘的资源。\n\n<img width=\"1866\" height=\"1066\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/c9c3e020-b0f4-4907-b9aa-f9f1e8ae2c9c\" />\n\n\n"
   },
   {
+    "number": 8776,
+    "title": "【工具自荐】SubBatch：一款批量获取B站字幕的浏览器插件",
+    "state": "open",
+    "labels": "",
+    "created": "2026-01-21T14:56:12Z",
+    "comments": 5,
+    "body": "### 1. 项目简介\nSubBatch 浏览器插件可以批量获取 B 站的视频字幕，一键导出为 TXT 字幕文件，可以导入 NotebookLM 中作为 AI 知识库的内容。\n\n### 2. 解决痛点\nB 站有非常多优质的干货视频，没有办法非常方便的导出视频字幕作为 AI 知识库的内容。\n\n### 3. 工具亮点\n* 支持 B 站字幕多种导出方式：\n    * 单个视频\n    * 个人主页\n    * 收藏夹\n    * 合集\n    * 视频选集\n    \n* 浏览器支持情况：Chrome、Edge 等（以 Chroium 为内容的浏览器）\n\n### 4. 插件地址\n* Chrome 插件地址：https://chromewebstore.google.com/detail/khokmgnfhchkclncfkeccepcamdannoj?utm_source=item-share-cb\n* Edge 插件地址：https://microsoftedge.microsoft.com/addons/detail/enimmdlbbcfhcefiafpfekjlikohcgmn\n* 插件详细视频讲解地址：https://www.bilibili.com/video/BV1UEzEB8Eiu\n\n### 5. 截图\n<img width=\"3026\" height=\"1892\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/7cf74900-d224-4032-8000-94fe947b8d5b\" />\n\n### 6. 推广理由\n调研了市面上非常多的B站字幕下载的浏览器插件，基本都是只支持下载单个视频的字幕，没有找到像 SubBatch 这样功能非常全面的下载B站字幕的浏览器插件。希望它能进入周刊，帮助到更多想把B站干货视频导入到 NoteBookLM 这样的 AI 知识库的用户。\n"
+  },
+  {
     "number": 8918,
     "title": "拼豆生成大师 - 浏览器端的图片转拼豆图纸工具",
     "state": "closed",
     "labels": "",
     "created": "2026-02-03T14:54:59Z",
-    "comments": 2,
+    "comments": 3,
     "body": "### 拼豆生成大师 (Pixel Bead Art Generator)\n\n官网：https://www.pixelbead.art/\n\n这是一个完全免费、无需登录、且保护隐私（所有处理均在本地浏览器完成）的拼豆图纸生成工具。\n\n**背景与痛点：**\n作为一名拼豆爱好者，发现现有的生成工具大多需要付费订阅、强制注册账号，或者在手机端的操作体验极差。为了解决这些问题，自己开发了这个工具。\n\n**核心功能：**\n*   **100% 本地处理**：基于 Canvas API 和 Web Workers，图片不上传服务器，保护用户隐私。\n*   **品牌色卡支持**：内置 Perler、Hama、Artkal 等主流拼豆品牌色卡，算法自动匹配最近颜色。\n*   **移动端优先**：专门优化了移动端交互，方便用户在制作台边看着手机边拼豆。\n*   **多语言支持**：支持中文、英文、日文、韩文。\n\n**技术栈**：React, Vite, Web Workers (用于高性能图像量化)。\n\n<img width=\"1193\" height=\"885\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/9ce5fadc-4310-48cb-ab07-052f45bbc721\" />"
+  },
+  {
+    "number": 9010,
+    "title": "【开源自荐】Seedance 2.0 提示词集合站 — 200+ 高质量视频生成提示词，免费、多语言、持续更新",
+    "state": "open",
+    "labels": "",
+    "created": "2026-02-13T15:17:50Z",
+    "comments": 1,
+    "body": "很多朋友会发 AI 视频，但是提示词却很少发。\n我们整理了 200+ 条高质量 Seedance 2.0 提示词，做成了一个开源集合站，持续从 X/Twitter 顶级创作者那里收录更新。\n\n亮点：\n- 🔍 支持 AI 搜索（不只是关键词搜索）\n- 🌍 翻译为 16 种语言\n- 📥 全量提示词可一键下载\n- 🖼️ 部分提示词附带参考图，方便复现\n- 🆓 完全免费，开源\n\n在线 Gallery： https://youmind.com/seedance-2-0-prompts\n\nGitHub 仓库： https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts\n\n<img width=\"1470\" height=\"833\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ffbcf1aa-0174-46ae-8a89-75d8097bdc5f\" />"
   },
   {
     "number": 9386,
@@ -61,6 +88,15 @@
     "created": "2026-09-03T07:16:40Z",
     "comments": 1,
     "body": "**AI WorkDeck**：一位执业律师写的开源「律师 IDE」——把整个案子装进一个窗口。\n\n- 文件、AI 对话、依据窗格、浏览器、版本记录在同一个工作台里，工作单位是案件而不是一次提问\n- 编辑器是编译成 WebAssembly 的 LibreOffice，真 .docx；AI 的每处修改都以字符级修订留痕，由人逐条接受或拒绝\n- 桌面端本地存储；另有 Office/WPS 加载项、iOS 取证同步、插件市场\n- AGPL-3.0，macOS / Windows 安装包可直接下载\n\n仓库：https://github.com/zeweihan/aiworkdeck\n官网：https://www.aiworkdeck.com\n\n![工作台截图](https://raw.githubusercontent.com/zeweihan/aiworkdeck/master/.github/assets/workspace-ai.png)"
+  },
+  {
+    "number": 11679,
+    "title": "【工具自荐】HyperCopy：Hyperliquid 交易员分析、监控与自动跟单工具，支持 Web 和 App",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-09-14T05:56:44Z",
+    "comments": 1,
+    "body": "大家好，我自己平时很喜欢炒股和研究交易，也会关注加密货币、美股、黄金、原油这些市场。\n\n平时使用各大交易所的跟单功能时，我发现热门交易员经常有跟单名额限制，平台展示的数据也不够完整，很难真正看清交易员的长期表现、持仓风格和风险；跟单产生收益后，通常还需要给带单员分润。\n\n这些限制让我一直觉得不够自由，也是我后来决定开发 HyperCopy 的主要原因。 所以我开发了 HyperCopy ，希望把“发现交易员—分析表现—监控动态—执行跟单”放进一个产品里。 主要功能有：\n\n发现和筛选交易员 可以根据盈亏、收益率、胜率、最大回撤、夏普比率、持仓方向、杠杆和交易频率等指标筛选交易员，尽量避免只看短期收益排行榜就盲目跟单。\n\n查看交易员历史表现 支持查看当前持仓、最近成交、历史交易、盈亏曲线、仓位分布和风险指标，先了解交易风格，再决定是否跟单。\n\n自动跟单和立即跟单 可以指定交易员自动跟单，也可以看到实时持仓后手动选择立即跟单。开仓后还能根据设置继续跟随加仓、减仓和平仓。\n\n仓位与风险控制 支持按资产比例、仓位比例或固定金额跟单，并可设置止盈止损、最大仓位、滑点保护和保证金保护等参数。不同市场的具体选项会根据交易账户和品种有所区别。\n\n行情和账户监控 可以关注交易员或账户的持仓变化、开平仓动态和风险变化，并接收相应通知。HyperCopy 同时支持 Web 和 APP ，两端账户、监控列表和跟单配置互通，都可以直接查看和管理跟单。 速度方面，目前在线实测，从捕获目标交易员的成交或仓位变化，到跟单订单提交，通常约为 1–2 秒。\n\n体验地址： Web： https://www.hypercopy.net/\n\nApp 下载： https://www.hypercopy.net/download\n\n这是我自己因为喜欢交易而开发的产品，目前仍在持续迭代，也包含部分付费功能。跟单不代表稳赚，建议先观察策略，并用小资金测试。\n\n界面截图：\n\n<img width=\"4008\" height=\"2718\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/8e2bf7eb-7f5f-495d-bafb-dc8c2e30cf81\" />\n\n<img width=\"4008\" height=\"2718\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d0c174eb-1171-4ccf-b360-4ef4557357db\" />"
   },
   {
     "number": 11770,
@@ -126,6 +162,15 @@
     "body": "## 黄历查查\n\n一个用于查询农历、节气和比较传统候选日期的日历工具。网站免注册，当前不展示商业广告。宜忌与候选按本站规则计算，供民俗参考，方法说明公开可读。\n\n- 官网 https://laohuangli.info/\n- 方法说明 https://laohuangli.info/methodology/\n- 香港入伙择日试点 https://laohuangli.info/hk/jiri/banjia/2026/11/\n- Android测试说明 https://laohuangli.info/app/test/\n\n择日工具支持筛选和最多三个候选日比较。香港入伙与装修试点可下载 .ics 全天事件文件，用户自行导入日历并设置提醒，暂未扩展到所有地区和事项。\n\n微信小程序可搜索“黄历查查”。Android仍在测试，公开Alpha与本人内部测试版本不同，测试功能以参与轨道为准。核心历法可离线，主动AI解读和反馈会联网处理相应内容，详见 https://laohuangli.info/app/privacy/ 。\n\n工程仓库目前为私有，方法说明公开。欢迎反馈查询、比较和日历文件导入中遇到的问题。\n"
   },
   {
+    "number": 12705,
+    "title": "【开源自荐】Snow Shot：拥有超丰富功能的高性能截图工具",
+    "state": "open",
+    "labels": "",
+    "created": "2026-10-23T12:27:43Z",
+    "comments": 1,
+    "body": "<img width=\"1491\" height=\"1044\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/8a2ea7d2-1dff-410b-a1eb-24f32734e3e6\" />\n\n- 项目地址：https://github.com/mg-chao/snow-apps\n- 技术栈：Qt Widgets/C++、Rust\n- 项目介绍：基于 Qt Widgets 实现高性能的截图工具，具有现代、美观的 UI并且功能全面。支持滚动截图、屏幕录制、文本识别、表格/公式识别等高阶功能。并提供拼图、分割等便捷图片处理功能。"
+  },
+  {
     "number": 12710,
     "title": "【自荐】Knovum —— 本地优先的 AI 无限画布知识空间（支持跨模态精确溯源与原文防篡改校验）",
     "state": "closed",
@@ -140,8 +185,17 @@
     "state": "open",
     "labels": "",
     "created": "2026-10-24T08:25:35Z",
-    "comments": 4,
+    "comments": 5,
     "body": "## Knovum\n\nKnovum 是一个以本地数据为核心的 AI 知识工作空间。它把笔记、网页、文档、视频和录音汇集到一个视觉空间，让你建立知识之间的联系，利用 AI 深入研究，并将已有知识转化成新的内容与作品。回答会注明来自第几页、哪一段或哪个时间点，资料改动后引用会标为失效。\n\n资料平时散在笔记、浏览器标签、PDF、会议录音和视频里，彼此不通。在 Knovum 里它们进同一个 Space，摊在画布上整理，标出自己的判断（观点、证据、问题、决定）并把它们连起来。问完、读完，再用同一批材料生成文档、带字幕的视频或配音，并留下这件作品用了哪些素材的记录。\n\n- 没有 Knovum 账号，也没有 Knovum 云端，资料库在自己机器上。检索、转写、OCR 下载模型后在本机运行，断网可用。选了云端模型来回答或生成时，只把这次任务需要的上下文发给你选的那家服务商。\n- 引用绑定的是它引用的那一版来源。原文之后被改动，依赖它的旧引用会标成 Detached，而不是继续指向已经变化的内容。\n- 音视频是一等公民，贴一个链接就能存下网页或 YouTube / Bilibili / TikTok / Vimeo 视频。录音可以本地转写，带时间戳和说话人标签，也能做配音、字幕、人声分离和声音克隆。\n- 模型自己选，接 Ollama 或任意 OpenAI 兼容端点，也可以把任务交给机器上已经装好的桌面 Agent（走 ACP）。\n- 有一个默认开启的匿名启动统计，每台安装每个 UTC 日最多一条 `app_started`，只含随机安装标识、版本和平台，不含笔记、文件、搜索词或提示词，设置 → 关于 里可以关掉。\n\n说下限制，暂不支持 Linux，macOS 要求 14+（Apple 芯片和 Intel），Windows 要求 10 版本 2004+（x64）。构建是 ad-hoc 签名、尚未通过 Apple 公证，macOS 首次打开需要在「系统设置 → 隐私与安全性」里点一次\"打开\"。\n\n效果演示：\n\n<img width=\"1280\" alt=\"Knovum 空间总览\" src=\"https://github.com/user-attachments/assets/37880bd9-d39a-4e6e-ae64-dfe4ebee006e\" />\n\n<img width=\"1280\" alt=\"引用落回原文位置\" src=\"https://github.com/user-attachments/assets/7bed19cd-688b-45f8-bd16-e9651efe10cc\" />\n\n开源地址：https://github.com/madebyzan/knovum\n下载：https://github.com/madebyzan/knovum/releases/latest\n官网：https://madebyzan.github.io/knovum/\n\n"
+  },
+  {
+    "number": 12842,
+    "title": "【开源自荐】Diting v0.16.1：7 MB 冷启动单二进制 Rust+V8 引擎，平替 Firecrawl + Playwright",
+    "state": "open",
+    "labels": "",
+    "created": "2026-10-28T05:34:24Z",
+    "comments": 1,
+    "body": "阮老师好，更新一下自荐的开源项目 **Diting**（现已发布 **v0.16.1**，Apache-2.0）。\n\n- **仓库**：https://github.com/yinnho/diting\n- **官网与 47 套件 WPT 交互看板**：https://diting.aginx.net/ · https://diting.aginx.net/wpt.html\n\n**一句话定位**：面向 AI Agent 的单二进制 Rust + V8 Web 信息引擎（零 Chromium、零 Docker、零 Node.js），可在本地直接平替 Firecrawl + Playwright。\n\n现在让 AI Agent 读网页、搜资料或跑自动化，要么拉一套 Chromium + Docker 吃掉每页 ~2 GB 内存，要么把整页 DOM 和截图塞进上下文烧大量 Token。Diting 把完整的 HTTP / TLS 指纹 / DOM / CSS / 纯 CPU 布局绘制与内嵌 V8 塞进单个 Rust 二进制里：\n\n- **7.0 MB 冷启动与高密度并发内存架构（`v0.16.1` 新增）**：通过惰性初始化、V8 指针压缩（`v8_enable_pointer_compression`）、`mimalloc v3` 与 `1 Isolate → N Contexts` 池化，冷启动物理内存压至 **7.0 MB（12.9 MB RSS、12 线程，较 v0.16.0 降 -78.5%）**；**10 路并发 V8 会话整进程仅 76.3 MB（`K=4` 默认）/ 64.0 MB（`K=8` 高密度）**，单会话边际增量仅 **+4.30～5.58 MB**，重型 GitHub SPA 压至 **~55 MB（-74.5%）**，全关 10 会话后回落至 **19.4–21.0 MB**；同时 `appendChild` / `removeChild` DOM 热路径提速 **1.8×**。\n- **硬核标准兼容（可复现）**：官方未修改上游 `web-platform-tests` 47 个 Tier-A 核心套件（10,167 条可执行用例，精选子集而非全量 WPT）单次实测通过 **81.20%（8,256 / 10,167）**、子断言 **98.91%**，其中纯 Rust 零新增外部 crate 实现的 `WebCryptoAPI` 达 **338 / 338（100%，含 SHA-3/Argon2/ML-KEM/ML-DSA）**，支持 RFC 8441 HTTP/2 WebSockets 与多 Isolate 可抢占 Web Workers。\n- **开箱平替 Firecrawl v1/v2 & Playwright**：内置 `/v1/scrape`、`/v1/search`、`/v1/map`（含 `/v2/*` 别名），Firecrawl SDK 仅改 `BASE_URL` 即可切本地零 Chromium 运行；同端口暴露标准 CDP，Playwright 可零 Chromium 直连。\n- **省 Token 提取 + 15 工具内置 MCP**：`/fetch` 支持编号引用 Markdown（`format: \"citations\"` 将长链接折叠为 `[标题][1]`）、按标题 RAG `chunks` 分块、HTML 表格 JSON；执行 `diting mcp` 零 Node.js 启动 15 工具标准 MCP 服务，另默认支持原生 WebMCP 与 21 引擎中文优先元搜索。\n- **自渲染演示视频**：引擎自带确定性 HTML → PDF/PPTX/DOCX/MP4 导出，下面这条 16 秒演示 GIF 即由 Diting `/video` 无 Chromium 自渲染：\n\n![Diting Showcase](https://diting.aginx.net/videos/v0160-release-demo.gif)\n\n五平台预编译包（macOS arm64/x86_64、Linux x86_64/arm64-musl、Windows），支持 `brew install yinnho/tap/diting` 或一行脚本安装。"
   },
   {
     "number": 12873,
@@ -171,6 +225,24 @@
     "body": "每天打开财经新闻，各路观点满天飞：这个要涨、那个要崩……\n可第二天，几乎没人回头看自己说得对不对🤔\n\t\n于是我做了一个必须回头看的 AI 分析师👇\n\t\n✨ Ainance\n\t\nAinance = AI + finance。每天新加坡时间早上 5 点（美股刚收盘），finance-bro（底层的智能体）会读完过去 24 小时的财经新闻，看一遍各个市场的行情，然后发一份早报：\n📰 大白话复盘过去 24 小时：美股、亚洲、加密、大宗商品都发生了什么，每条都附原始新闻链接\n📈 10 个看涨 + 10 个看跌，每个都标 1x～9x 的信心分\n✅ 第二天对答案：每个判断都拿下一个交易时段的真实价格来批改，对就是对、错就是错，全部公开在页面上\n🧠 会长记性：每天把对错总结进一本“错题本”，第二天做判断前先翻一遍\n\t\n🔍 上线前还会自己审稿\n每期发布前，它会把页面渲染出来，在电脑和手机上各截一遍图，对照行情表核对数字、对照日历核对日期，再把措辞改顺\n\t\n📚 每一期都存档，战绩全程公开\n第一期今天早上已经发出，明天早上就有第一张成绩单\n它今天是打脸还是打卡，每天早上来看一眼就知道😂\n\t\n⚠️ AI 写的短线研究观点，每天公开打分，不构成任何投资建议\n\t\nPS：logo 中间那个洞纯属巧合\n\t\n📌 网址：[aeroxy.github.io/ainance](https://aeroxy.github.io/ainance/)（目前是英文的，但用词很简单）"
   },
   {
+    "number": 13002,
+    "title": "自荐开源项目 MoMo Agent (v0.5.3)：Apple Watch 无感录音 · 端侧 CoreML 转录 · Obsidian 式多级双链记忆库",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-11-02T06:58:10Z",
+    "comments": 1,
+    "body": "阮老师好，向周刊自荐一下我们开发的开源个人智能体项目 **MoMo Agent**（现已迭代至 `v0.5.3`）。\n\n- **项目地址**：https://github.com/Miri-Labs/MoMo-Agent\n- **支持平台**：watchOS 10+ / iOS 17+ / macOS 15+（Swift 原生三端客户端 + 本地 Agent 运行时）\n\n### 做了什么事\n\n市面上不少全天候 AI 穿戴硬件（如 Limitless、Plaud）不仅要单独买硬件、按月付费，还必须把全天环境录音上传至云端。MoMo Agent 的思路是：**直接利用用户手腕上已有的 Apple Watch、iPhone 和家里的 Mac，串成一套 100% 本地自托管、零额外按量 API 账单的随身记忆管家。**\n\n1. **穿戴无感采集与 Wi-Fi 快车道**：Apple Watch 后台分片记录日常对话（支持抬腕一键静音与打重点标记，同局域网下自动开启 Wi-Fi 快车道秒级回传；无手表时也支持连接蓝牙耳机采集）。\n2. **手机 CoreML ANE 免费离线转写（$0 成本）**：音频不上云，直接在 iPhone 神经网络引擎（CoreML ANE）本地离线运行 **X-ASR / FunASR-Nano / SenseVoice** + 双级 VAD + 说话人声纹分离。\n3. **内置 Tailscale 与三大订阅 OAuth 热切换**：应用内嵌用户态 Tailscale（`tsnet`）零配置跨网加密直连家中 Mac；直接复用本机已登录的 **OpenAI Codex**、**Claude** 或 **Google Antigravity** 订阅驱动并支持随时热切换，没有额外的按量 API Token 账单。\n4. **Obsidian 式多级双链记忆库 + 每日手账贴纸**：后台 Dream 引擎自动将碎片对话整理成纯本地多级 Markdown 目录树，织入 `[[双向链接]]` 与可点击回听的 `[⏱ 原音]` 证据锚点；严格绑定本人声纹（「本人触发铁律」），只将自己亲口承诺的事项写入 Apple 提醒事项与日历；每天还会对齐真实停留点自动绘制带白边的模切手账贴纸。\n\n### 界面预览\n\n![设备协同概览](https://raw.githubusercontent.com/Miri-Labs/MoMo-Agent/main/docs/assets/devices-3d-zh.png)\n\n![Apple Watch 全天候录音与 iPhone 随身多级记忆库](https://raw.githubusercontent.com/Miri-Labs/MoMo-Agent/main/docs/assets/watch-and-iphone-zh.png)\n\n![Mac 自托管中枢与三大订阅热切换](https://raw.githubusercontent.com/Miri-Labs/MoMo-Agent/main/docs/assets/mac-agent-zh.png)\n\n所有原始录音、声纹库与纯文本 Markdown 记忆知识库均 100% 保存在用户自己的设备本地。欢迎阮老师和大家指正！"
+  },
+  {
+    "number": 13191,
+    "title": "【开源自荐】Setem：macOS 菜单栏语音输入法，Swift 原生实现、内存占用小",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-11-08T08:11:08Z",
+    "comments": 1,
+    "body": "Setem 是我开发的 macOS 菜单栏语音输入法，Swift 原生实现，常驻内存占用小。按住或点按快捷键说话，在浮窗中预览识别结果，定稿后一次性输入到光标处；支持豆包、微信、千问三个云端识别渠道和本机离线模型（Apple 芯片，断网可用）。开源免费，MIT 协议，macOS 15+ 可用。\n\nGitHub：https://github.com/zcyoung2000/Setem\n"
+  },
+  {
     "number": 13271,
     "title": "【工具自荐】Beamlynx：删除一行之前，先看清哪些表依赖它",
     "state": "open",
@@ -186,7 +258,7 @@
     "labels": "",
     "created": "2026-11-11T03:05:11Z",
     "comments": 1,
-    "body": "自荐一个正在维护的开源项目 **ouba-classmate**：面向中文求职与职场场景的一键安装 Agent Skills 套件（适配 Claude Code、Codex、Cursor 与 MCP），附带一份开源的 **《中文 AI 求职 Skill 公开横评》数据集** 与免安装的 **《2026 求职防身情报库》**。\n\n现在很多人用大模型改简历或模拟面试，但纯 Prompt 工具很容易出现两个痛点：**一是“职位权限幻觉”**（把“参与内测、协助整理问答对”自动升格成“主导企业级架构迭代”，真到业务主管面试被追问两句就当场穿帮）；**二是“打分不可复算”**（同一份简历和 JD 连测三次，分数波动高达 15–20 分）。\n\n我们把求职全链路拆解成带**确定性本地校验脚本**的开源组件，支持在终端一行命令按需调用，也提供了免安装的网页体检与静态速查表：\n\n### 目前可以做什么\n\n- **简历 vs JD 确定性算分与证据核查 (`jd-resume-match`)**：强制绑定简历原文行号（`L1..Ln`）核对证据缺口，总分由本地 Python 脚本按数学公式 `floor(100 * Σ(w*c)/Σw + 0.5)` 确定性复算，并提供零网络上传的本地 stdio MCP Server。\n- **中文经历面试连环追问陪练 (`ai-interviewer`)**：不问死记硬背的八股文，专门按目标 JD 对个人真实经历做 0–2 层深挖追问（个人边界、基线分母、方案取舍），每道题给出引用候选人原话的五维点评。\n- **多平台招聘筛选 (`job-search`) & Offer 前公司四态背调 (`sherlock-company`)**：按确认条件整理带原始链接的 HTML/Excel 岗位清单；在接 Offer 前把公司信息按「已证实 / 有线索 / 说法冲突 / 还不知道」整理为核实清单。\n- **《中文 AI 求职 Skill 公开横评 (v0.1)》(`benchmark/`)**：用 3 组合成简历盲测了 GitHub 上 12 个主流中英文求职 Skill（含开源 CSV 数据集与自家项目不做 PDF 排版的短板披露）。\n- **免安装《2026 求职防身情报库》(`radar/`) & 30 秒网页速测机**：即使不安装 CLI，也能直接查阅《大厂经历面试 24 道深挖母题》《JD 15 大黑话解码表》《接 Offer 背调 18 问》，或在网页端 30 秒生成「AI 职业战力诊断小票」。\n\n### 使用方式与开源许可\n\n仓库索引与核心套件采用 **MIT** 许可证，`benchmark/` 横评数据集采用 **CC BY 4.0** 许可证，完全免费开源。\n\n```bash\n# 方式 1：作为 Claude Code 插件市场一键注册\nclaude plugin marketplace add ouxxyy/ouba-classmate\n\n# 方式 2：使用 Agent Skills CLI 一键安装\nnpx skills add ouxxyy/ouba-classmate\n\n# 方式 3：使用 uvx 直接启动本地简历 vs JD 确定性算分 MCP Server\nuvx --from \"git+https://github.com/ouxxyy/jd-resume-match#subdirectory=mcp\" jd-resume-match-mcp --self-test\n```\n\n### 项目链接\n\n- **GitHub 主仓**：https://github.com/ouxxyy/ouba-classmate\n- **在线体验与 30 秒职业战力体检机**：https://ouxxyy.github.io/ouba-classmate/#career-radar\n- **《12 仓中文 AI 求职 Skill 公开横评》报告**：https://github.com/ouxxyy/ouba-classmate/blob/main/benchmark/README.md\n- **《2026 求职防身情报库（24道追问母题 + 背调18问）》**：https://github.com/ouxxyy/ouba-classmate/blob/main/radar/README.md\n\n### 展示预览\n\n![欧八同学 AI Skills 与跳槽涨薪工具合集总览](https://raw.githubusercontent.com/ouxxyy/ouba-classmate/main/assets/banner.png)\n\n欢迎正在看机会、改简历或折腾 Claude Code / MCP 的朋友试用与反馈！\n"
+    "body": "自荐一个正在维护的开源项目 **ouba-classmate**：面向中文求职与职场场景的一键安装 Agent Skills 套件（适配 Claude Code、Codex、Cursor 与 MCP），附带一份开源的 **《中文 AI 求职 Skill 公开横评》数据集**、每日更新的 **「职势雷达」求职情报公开站** 与免安装的 **《2026 求职防身情报库》**。\n\n现在很多人用大模型改简历或模拟面试，但纯 Prompt 工具很容易出现两个痛点：**一是“职位权限幻觉”**（把“参与内测、协助整理问答对”自动升格成“主导企业级架构迭代”，真到业务主管面试被追问两句就当场穿帮）；**二是“打分不可复算”**（同一份简历和 JD 连测三次，分数波动高达 15–20 分）。\n\n我们把求职全链路拆解成带**确定性本地校验脚本**的开源组件，支持在终端一行命令按需调用，也提供了免安装的网页体检与静态速查表：\n\n### 目前可以做什么\n\n- **简历 vs JD 确定性算分与证据核查 (`jd-resume-match`)**：强制绑定简历原文行号（`L1..Ln`）核对证据缺口，总分由本地 Python 脚本按数学公式 `floor(100 * Σ(w*c)/Σw + 0.5)` 确定性复算，并提供零网络上传的本地 stdio MCP Server。\n- **中文/英文经历面试连环追问陪练 (`ai-interviewer`)**：不问死记硬背的八股文，专门按目标 JD 对个人真实经历做 0–2 层深挖追问（个人边界、基线分母、方案取舍），每道题给出引用候选人原话的五维点评。\n- **多平台招聘筛选 (`job-search`) & Offer 前公司四态背调 (`sherlock-company`)**：按确认条件整理带原始链接的 HTML/Excel 岗位清单；在接 Offer 前把公司信息按「已证实 / 有线索 / 说法冲突 / 还不知道」整理为核实清单。\n- **每日更新「职势雷达」公开站 (`oubacareer.com/radar/`)**：持续汇总招聘板异动、职场求职高频问题与日更/周更简报，并提供 RSS 订阅与脱敏 JSON 接口。\n- **《中文 AI 求职 Skill 公开横评 (v0.1)》(`benchmark/`)**：用 3 组合成简历盲测了 GitHub 上 12 个主流中英文求职 Skill（含开源 CSV 数据集与自家项目不做 PDF 排版的短板披露，含中英文版）。\n- **免安装《2026 求职防身情报库》& 30 秒网页速测机**：即使不安装 CLI，也能直接查阅 15 岗位大厂面试库、15 家公司入职客观核查清单、10 岗位简历自检库，或在网页端 30 秒生成「AI 职业战力诊断小票」。\n\n### 使用方式与开源许可\n\n仓库索引与核心套件采用 **MIT** 许可证，`benchmark/` 横评数据集采用 **CC BY 4.0** 许可证，完全免费开源。\n\n```bash\n# 方式 1：作为 Claude Code 插件市场一键注册\nclaude plugin marketplace add ouxxyy/ouba-classmate\n\n# 方式 2：使用 Agent Skills CLI 一键安装\nnpx skills add ouxxyy/ouba-classmate\n\n# 方式 3：使用 uvx 直接启动本地简历 vs JD 确定性算分 MCP Server\nuvx --from \"git+https://github.com/ouxxyy/jd-resume-match#subdirectory=mcp\" jd-resume-match-mcp --self-test\n```\n\n### 项目链接\n\n- **在线主站（95 页岗位/公司/简历/雷达全集 + 30 秒体检机）**：https://oubacareer.com/\n- **每日更新「职势雷达」公网版（含 RSS）**：https://oubacareer.com/radar/\n- **英文站与 12-Repo Benchmark 英文报告**：https://oubacareer.com/en/\n- **GitHub 主仓**：https://github.com/ouxxyy/ouba-classmate\n- **《12 仓中文 AI 求职 Skill 公开横评》报告**：https://github.com/ouxxyy/ouba-classmate/blob/main/benchmark/README.md\n\n### 展示预览\n\n![欧八同学 AI Skills 与跳槽涨薪工具合集总览](https://raw.githubusercontent.com/ouxxyy/ouba-classmate/main/assets/banner.png)\n\n欢迎正在看机会、改简历或折腾 Claude Code / MCP 的朋友试用与反馈！"
   },
   {
     "number": 13278,
@@ -214,6 +286,15 @@
     "created": "2026-11-12T15:26:45Z",
     "comments": 1,
     "body": "我是作者，自荐一个免费网页：https://antonailog.com/more/ai-events/\n\n国内的 AI 活动散在活动行、公众号、社区列表和 Luma 上，同一场活动常被好几个号转发，名字还各写各的。这个页面每天把这些地方翻一遍，合并重复的，整理出每场的时间地点、费用、报名截止、嘉宾和日程，放在一张日历上。\n\n- 日历和时间线：有活动的日子直接显示宣传图和名字；每场一张门票，快到报名截止的标红\n- 筛选和搜索：按城市、线上线下、时间、分类筛选，搜索覆盖活动名、主办方、嘉宾和地点\n- 详情：时间地点、费用、名额和参加门槛，和哪场撞期；地址能在地图里打开，底部有原文和报名链接\n- 收藏的活动可以一次加进苹果日历，也可以订阅每天早上 7 点的邮件简报\n\n不用登录，手机上也能看。\n"
+  },
+  {
+    "number": 13436,
+    "title": "【工具自荐】Oil Studio：Mac 原生录屏剪辑工具，支持离线 Whisper 按字剪画面与 AI Agent 自动录剪",
+    "state": "open",
+    "labels": "",
+    "created": "2026-11-16T14:32:01Z",
+    "comments": 1,
+    "body": "官网地址：https://studio.oiloil.org/\n开源 Skill 仓库（MIT）：https://github.com/oil-oil/oil-studio-skill\n\n为了减少平时录功能演示和口播教程时反复拉波形剪废片的时间，用 Swift 和 Metal 写了一个面向 Apple 芯片（macOS 15+）的原生录屏与剪辑工具 Oil Studio。\n\n主要做了三件事：\n\n- **矢量光标与跟随点击缩放**：视频轨按窗口原生分辨率保存，指针轨迹单独存为矢量数据，导出时按 60fps 合成平滑移动、点击缩放与动态模糊；隐私打码绑定在缩放前的源画面坐标上，镜头推近也不会错位露出密钥。\n- **本机离线 Whisper 逐词剪画面**：音频无需上传云端，在本机转写后，删掉文字即可同步剪掉对应画面和停顿。\n- **内置 `oilstudio` CLI 与 Agent Skill**：可以让 Claude Code 或 Codex 读取词级时间轴、声学停顿和画面交互记录，生成重说删减提案回到应用里人工勾选确认（单步 `⌘Z` 可撤销），也可以自动操作目标窗口录出功能演示并剔除等待空档。\n\n录制、剪辑、离线字幕与 CLI 均可免费下载完整体验（导出采用一次买断制，无订阅；配套 Agent Skill 按 MIT 协议开源）。\n\n![Oil Studio 编辑器概览](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/f1hw9dstydawbr6sgdj3.png)\n\n![按文字稿逐词删减重说与停顿](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/km5j4jtszhk6o20rdtl4.png)\n"
   },
   {
     "number": 13443,
