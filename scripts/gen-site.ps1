@@ -117,46 +117,24 @@ if ($sync.coverageGap) { $syncNote += ' RSS 最新 100 条未覆盖完整检查�
 
 # ── 样式表
 $css = @'
-:root{--ink:#182536;--muted:#647386;--line:#dce4eb;--accent:#126b70;--accent-dark:#0b5055;--bg:#f2f6f6;--paper:#fff;--hero:#122438;--lime:#d6ef82}
+:root{--ink:#152337;--muted:#687789;--line:#d9e1e8;--accent:#d7fa70;--accent-ink:#1b2a23;--teal:#176b70;--paper:#fff;--canvas:#f3f5f3;--navy:#10243a;--soft:#e9efec}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
-body{font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;margin:0;color:var(--ink);background:#f7f8f6}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px 64px}
-header{background:var(--hero);color:#f3f7fa;border-bottom:3px solid var(--lime);padding:32px 0 30px;margin-bottom:25px}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;padding-bottom:0}
-h1{font-size:30px;margin:0;line-height:1.2;letter-spacing:.015em}
-h2{font-size:21px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:.01em}
-h3{font-size:17px;margin:18px 0 8px;color:#24374b}
-a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
-a:hover{text-decoration:underline}
-.sub{color:var(--muted);font-size:14px}.hero-sub{color:#c0cbd5;margin-top:8px}.hero-links{display:flex;gap:10px;align-items:center}.hero-links a{color:#eef5f7;border:1px solid #425466;border-radius:999px;padding:7px 13px;font-size:13px}.hero-links a:first-child{background:var(--lime);border-color:var(--lime);color:#233221;font-weight:700}.hero-links a:hover{text-decoration:none;filter:brightness(1.04)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px;box-shadow:0 2px 8px rgba(20,43,61,.035)}
-.card .num{font-size:28px;font-weight:750;color:var(--accent-dark);letter-spacing:-.03em}
-.card .lab{color:var(--muted);font-size:13px}
-.latest-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 18px;background:#edf4ef;border:1px solid #d4e4d9;border-radius:11px}.latest-card strong{display:block;font-size:16px}.latest-card .latest-meta{color:var(--muted);font-size:13px}.latest-card .latest-action{flex:none;background:var(--accent-dark);color:#fff;padding:8px 13px;border-radius:8px;font-size:13px;font-weight:650}.latest-card .latest-action:hover{text-decoration:none;background:#083f43}
-table{border-collapse:collapse;width:100%;margin:10px 0}
-th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:14px}
-th{background:#edf2f3;color:#34485b;font-weight:650}
-.muted{color:var(--muted)}
-.pill{white-space:nowrap}
-ul.report-list{list-style:none;padding:0;margin:0}
-ul.report-list li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:9px;transition:transform .16s ease,border-color .16s ease}
-ul.report-list li:hover{transform:translateY(-1px);border-color:#b4c6cf}
-ul.report-list li .date{font-weight:600}
-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.badge{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}
-.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:20;background:#fff;padding:10px;border:2px solid var(--accent)}
-.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;margin:12px 0 22px}.category-link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:14px;transition:border-color .15s ease,background .15s ease}.category-link:hover{background:#eef5f2;border-color:#a8c3be;text-decoration:none}.category-count{font-size:12px;font-weight:700;color:var(--accent-dark);background:#e8f2ee;border-radius:999px;padding:2px 8px}
-.directory-tools{position:sticky;top:0;z-index:5;background:rgba(247,248,246,.97);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
-.search-row{display:flex;gap:10px;align-items:center}.search-row input{flex:1;min-width:0;font:inherit;padding:11px 14px;border:1px solid #b9c8ce;border-radius:9px;background:#fff}.search-row input:focus{outline:3px solid #cde5de;border-color:var(--accent)}
-.search-row button,.filter-chip{font:inherit;border:1px solid #c5d0d4;border-radius:9px;padding:9px 13px;background:#fff;color:var(--ink);cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}.search-row button:hover,.filter-chip:hover{background:#edf5f2;border-color:#9bbab3}.search-row button:active,.filter-chip:active{transform:translateY(1px)}.search-row button:disabled{opacity:.45;cursor:default}.search-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}.shortcut-hint{font-size:12px;color:#718092}.shortcut-hint kbd{font:inherit;font-size:11px;padding:2px 5px;border:1px solid #cbd5dc;border-radius:4px;background:#fff;color:#485a68}
-.filter-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}.filter-chip{white-space:nowrap;font-size:13px;padding:6px 11px}.filter-chip[aria-pressed="true"]{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff;font-weight:650}
-.result-count{font-size:13px;color:var(--muted);margin:7px 0 0}.tool-group{scroll-margin-top:145px}.tool-table{background:#fff;border-radius:10px;overflow:hidden}.tool-table th:first-child{width:22%}.tool-table th:last-child{width:90px}.tool-name{font-weight:650;color:#172b3c}.tool-table tbody tr:hover td{background:#f2f7f5}
-.tool-table a{font-weight:650}.tool-table a:focus-visible,.category-link:focus-visible,.filter-chip:focus-visible,.hero-links a:focus-visible{outline:3px solid #a8d8c8;outline-offset:2px}
-.empty-state{display:none;padding:22px;text-align:center;color:var(--muted);border:1px dashed #b9c8ce;border-radius:10px;background:#fff}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-@media (max-width:640px){.wrap{padding-left:16px;padding-right:16px}header{padding:22px 0 20px;margin-bottom:16px}header .wrap{align-items:flex-start}h1{font-size:23px}.hero-links{width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:12px}.card .num{font-size:24px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.category-link{padding:8px 9px;font-size:12px}.latest-card{align-items:flex-start;flex-direction:column;gap:10px}.latest-action{align-self:flex-start}table{display:block;overflow-x:auto;white-space:normal}th,td{padding:7px 9px;font-size:13px;min-width:90px}.tool-table th:first-child{min-width:125px}.tool-table td:nth-child(2){min-width:240px}.tool-table td:last-child{min-width:70px}.search-row button{padding:9px}.directory-tools{margin:0 -16px;padding:10px 16px}.tool-group{scroll-margin-top:155px}.badge{margin-left:0;margin-top:5px}.shortcut-hint{font-size:11px}}
+:root{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{color:inherit}
+.wrap{width:min(1320px,100% - 48px);margin:0 auto}.topbar{background:var(--navy);color:#f3f6f8;border-bottom:4px solid var(--accent)}header{background:var(--navy);color:#f3f6f8;border-bottom:4px solid var(--accent)}.topbar-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.01em;font-size:19px}.brand small{display:block;color:#aab8c5;font-size:11px;font-weight:500;letter-spacing:.12em}.main-nav{display:flex;align-items:center;gap:8px}.main-nav a{color:#dbe4ea;padding:8px 12px;border-radius:999px;font-size:13px}.main-nav a:hover{background:#243d55;color:#fff}.main-nav .nav-feed{background:var(--accent);color:var(--accent-ink);font-weight:750}
+.hero{padding:42px 0 30px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.045em;margin:12px 0 12px;max-width:760px}.hero-copy{font-size:16px;color:var(--muted);max-width:640px;margin:0}.hero-stat{border-left:1px solid #cbd5d4;padding:4px 0 4px 26px;min-width:185px}.hero-stat strong{font-size:38px;line-height:1;color:var(--teal);display:block;letter-spacing:-.05em}.hero-stat span{font-size:12px;color:var(--muted)}
+.latest-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#e5ece7;border:1px solid #d5dfd9;padding:14px 18px;border-radius:12px;margin:0 0 34px}.latest-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#627466;font-weight:800}.latest-strip strong{font-size:16px}.latest-strip .latest-meta{color:var(--muted);font-size:12px}.latest-action{background:var(--navy);color:#fff;padding:8px 13px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}.latest-action:hover{background:var(--teal);text-decoration:none}
+.discovery-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}.discovery-head h2{font-size:28px;line-height:1.1;margin:0;letter-spacing:-.03em}.discovery-head p{color:var(--muted);margin:7px 0 0;font-size:13px}.freshness{font-size:11px;color:var(--muted);text-align:right}.search-box{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #cbd6d5;border-radius:12px;padding:5px 7px 5px 17px;box-shadow:0 7px 24px rgba(20,40,56,.06);margin-bottom:17px}.search-icon{font-size:21px;color:#768b8e}.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:11px 0;font-size:16px}.search-box input::placeholder{color:#9aa6ad}.search-box:focus-within{outline:3px solid #c7e2db;border-color:var(--teal)}.search-box button{border:0;border-radius:8px;background:#eef2ef;padding:8px 12px;cursor:pointer;font-size:12px}.search-box button:disabled{opacity:.45;cursor:default}.key-hint{font-size:10px;color:#829097;white-space:nowrap;padding-right:8px}.key-hint kbd{border:1px solid #d9dfdf;background:#f7f8f6;border-radius:4px;padding:2px 4px;font:inherit;color:#596970}
+.discovery-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}.category-rail{position:sticky;top:18px;padding:10px;background:#e8eeeb;border:1px solid #d9e1dd;border-radius:12px}.rail-title{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#74817d;font-weight:800;padding:5px 9px 9px}.category-option{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:8px;padding:9px 10px;font-size:12px;cursor:pointer}.category-option:hover{background:#f8faf8}.category-option[aria-pressed="true"]{background:var(--navy);color:#fff;font-weight:700}.category-option .count{color:#73817d;font-size:11px}.category-option[aria-pressed="true"] .count{color:var(--accent)}
+.results-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}.result-count{font-size:12px;color:var(--muted)}.view-controls{display:flex;gap:8px;align-items:center}.view-controls select{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px;font-size:12px;color:#41515f}.view-toggle{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;cursor:pointer;color:#5f6f79;font-size:12px}.view-toggle[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tool-card{display:flex;flex-direction:column;min-height:205px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px 13px;box-shadow:0 2px 9px rgba(20,39,56,.025);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}.tool-card:hover{transform:translateY(-2px);border-color:#aabdb9;box-shadow:0 12px 24px rgba(20,39,56,.08)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.tool-category{font-size:10px;letter-spacing:.02em;color:var(--teal);font-weight:750;background:#e8f1ed;padding:4px 7px;border-radius:5px}.issue-link{font-size:10px;color:#7c8994}.tool-card h3{font-size:17px;line-height:1.25;margin:13px 0 7px;letter-spacing:-.015em}.tool-card p{font-size:12px;line-height:1.55;color:#657383;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card-footer{margin-top:auto;border-top:1px solid #edf0f1;padding-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}.tool-date{font-size:10px;color:#89949d}.card-action{font-size:11px;font-weight:750;color:var(--teal)}.card-action:hover{text-decoration:underline}.tool-grid.list-view{grid-template-columns:1fr}.tool-grid.list-view .tool-card{min-height:0;display:grid;grid-template-columns:minmax(150px,.9fr) minmax(220px,2fr) auto;align-items:center;column-gap:16px;padding:12px 15px}.tool-grid.list-view .card-top{grid-column:1}.tool-grid.list-view .tool-card h3{grid-column:1;margin:6px 0 0}.tool-grid.list-view .tool-card p{grid-column:2;grid-row:1/3;margin:0;display:block}.tool-grid.list-view .card-footer{grid-column:3;grid-row:1/3;border:0;padding:0;display:flex;flex-direction:column;align-items:flex-end}.empty-state{display:none;text-align:center;padding:42px 20px;border:1px dashed #bbc9c7;border-radius:12px;color:var(--muted);background:#fff}
+.support-sections{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin:54px 0 0}.support-section h2{font-size:16px;margin:0 0 12px}.report-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin:0;list-style:none}.report-list li{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.report-list li a{font-size:12px;font-weight:750}.report-list .sub{font-size:10px;margin-top:4px;line-height:1.4}.report-list .badge{display:none}.methodology{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}.methodology summary{cursor:pointer;font-weight:700;font-size:12px}.methodology ul{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:11px}.methodology li+li{margin-top:5px}footer{margin:36px 0 0;padding:18px 0 24px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:20;background:#fff;padding:10px;border:2px solid var(--teal)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #a8d8c8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media (max-width:1000px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-layout{grid-template-columns:185px minmax(0,1fr);gap:16px}.tool-grid.list-view .tool-card{grid-template-columns:minmax(120px,.9fr) minmax(180px,1.5fr) auto}.tool-grid.list-view .tool-card p{grid-column:2}}
+@media (max-width:700px){.wrap{width:min(100% - 28px,520px)}.topbar-inner{min-height:60px;align-items:center}.brand{font-size:15px}.brand small{font-size:9px}.main-nav{gap:2px}.main-nav a{padding:7px 8px;font-size:11px}.main-nav a:nth-child(2){display:none}.hero{grid-template-columns:1fr;padding:30px 0 22px;gap:16px}.hero h1{font-size:38px}.hero-copy{font-size:14px}.hero-stat{border-left:0;border-top:1px solid #cbd5d4;padding:12px 0 0;display:flex;align-items:baseline;gap:10px}.hero-stat strong{font-size:28px}.latest-strip{margin-bottom:25px;padding:12px 13px}.latest-strip strong{font-size:14px}.latest-meta{font-size:10px!important}.latest-action{font-size:10px;padding:7px 9px}.discovery-head{align-items:flex-start}.discovery-head h2{font-size:24px}.freshness{font-size:9px;max-width:116px}.search-box{gap:8px;padding-left:11px}.search-box input{font-size:14px}.key-hint{display:none}.discovery-layout{grid-template-columns:1fr;gap:10px}.category-rail{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;overflow:visible;white-space:normal;padding:7px}.rail-title{grid-column:1/-1}.category-option{width:100%;padding:7px 9px;font-size:10px}.category-option .count{margin-left:3px}.results-toolbar{align-items:center}.tool-grid{grid-template-columns:1fr;gap:9px}.tool-card{min-height:0;padding:13px 14px}.tool-card h3{margin-top:10px}.tool-grid.list-view .tool-card{display:flex;align-items:stretch}.tool-grid.list-view .card-top{order:0}.tool-grid.list-view .tool-card h3{order:1}.tool-grid.list-view .tool-card p{order:2;display:-webkit-box;margin-bottom:12px}.tool-grid.list-view .card-footer{order:3;flex-direction:row;align-items:center;border-top:1px solid #edf0f1;padding-top:9px}.support-sections{grid-template-columns:1fr;gap:26px;margin-top:38px}.report-list{grid-template-columns:1fr 1fr}.support-section h2{font-size:15px}}
+@media (max-width:390px){.main-nav a{font-size:10px;padding:6px}.hero h1{font-size:34px}.view-controls select{max-width:116px}.report-list{grid-template-columns:1fr}}
 '@
 Set-Content -Path (Join-Path $docs 'site.css') -Value $css -Encoding utf8
 Set-Content -Path (Join-Path $docs '.nojekyll') -Value '' -Encoding ascii
@@ -167,105 +145,68 @@ function AddLine($s){ [void]$sb.AppendLine($s) }
 AddLine '<!doctype html>'
 AddLine '<html lang="zh-CN"><head><meta charset="utf-8">'
 AddLine '<meta name="viewport" content="width=device-width,initial-scale=1">'
-AddLine '<meta name="theme-color" content="#f8fafc">'
+AddLine '<meta name="theme-color" content="#10243a">'
 AddLine "<title>周刊工具统计 · ruanyf/weekly</title>"
 $cssVersion = [datetimeoffset]::Now.ToUnixTimeSeconds()
 AddLine "<link rel=`"stylesheet`" href=`"site.css?v=$cssVersion`">"
 AddLine '<link rel="alternate" type="application/rss+xml" title="周刊工具统计 RSS" href="feed.xml">'
 AddLine '</head><body>'
 AddLine '<a class="skip-link" href="#directory">跳转到工具目录</a>'
-AddLine '<header><div class="wrap"><div>'
-AddLine '<h1>《ruanyf/weekly》周刊工具统计</h1>'
-AddLine '<div class="sub">从科技爱好者周刊 Issue 评论中识别、分类并持续跟踪的工具项目</div>'
-AddLine '</div><nav class="hero-links" aria-label="快捷入口"><a href="#directory">浏览工具</a><a href="feed.xml">RSS 订阅</a><a href="https://github.com/ruanyf/weekly">周刊源</a></nav>'
-AddLine '</div></header><div class="wrap">'
+AddLine '<header><div class="wrap topbar-inner"><a class="brand" href="./">周刊工具库<small>RUANYF WEEKLY · TOOLS</small></a><nav class="main-nav" aria-label="主导航"><a href="#directory">发现工具</a><a href="#reports">周报归档</a><a class="nav-feed" href="feed.xml">RSS 订阅</a></nav></div></header>'
+AddLine '<main class="wrap">'
 
-# 概览卡片
-AddLine '<div class="cards">'
-AddLine "<div class='card'><div class='num'>$($catRows.Count)</div><div class='lab'>目录收录项目（含待核验）</div></div>"
-AddLine "<div class='card'><div class='num'>$($catGroups.Count)</div><div class='lab'>分类数</div></div>"
-AddLine "<div class='card'><div class='num'>$($items.Count)</div><div class='lab'>RSS 评论快照</div></div>"
+# 搜索优先的发现页 Hero
+$latestDate = if ($latest) { [string]$latest.Date } else { '—' }
+$syncDate = if ($sync.windowToUtc) { ([datetimeoffset]$sync.windowToUtc).ToOffset($zone).ToString('yyyy-MM-dd HH:mm') } else { '尚未同步' }
+AddLine '<section class="hero"><div><div class="eyebrow">Technology tools, curated weekly</div><h1>发现值得一试的<br>工具与项目。</h1><p class="hero-copy">从《科技爱好者周刊》的项目自荐与评论中，整理工具线索、分类和上下文。先搜索，再决定要不要点开。</p></div>'
+AddLine "<div class='hero-stat'><strong>$($catRows.Count)</strong><span>目录条目 · 最近更新 $syncDate（北京时间）</span></div></section>"
+
+# 最新周报压缩为单行次级入口
 if ($latest) {
-  $lc = if ($latest.Summary -match '(\d+) 条；工具项目及待核验线索：(\d+) 项') { "$($Matches[1]) / $($Matches[2])" } else { $latest.Summary }
-  AddLine "<div class='card'><div class='num'>$lc</div><div class='lab'>最新一期 评论 / 线索</div></div>"
-}
-AddLine '</div>'
-
-# 最新一期概览
-if ($latest) {
-  $ld = [string]$latest.Date
-  $lt = [string]$latest.Title
-  $lsum = [string]$latest.Summary
-  $lg = $latest.Generated.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')
-  $llink = "weekly/$($latest.Name).html"
-  AddLine '<section class="latest-card" aria-label="最新周报">'
-  AddLine "<div><strong>最新一期：<span class='muted'>$ld</span></strong><div class='latest-meta'>$lsum · 更新于 $lg（北京时间）</div></div>"
-  AddLine "<a class='latest-action' href='$llink'>查看周报 →</a></section>"
+  $latestSummary = [System.Net.WebUtility]::HtmlEncode([string]$latest.Summary)
+  $latestLink = "weekly/$($latest.Name).html"
+  AddLine "<section class='latest-strip' aria-label='最新周报'><div><div class='latest-label'>本周最新 · $latestDate</div><strong>$latestSummary</strong><div class='latest-meta'>目录收录 $($catRows.Count) 项 · RSS 快照 $($items.Count) 条</div></div><a class='latest-action' href='$latestLink'>打开完整周报 ↗</a></section>"
 }
 
-# 分类统计
-AddLine '<h2>分类统计</h2>'
-AddLine '<nav class="category-grid" aria-label="工具分类">'
+# 搜索、分类筛选、排序与卡片/列表视图
+AddLine "<section id=`"directory`" aria-labelledby=`"directory-title`"><div class=`"discovery-head`"><div><h2 id=`"directory-title`">工具发现</h2><p>搜索名称、介绍或 Issue 编号；分类可组合浏览。</p></div><div class=`"freshness`">RSS 快照：$snapMin — $snapMax<br>UTC+8 · 评论快照，非全年全量</div></div>"
+AddLine '<div class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="试试：本地知识库、截图、AI Agent…" aria-label="搜索工具、功能说明或 Issue 编号" autocomplete="off"><span class="key-hint"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd></span><button id="clear-search" type="button" disabled>清除</button></div>'
+AddLine '<div class="discovery-layout"><aside class="category-rail" aria-label="按分类筛选"><div class="rail-title">分类</div>'
 $groupIndex = 0
-foreach ($g in $catGroups) { AddLine "<a class='category-link' href='#category-$groupIndex'><span>$(& $esc $g.Name)</span><span class='category-count'>$($g.Count)</span></a>"; $groupIndex++ }
-AddLine '</nav>'
-
-# 最近周报列表
-if ($dailyMeta.Count) {
-  AddLine '<h2>往期周报</h2>'
-  AddLine '<ul class="report-list">'
-  foreach ($m in $dailyMeta) {
-    $href = "weekly/$($m.Name).html"
-    $meta = if ($m.Summary) { " — $($m.Summary)" } else { '' }
-    AddLine "<li><a href='$href'><span class='date'>$($m.Date)</span></a><span class='badge'>$($m.Title)</span><div class='sub'>$meta</div></li>"
-  }
-  AddLine '</ul>'
-}
-
-# 年度工具目录
-AddLine '<h2 id="directory">年度工具目录</h2>'
-AddLine '<p class="muted">人工整理的项目目录，按分类分组；目录含有待核验条目，介绍与类别以对应 Issue 正文为准。</p>'
-$categoryNames = @('全部') + @($catGroups | ForEach-Object { $_.Name })
-AddLine '<div class="directory-tools" role="search"><div class="search-row">'
-AddLine '<input id="tool-search" type="search" placeholder="搜索工具、介绍或 Issue 号…" aria-label="搜索工具目录" autocomplete="off">'
-AddLine '<button id="clear-search" type="button">清除</button></div><div class="filter-chips" aria-label="按分类筛选">'
+AddLine "<button class='category-option' type='button' data-filter='*' aria-pressed='true'><span>全部工具</span><span class='count'>$($catRows.Count)</span></button>"
+foreach ($g in $catGroups) { AddLine "<button class='category-option' type='button' data-filter='cat-$groupIndex' aria-pressed='false'><span>$(& $esc $g.Name)</span><span class='count'>$($g.Count)</span></button>"; $groupIndex++ }
+AddLine '</aside><div class="result-main"><div class="results-toolbar"><span id="result-count" class="result-count" aria-live="polite">显示全部工具</span><div class="view-controls"><select id="sort-select" aria-label="排序方式"><option value="name">名称 A–Z</option><option value="category">按分类</option><option value="newest">投稿时间新→旧</option></select><button class="view-toggle" type="button" data-view="grid" aria-pressed="true" aria-label="卡片视图">卡片</button><button class="view-toggle" type="button" data-view="list" aria-pressed="false" aria-label="列表视图">列表</button></div></div><div id="tool-grid" class="tool-grid">'
+$categoryLookup = @{}
 $groupIndex = 0
-foreach ($name in $categoryNames) {
-  $label = if ($name -eq '全部') { '全部分类' } else { $name }
-  $filter = if ($name -eq '全部') { '*' } else { "cat-$groupIndex" }
-  $pressed = if ($name -eq '全部') { 'true' } else { 'false' }
-  AddLine "<button class='filter-chip' type='button' data-filter='$filter' aria-pressed='$pressed'>$(& $esc $label)</button>"
-  if ($name -ne '全部') { $groupIndex++ }
+foreach ($g in $catGroups) { $categoryLookup[$g.Name] = "cat-$groupIndex"; $groupIndex++ }
+foreach ($r in $catRows) {
+  $categoryId = $categoryLookup[$r.Category]
+  $searchText = [System.Net.WebUtility]::HtmlEncode("$($r.Name) $($r.Intro) $($r.Category) $($r.Issue)")
+  $nameAttr = [System.Net.WebUtility]::HtmlEncode([string]$r.Name)
+  $dateAttr = [System.Net.WebUtility]::HtmlEncode([string]$r.Created)
+  $issueNum = ($r.Issue -replace '.*/issues/','')
+  $dateLabel = if ($r.Created) { "投稿 $($r.Created)" } else { '投稿时间待核验' }
+  AddLine "<article class='tool-card' data-category='$categoryId' data-name=`"$nameAttr`" data-created='$dateAttr' data-search=`"$searchText`"><div class='card-top'><span class='tool-category'>$(& $esc $r.Category)</span><a class='issue-link' href='$($r.Issue)' aria-label='查看 Issue $issueNum'>ISSUE #$issueNum ↗</a></div><h3>$(& $esc $r.Name)</h3><p>$(& $esc $r.Intro)</p><div class='card-footer'><span class='tool-date'>$dateLabel</span><a class='card-action' href='$($r.Issue)'>查看项目线索 ↗</a></div></article>"
 }
-AddLine '</div><div class="search-meta"><p class="result-count" id="result-count" aria-live="polite">显示全部工具</p><span class="shortcut-hint"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> 搜索 · <kbd>Esc</kbd> 清除</span></div></div>'
-$groupIndex = 0
-foreach ($g in $catGroups) {
-  AddLine "<section class='tool-group' id='category-$groupIndex' data-category='cat-$groupIndex'><h3>$(& $esc $g.Name)（$($g.Count)）</h3>"
-  AddLine '<table class="tool-table"><thead><tr><th>工具</th><th>介绍</th><th>Issue</th></tr></thead><tbody>'
-  foreach ($r in ($g.Group | Sort-Object Name)) {
-    $searchText = [System.Net.WebUtility]::HtmlEncode("$($r.Name) $($r.Intro) $($g.Name) $($r.Issue)")
-    AddLine "<tr data-search=`"$searchText`"><td class='tool-name'>$(& $esc $r.Name)</td><td>$(& $esc $r.Intro)</td><td><a href='$($r.Issue)'>#$($r.Issue -replace '.*/','')</a></td></tr>"
-  }
-  AddLine "</tbody></table></section>"
-  $groupIndex++
+AddLine '</div><div class="empty-state" id="empty-state">没有匹配结果。清除筛选，或试试更短的关键词。</div></div></div></section>'
+
+# 辅助信息：归档与数据口径下沉
+AddLine '<div class="support-sections"><section id="reports" class="support-section"><h2>周报归档</h2><ul class="report-list">'
+foreach ($m in ($dailyMeta | Select-Object -First 8)) {
+  $href = "weekly/$($m.Name).html"
+  $summary = [System.Net.WebUtility]::HtmlEncode([string]$m.Summary)
+  AddLine "<li><a href='$href'>$($m.Date) 周报 ↗</a><div class='sub'>$summary</div></li>"
 }
-AddLine '<p class="empty-state" id="empty-state">没有匹配的工具，试试其他关键词或分类。</p>'
-AddLine '<script>(function(){const input=document.getElementById("tool-search"),clear=document.getElementById("clear-search"),count=document.getElementById("result-count"),empty=document.getElementById("empty-state"),groups=[...document.querySelectorAll(".tool-group")],rows=groups.flatMap(g=>[...g.querySelectorAll("tbody tr")]),chips=[...document.querySelectorAll(".filter-chip")];let category="*";function update(){const q=input.value.trim().toLocaleLowerCase();let shown=0;for(const group of groups){let inCategory=category==="*"||group.dataset.category===category;let n=0;for(const row of group.querySelectorAll("tbody tr")){const match=inCategory&&(!q||row.dataset.search.toLocaleLowerCase().includes(q));row.hidden=!match;if(match)n++}group.hidden=n===0;shown+=n}count.textContent=q||category!=="*"?`显示 ${shown} / ${rows.length} 个工具`:`显示全部 ${rows.length} 个工具`;clear.disabled=!q&&category==="*";empty.style.display=shown?"none":"block"}function reset(){input.value="";category="*";chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.filter==="*"?"true":"false"));update()}input.addEventListener("input",update);clear.addEventListener("click",()=>{reset();input.focus()});document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();input.focus()}if(e.key==="Escape"&&document.activeElement===input){reset()}});chips.forEach(c=>c.addEventListener("click",()=>{category=c.dataset.filter;chips.forEach(x=>x.setAttribute("aria-pressed",x===c?"true":"false"));update()}));update()})();</script>'
-
-# 数据口径
-AddLine '<h2>数据口径</h2>'
-AddLine '<ul>'
-AddLine "<li>数据源：<code>http://127.0.0.1:1200/github/comments/ruanyf/weekly</code>（本地 RSSHub 实例），每次抓取增量评论。</li>"
-AddLine "<li>RSS 评论快照：$($items.Count) 条，覆盖 $snapMin 至 $snapMax（北京时间 UTC+8）。</li>"
-AddLine "<li>$syncNote</li>"
-AddLine "<li>$rateNote</li>"
-AddLine '<li>RSS 只返回最近 100 条评论；评论数 ≠ 新增工具数，待核验线索 ≠ 全部新增投稿。</li>'
-AddLine '<li>投稿时间取 Issue 创建时间（非软件首发时间）；重复自荐合并；招聘、勘误、撤回项与跨年旧帖排除。</li>'
-AddLine '<li>站点为纯静态，由本地 <code>scripts/gen-site.ps1</code> 从 <code>data/</code> 快照生成后推送，经 GitHub Pages 发布。</li>'
-AddLine '</ul>'
-
-AddLine "<footer>生成时间：$([datetimeoffset]::Now.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')) Asia/Shanghai · 数据与口径见 <a href='https://github.com/GFigting/weekly-tool-stats'>仓库</a></footer>"
-AddLine '</div></body></html>'
+AddLine '</ul></section><section class="support-section"><h2>数据与口径</h2><details class="methodology"><summary>展开来源、同步状态和统计范围</summary><ul>'
+AddLine '<li>数据源为本地 RSSHub 的 ruanyf/weekly Issue 评论 RSS。RSS 每次最多返回最近 100 条，报告为评论快照，不等于全年全量。</li>'
+AddLine "<li>当前 RSS 快照 $($items.Count) 条，覆盖 $snapMin 至 $snapMax（北京时间 UTC+8）。</li>"
+AddLine "<li>$syncNote</li><li>$rateNote</li>"
+AddLine '<li>目录按人工整理归类，含待核验条目；投稿时间取 Issue 创建时间，非软件首发时间。重复 Issue 合并，招聘、勘误及撤回项排除。</li>'
+AddLine '</ul></details></section></div>'
+AddLine "<footer>《ruanyf/weekly》工具发现页 · 生成时间 $([datetimeoffset]::Now.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')) Asia/Shanghai · <a href='https://github.com/GFigting/weekly-tool-stats'>查看数据仓库 ↗</a></footer>"
+AddLine '</main>'
+AddLine '<script>(function(){const input=document.getElementById("tool-search"),clear=document.getElementById("clear-search"),count=document.getElementById("result-count"),empty=document.getElementById("empty-state"),grid=document.getElementById("tool-grid"),cards=[...grid.querySelectorAll(".tool-card")],filters=[...document.querySelectorAll(".category-option")],sort=document.getElementById("sort-select"),views=[...document.querySelectorAll(".view-toggle")];let category="*",view="grid";function render(){const q=input.value.trim().toLocaleLowerCase();const visible=[];for(const card of cards){const match=(category==="*"||card.dataset.category===category)&&(!q||card.dataset.search.toLocaleLowerCase().includes(q));card.hidden=!match;if(match)visible.push(card)}const mode=sort.value;visible.sort((a,b)=>mode==="category"?a.dataset.category.localeCompare(b.dataset.category)||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):mode==="newest"?(b.dataset.created||"").localeCompare(a.dataset.created||"")||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):a.dataset.name.localeCompare(b.dataset.name,"zh-CN"));visible.forEach(card=>grid.appendChild(card));grid.classList.toggle("list-view",view==="list");count.textContent=q||category!=="*"?`显示 ${visible.length} / ${cards.length} 个项目`:`共 ${cards.length} 个项目`;clear.disabled=!q&&category==="*";empty.style.display=visible.length?"none":"block"}function reset(){input.value="";category="*";filters.forEach(button=>button.setAttribute("aria-pressed",button.dataset.filter==="*"?"true":"false"));render()}input.addEventListener("input",render);sort.addEventListener("change",render);clear.addEventListener("click",()=>{reset();input.focus()});filters.forEach(button=>button.addEventListener("click",()=>{category=button.dataset.filter;filters.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));views.forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;views.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));document.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();input.focus()}if(event.key==="Escape"&&document.activeElement===input)reset()});render()})();</script>'
+AddLine '</body></html>'
 $sb.ToString() | Set-Content -Path (Join-Path $docs 'index.html') -Encoding utf8
 
 # ── RSS feed（每期周报一个条目）
