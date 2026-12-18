@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>周刊工具统计 · ruanyf/weekly</title>
+<link>https://GFigting.github.io/weekly-tool-stats/</link>
+<description>科技爱好者周刊 Issue 评论中的工具项目统计与分类（RSS 快照）</description>
+<language>zh-CN</language>
+<atom:link href="https://GFigting.github.io/weekly-tool-stats/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Fri, 18 Dec 2026 09:42:47 +0800</lastBuildDate>
+<item>
+<title>2026-12-18 周刊工具统计</title>
+<link>https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-18-tools.html</link>
+<guid isPermaLink="false">https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-18-tools.html</guid>
+<pubDate>Fri, 18 Dec 2026 09:42:47 +0800</pubDate>
+<description>24 条；工具项目及待核验线索：20 项。</description>
+</item>
+<item>
+<title>2026-12-17 周刊工具统计</title>
+<link>https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-17-tools.html</link>
+<guid isPermaLink="false">https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-17-tools.html</guid>
+<pubDate>Thu, 17 Dec 2026 09:20:38 +0800</pubDate>
+<description>17 条；工具项目及待核验线索：16 项。</description>
+</item>
+<item>
+<title>2026-12-16 周刊工具统计</title>
+<link>https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-16-tools.html</link>
+<guid isPermaLink="false">https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-16-tools.html</guid>
+<pubDate>Wed, 16 Dec 2026 09:17:00 +0800</pubDate>
+<description>13 条；工具项目及待核验线索：12 项。</description>
+</item>
+<item>
+<title>2026-12-15 周刊工具统计</title>
+<link>https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-15-tools.html</link>
+<guid isPermaLink="false">https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-15-tools.html</guid>
+<pubDate>Tue, 15 Dec 2026 09:16:02 +0800</pubDate>
+<description>8 条；工具项目及待核验线索：8 项。</description>
+</item>
+<item>
+<title>2026-12-14 周刊工具统计</title>
+<link>https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-14-tools.html</link>
+<guid isPermaLink="false">https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-14-tools.html</guid>
+<pubDate>Mon, 14 Dec 2026 09:01:16 +0800</pubDate>
+<description>1 条；工具项目及待核验线索：1 项。</description>
+</item>
+<item>
+<title>2026-12-13 周刊工具统计</title>
+<link>https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-13-tools.html</link>
+<guid isPermaLink="false">https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-13-tools.html</guid>
+<pubDate>Sun, 13 Dec 2026 10:50:58 +0800</pubDate>
+<description>14 条；按 Issue 标题和正文筛出的工具项目：9 项。</description>
+</item>
+<item>
+<title>2026-12-11 周刊工具统计</title>
+<link>https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-11-tools.html</link>
+<guid isPermaLink="false">https://GFigting.github.io/weekly-tool-stats/weekly/2026-12-11-tools.html</guid>
+<pubDate>Fri, 11 Dec 2026 19:56:56 +0800</pubDate>
+<description>9 条；按 Issue 标题和正文筛出的工具项目：4 项。</description>
+</item>
+</channel>
+</rss>
+

@@ -24,7 +24,10 @@ $rows = @(foreach ($g in $groups) {
     $projectUrl = ''
     foreach ($comment in $g.Group) {
         if ($comment.text -match 'https?://[^\s"<>]+') {
-            $candidate = $Matches[0].TrimEnd(')',']','.',',',';')
+            $candidate = $Matches[0]
+            $na = [regex]::Match($candidate, '[^\x00-\x7F]')
+            if ($na.Success) { $candidate = $candidate.Substring(0, $na.Index) }
+            $candidate = $candidate.TrimEnd(')',']','.',',',';', '。','，','、','；','：','？','！','（','）','【','】','《','》','·','…')
             if ($candidate -notmatch 'github\.com/ruanyf/weekly/(issues|pull)' -and $candidate -notmatch 'github\.com/notifications/') { $projectUrl = $candidate; break }
         }
     }

@@ -13,4 +13,7 @@ $root = Split-Path -Parent $PSScriptRoot
 # ④ 生成带当日日期的本周动态报告（HTML）
 & (Join-Path $PSScriptRoot 'period-report.ps1')
 
+# ⑤ 生成 GitHub Pages 静态站点（index + weekly 历史周报 + RSS feed）
+& (Join-Path $PSScriptRoot 'gen-site.ps1')
+
 Write-Output ("DONE. reports -> {0}" -f (Join-Path $root 'reports'))

@@ -36,3 +36,11 @@
 已注册系统定时任务「统计每周周刊工具情况」，每日 09:00（北京时间）在独立会话执行，操作目录为本仓库。
 
 每次生成年度 HTML `reports/YYYY-tools.html` 和当日周报 `reports/YYYY-MM-DD-tools.html`。当日周报统计本周（周一零时至运行时间）的工具评论线索，读取 Issue 标题/正文和评论，将已识别工具归类并附项目相关链接；缺少证据的记录标注待核验。评论数不等同于新工具数。RSS 最新 100 条窗口之外的数据可能遗漏；`data/items.json` 会累积已抓取评论，避免滚动窗口覆盖旧条目。GitHub 元数据限流时保留缓存并在报告中注明。
+
+## GitHub Pages 部署
+
+- 站点由 `scripts/gen-site.ps1` 从 `data/` 快照与 `reports/` 历史周报生成到 `docs/`（纯静态，含 `.nojekyll`）。
+- 仓库需开启 Pages：**Settings → Pages → Source** 选「Deploy from a branch」→ 分支 `main` / 目录 `/docs`。
+- 访问地址：`https://GFigting.github.io/weekly-tool-stats/`。
+- RSS 订阅：`https://GFigting.github.io/weekly-tool-stats/feed.xml`（每期周报一个条目，含摘要与发布时间，RFC822）。
+- 数据源（`127.0.0.1:1200` 的 RSSHub）仅在本地可用，因此抓取在本地完成后推送；`run-all.ps1` 已包含站点生成步骤，推送 `docs/` 后 Pages 自动发布。
