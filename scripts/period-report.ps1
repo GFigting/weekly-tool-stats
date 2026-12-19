@@ -7,6 +7,7 @@ $start = [datetimeoffset]::new($now.Year, $now.Month, $now.Day, 0, 0, 0, $zone).
 $stamp = $now.ToString('yyyy-MM-dd')
 $items = @(Get-Content -Raw "$root/data/items.json" | ConvertFrom-Json)
 . (Join-Path $PSScriptRoot 'classify.ps1')
+. (Join-Path $PSScriptRoot 'exclusions.ps1')
 
 # Issue 正文含 Markdown 标记，转纯文本时清理，避免 `**加粗**`、`### 标题` 直接露出。
 function Clear-MarkdownNoise([string]$text) {
@@ -25,9 +26,7 @@ $catalog = Import-Csv "$root/data/catalog.tsv" -Delimiter "`t"
 $metadata = @(Get-Content -Raw "$root/data/issues.json" | ConvertFrom-Json)
 $aliases = @{ '14417' = '14416'; '12447' = '12442'; '12710' = '12737'; '13710' = '13728' }
 $week = @($items | Where-Object { $dt = [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture); $dt -ge $start -and $dt -le $now })
-$jobIssues = @('14058','12953')
-$nonToolIssues = @('14239','14029','4944','14686','5965')
-$groups = $week | Where-Object { $_.issue -notin $jobIssues -and $_.issue -notin $nonToolIssues } | Group-Object { if ($aliases.ContainsKey([string]$_.issue)) { $aliases[[string]$_.issue] } else { [string]$_.issue } }
+$groups = $week | Where-Object { -not (Test-ExcludedIssue ([string]$_.issue)) } | Group-Object { if ($aliases.ContainsKey([string]$_.issue)) { $aliases[[string]$_.issue] } else { [string]$_.issue } }
 $rows = @(foreach ($g in $groups) {
     $c = $catalog | Where-Object issue -eq $g.Name
     $m = $metadata | Where-Object number -eq ([int]$g.Name) | Select-Object -First 1
@@ -60,7 +59,7 @@ $rows = @(foreach ($g in $groups) {
         $categoryBasis = $auto.Basis
     } elseif ($m -and $m.title) {
         $category = '待分类（名称已识别）'
-        $categoryNote = '标题与正文双信号不足或分类冲突'
+        $categoryNote = if ($script:LastClassification.Reason) { $script:LastClassification.Reason } else { '标题与正文未同时命中同一分类' }
         $categoryBasis = '无'
     } else {
         $category = '待核验（身份未识别）'; $categoryNote = $null; $categoryBasis = '无'

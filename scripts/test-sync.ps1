@@ -5,7 +5,8 @@ function Assert($condition, [string]$message) {
 }
 Assert ((Get-CategoryFromTwoSignals 'AI Agent' 'LLM Agent').Category -eq 'AI 与 Agent') 'Unique dual signal failed'
 Assert ($null -eq (Get-CategoryFromTwoSignals 'AI Agent' '无关键词')) 'Single signal classified'
-Assert ($null -eq (Get-CategoryFromTwoSignals 'AI 下载' 'Agent 下载')) 'Conflict classified'
+# AI 与产品形态同分时让产品形态胜出，属于消歧而非冲突。
+Assert ((Get-CategoryFromTwoSignals 'AI 下载' 'Agent 下载').Category -eq '媒体与下载') 'AI tie-break failed'
 
 # 隔离副本：不访问网络，不修改真实数据；夹具目录由 *.tmp 排除提交。
 $fixture = Join-Path (Split-Path $PSScriptRoot -Parent) (([guid]::NewGuid().ToString()) + '.tmp')
@@ -56,4 +57,5 @@ foreach ($mode in @('request-failure','auth-failure','success')) {
     if ($mode -eq 'request-failure') { Assert $status.rateLimited 'Rate limit not recorded' }
   }
 }
+Remove-Item -LiteralPath $fixture -Recurse -Force
 'PASS: classification, auth/request failure, cache retention, checkpoint precision and commit'

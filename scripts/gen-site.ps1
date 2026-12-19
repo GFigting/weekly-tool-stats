@@ -229,6 +229,7 @@ $catRows = foreach ($c in $catalog) {
 # ── 补充本周新线索：目录里没有、但 Issue 已能取到标题+正文的自动分类项目
 # 分类由 classify.ps1 的双信号规则决定；未双命中则标记待核验，不猜分类。
 . (Join-Path $PSScriptRoot 'classify.ps1')
+. (Join-Path $PSScriptRoot 'exclusions.ps1')
 $catalogIssues = @{}
 foreach ($c in $catalog) { $catalogIssues[[string]$c.issue] = $true }
 $weekCutoff = [datetimeoffset]::Now.ToOffset($zone).AddDays(-30)
@@ -237,6 +238,7 @@ $nonToolPattern = '谁在招人|招聘|勘误|错别字|事实错误|错误指�
 $autoRows = foreach ($iss in $issues) {
   $num = [string]$iss.number
   if ($catalogIssues.ContainsKey($num)) { continue }
+  if (Test-ExcludedIssue $num) { continue }
   if (-not $iss.title -or -not $iss.created) { continue }
   if ([string]$iss.title -match $nonToolPattern) { continue }
   if (([datetimeoffset]$iss.created).ToOffset($zone) -lt $weekCutoff) { continue }
@@ -244,13 +246,14 @@ $autoRows = foreach ($iss in $issues) {
   $auto = Get-CategoryFromTwoSignals -Title ([string]$iss.title) -Body $bodyText.Trim()
   $name = (([string]$iss.title) -replace '^\[[^\]]+\]\s*','' -replace '^【[^】]+】\s*','' -replace '^(工具推荐|网站推荐)[:：]?\s*','')
   [pscustomobject]@{
-    Category = if ($auto) { $auto.Category } else { '待核验（身份未识别）' }
+    Category = if ($auto) { $auto.Category } else { '待分类（名称已识别）' }
     Name     = if ($name) { $name } else { "待识别 #$num" }
     Intro    = if ($bodyText.Trim()) { $bodyText.Trim().Substring(0, [Math]::Min(160, $bodyText.Trim().Length)) } else { 'Issue 正文为空，待补充。' }
     Issue    = "https://github.com/ruanyf/weekly/issues/$num"
     Created  = ([datetimeoffset]$iss.created).ToOffset($zone).ToString('yyyy-MM-dd')
     Title    = [string]$iss.title
     Verified = [bool]$auto
+    Reason   = if ($auto) { '' } else { $script:LastClassification.Reason }
   }
 }
 $catRows = @($catRows) + @($autoRows)
