@@ -58,21 +58,21 @@ function Get-CategoryFromTwoSignals {
   #>
   param([string]$Title, [string]$Body)
 
-  $best = $null
+  $matches = @()
   foreach ($category in $script:CategoryRules.Keys) {
     $titleScore = Get-TextSignalScore -Text $Title -Category $category
     $bodyScore  = Get-TextSignalScore -Text $Body  -Category $category
     if ($titleScore -le 0 -or $bodyScore -le 0) { continue }
     $total = $titleScore * 2 + $bodyScore   # 标题权重更高
-    if (-not $best -or $total -gt $best.Total) {
-      $best = [pscustomobject]@{
-        Category   = $category
-        TitleScore = $titleScore
-        BodyScore  = $bodyScore
-        Total      = $total
-        Basis      = '标题+正文'
-      }
+    $matches += [pscustomobject]@{
+      Category   = $category
+      TitleScore = $titleScore
+      BodyScore  = $bodyScore
+      Total      = $total
+      Basis      = '标题+正文'
     }
   }
-  return $best
+  # 多个分类同时具有双信号属于冲突，不按权重猜选。
+  if ($matches.Count -eq 1) { return $matches[0] }
+  return $null
 }

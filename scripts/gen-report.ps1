@@ -33,9 +33,10 @@ $rows = @(foreach ($c in $catalog) {
 
     [pscustomobject][ordered]@{
         '分类'    = $c.category
-        '工具'    = $c.name
-        '介绍'    = $c.intro
+        '工具'    = if ($iss.title) { $iss.title -replace '^\[[^\]]+\]\s*', '' -replace '^【[^】]+】\s*', '' } else { $c.name }
+        '介绍'    = if ($iss.body) { $text = ([string]$iss.body -replace '<[^>]+>', ' ' -replace '\s+', ' ').Trim(); $text.Substring(0, [Math]::Min(300, $text.Length)) } else { $c.intro }
         'Issue'   = "https://github.com/ruanyf/weekly/issues/$($c.issue)"
+        '投稿时间（北京时间）' = $created.ToString('yyyy-MM-dd HH:mm')
         'lastComment' = if ($last) { $last.ToOffset($zone).ToString('yyyy-MM-dd HH:mm') } else { '' }
         'commentCount' = $comments.Count
     }
@@ -85,7 +86,7 @@ $html += "</table>"
 
 # ── 项目明细表（含「项目链接」列）
 $html += "<h2>项目明细</h2>"
-$html += "<table><tr><th>工具</th><th>分类</th><th>介绍</th><th>投稿时间（北京时间）</th><th>最后评论（北京时间</th></tr>"
+$html += "<table><tr><th>工具</th><th>分类</th><th>介绍</th><th>投稿时间（北京时间）</th><th>最后评论（北京时间）</th><th>项目链接</th></tr>"
 # 先从 enriched-urls.csv 读取每个 issue 的首个 URL
 $urlMap = @{}
 $urlCsvData = Import-Csv (Join-Path $data 'enriched-urls.csv') -Delimiter "," -ErrorAction SilentlyContinue
@@ -99,7 +100,8 @@ foreach ($r in ($rows | Sort-Object '分类', 'lastComment' -Descending)) {
     $issueNum = ($r.Issue -replace '.*/issues/(\d+)', '$1')
     $firstUrl = $urlMap[[int]$issueNum]   # 可能为 $null
     $html += "<tr>"
-    $html += "<td><a href='$($r.Issue)' target='_blank'>$($r.工具)</a></td>"
+    $nameHtml = [System.Net.WebUtility]::HtmlEncode([string]$r.工具)
+    $html += "<td><a href='$($r.Issue)' target='_blank'>$nameHtml</a></td>"
     $html += "<td>$($r.分类)</td>"
     # 簡單转义介绍中的 HTML（实际可以用更完善的库）
     $introHtml = $r.介绍 -replace '&', '&amp;' -replace '<', '&lt;' -replace '>', '&gt;'

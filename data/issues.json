@@ -1,5 +1,14 @@
 [
   {
+    "number": "4657",
+    "title": "[在线工具自荐]LaTex在线编辑器-scienhub.com",
+    "state": "open",
+    "labels": "weekly",
+    "created": "2024-06-18T02:41:43Z",
+    "comments": 4,
+    "body": "## ScienHub是什么\r\nScienHub 是一个在线的 LaTeX 写作、编译和分享平台。不必配置复杂的本地环境，您只需要一个浏览器，就可以方便的写作和编译 LaTeX 文档。\r\n您既可以在 ScienHub 上修改论文，书籍；也可以将设计好的模板放在 ScienHub 上与别人分享。\r\n\r\n## ScienHub 有什么特色\r\n- 易用\r\nScienHub 内置方便易用的编辑器，满足日常 LaTeX 写作和编译的大部分需求。 ScienHub 的基础功能都是免费的，例如文档编译、分享等。\r\n\r\n- 高辨识度的 用户/项目 主页\r\n每一个账户和 LaTeX 项目都有自己独立切辨识度高的主页，例如用户主页[Yang]( https://scienhub.com/Yang)，项目主页[CoDA]( https://scienhub.com/Yang/CoDA)。当您和用户分享自己的 LaTeX 项目/模板时，很方便建立品牌辨识度。\r\n- 丰富的模板库\r\nScienHub 的模板库 https://scienhub.com/templates 。ScienHub 设计之初就考虑到了以用户为中心的模板系统，所有的模板都来自用户的项目，每一个公开项目都有可能出现在模板库中，供他人参考。\r\n\r\n## 网站体验地址\r\n[www.scienhub.com](https://www.scienhub.com)\r\n\r\n## 编辑器以及模板库截图\r\n![编辑器](https://github.com/ruanyf/weekly/assets/6624209/19efb255-2348-4133-9889-ac75df6b3217)\r\n\r\n![模板](https://github.com/ruanyf/weekly/assets/6624209/6c4f79b8-07b7-4bc9-b0fb-6eafe855ea98)\r\n"
+  },
+  {
     "number": 5965,
     "title": "【工具自荐】美国随机地址生成器 - Random Generator Address US",
     "state": "open",
@@ -873,6 +882,24 @@
     "body": "1. 项目名称：daily-100-fund\n2. 仓库地址：https://github.com/cp3hxc/daily-100-fund\n3. 在线看板（GitHub Pages 实时实盘）：https://cp3hxc.github.io/daily-100-fund/\n4. 项目简介：\n厌倦了装几十个依赖、烧 Token 让多个 LLM 吵架的 AI 炒股玩具，我用纯 Python 3.9+ 标准库 + SQLite + 零构建静态页面写了个极简的场外基金定投管理工具：\n- **零 pip install、免 API Key 直接跑**：内置公开净值兜底源，克隆后 5 秒就能拉取 8 只核心基金近 3 年真实净值、跑完双基准回测并打开 8 卡看板；\n- **3 条人话规则**：便宜买宽基、留 3 成黄金国债打底、涨贵了卖 20% 高切低，全 JSON 配置；\n- **公开透明实验**：默认纯演练不动真钱；作者本人每天 14:15 真盘投入 100~300 元，下单/对账后自动脱敏推送到 GitHub Pages 公开接受围观（实盘与回测严格分离）。\n\n![看板总览](https://raw.githubusercontent.com/cp3hxc/daily-100-fund/main/docs/assets/dashboard-overview.png)"
   },
   {
+    "number": "15199",
+    "title": "【开源自荐】GiliGili：使用 Rust 和 GPUI 构建的轻量级跨平台哔哩哔哩桌面客户端",
+    "state": "closed",
+    "labels": "weekly",
+    "created": "2026-12-17T07:07:25Z",
+    "comments": 1,
+    "body": "\n自荐一个使用 Rust 和 GPUI 构建的第三方哔哩哔哩桌面客户端，支持 macOS、Windows 和 Linux，采用 MIT 协议开源。\n\n![GiliGili 界面预览](https://raw.githubusercontent.com/mengdehong/GiliGili/main/docs/screenshot/overview.webp)\n\n### 主要特点\n\n- 基于 GPUI 和 libmpv 构建，无需 Electron 或 WebView 渲染主界面。\n- 支持视频、番剧、直播、弹幕、字幕、画中画和 DLNA 投屏。\n- 支持多账号分流，可分别为推荐、搜索、观看记录等用途指定账号。\n- 支持自定义推荐过滤、关键词屏蔽和无痕播放。\n- 支持自定义主题、字体和界面布局。\n\n### 性能表现\n\n在我的测试环境下，GiliGili 的安装包大小为 22 MB，播放 4K 视频时内存占用约 282 MB。\n\n![GiliGili Benchmark](https://raw.githubusercontent.com/mengdehong/GiliGili/main/docs/screenshot/benchmark.png)\n\n### 相关链接\n\n- 项目地址：https://github.com/mengdehong/GiliGili\n- 下载安装：https://github.com/mengdehong/GiliGili/releases\n"
+  },
+  {
+    "number": "15220",
+    "title": "【开源自荐】Continuum Cryo Vault：给 Claude Code / Cursor / Codex 对话日志做的零知识无损加密金库",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-17T09:50:29Z",
+    "comments": 1,
+    "body": "- **项目地址**：https://github.com/continuum-spec/continuum\n- **官网与文档**：https://continuumspec.com\n- **公开同步节点健康检查**：https://vault.continuumspec.com/health\n- **开源协议**：MIT（Python CLI `v0.2.0` 仅 636 行 + Cloudflare Workers/D1 同步服务端 `v0.1.2` 仅 328 行，客户端与服务端全开源可审计）\n\n### 解决什么痛点\n\n深度使用 Claude Code、Cursor、Codex CLI 等 AI 编程工具一段时间后，最容易遇到三个现实问题：\n\n1. **原始记录静默丢失**：例如 Claude Code 默认 30 天清理本地 `.jsonl` 历史，或者换电脑、重装系统后，本地散落的聊天记录直接断档。\n2. **有损摘要丢细节**：市面上很多「AI 记忆」工具靠当前模型把历史对话压缩成 Markdown 摘要或向量片段；一旦原始日志没留存，当时的排错思路、排除过的方案和工具输出就再也找不回来了。\n3. **明文上云不敢用**：开发对话里经常包含私有代码、本地目录结构和内部配置，直接把明文交给第三方云端托管对大多数开发者来说是硬红线。\n\n**Continuum Cryo Vault** 只做一件窄而确定的事：把各工具的**原始无损对话日志**在本地先完成端到端加密，再归档到本地自带存储或零知识同步节点，换机时按 SHA-256 逐字节还原。\n\n### 核心技术特性（均可在源码与离线自检中直接验证）\n\n- **多工具无损采集 + 官方导出包导入**：\n  - 自动发现本地 **Claude Code**（`~/.claude/projects/**/*.jsonl`）、**Cursor**（将 `state.vscdb` 复制到临时目录后以 SQLite `mode=ro` 只读提取 `ItemTable`/`cursorDiskKV`，绝不锁死正在运行的 IDE 数据库）、**Codex CLI**（`~/.codex/sessions/**/*.jsonl`）、**OpenClaw**（`~/.openclaw/workspace/`）与 **Antigravity** 日志。\n  - 支持 `--import-zip` 导入 **ChatGPT / Claude / Google Takeout（Gemini）** 官方导出压缩包，内置路径穿越（zip-slip）拦截与解压上限（单文件 50 MB / 单包总计 150 MB 防 zip-bomb）。\n- **100% 客户端零知识加密**：\n  - 本地 `os.urandom(32)` 生成 256-bit 主恢复密钥（`cvk_...`，`0600` 权限仅存本机，抗 Grover 算法 2^128 等效对称安全，无非对称密钥暴露给服务端）。\n  - 按 900 KB 原文切片，每块独立生成 12 字节随机 nonce，经 `HKDF-SHA256` 派生独立 256-bit DEK，支持 `AES-256-GCM`（默认）或 `ChaCha20-Poly1305`（`--cipher chacha20`），并以 `vault_id|chunk_id|cipher_version` 作为 AAD 防跨库/跨块替换。\n  - 工具名、相对路径、文件 SHA-256 与时间戳全部先 gzip 压缩并封装在 AEAD 密文内部；服务端仅见带密钥的 `HMAC-SHA256` 不透明 `chunk_id`（`chk_` + 40 位 hex）与加密分块。\n- **2 秒离线密码学自检 + 零锁定离线模式**：\n  - 无需注册、无需联网，运行 `python3 vault/continuum_vault.py self-test` 即可在 2 秒内验证两种加密套件均无明文/文件名/工具名泄漏、错密钥解密失败、跨 Vault AAD 替换失败、无损 SHA-256 往返还原以及 zip-slip 拦截。\n  - 既可使用开源 Cloudflare Workers + D1 公开节点（每库 25 MB / 2,000 分块免费额度，Token 仅存 SHA-256 哈希，原子 SQL 控配额，每日脱敏 IP 哈希限流，支持 `nuke --yes` 物理清空远程密文），也可通过 `init --local-only` + `freeze --local-out` 完全离线写入个人 S3 / R2 / 私有 Git / NAS。\n\n### 60 秒体验（Python 3.9+，仅依赖 `cryptography`）\n\n```bash\ngit clone https://github.com/continuum-spec/continuum.git\ncd continuum\npip3 install cryptography\n\n# 2 秒离线验真（不联网、不发数据）\npython3 vault/continuum_vault.py self-test\n\n# 完全离线模式初始化并归档（去掉 --local-only / --local-out 则同步至默认零知识节点）\npython3 vault/continuum_vault.py init --local-only\npython3 vault/continuum_vault.py freeze --local-out ./encrypted-backup\npython3 vault/continuum_vault.py thaw --local-in ./encrypted-backup --out ./restored-history\n```\n\n### 当前坦诚的局限\n\n- 增量同步按文件级 SHA-256 切片（默认假设聊天日志单调追加），若多片文件缩容尚无远端尾片垃圾回收。\n- Cursor 自动发现当前覆盖 macOS / Linux，复制 `state.vscdb` 时暂未连带 `-wal`/`-shm` 副文件；Windows 路径暂需配合 `--path`。\n- Claude Code 自动扫描当前聚焦 `~/.claude/projects/**/*.jsonl`，暂未涵盖同级 `plans/` 与 `file-history/` 目录。\n- 当前只做无损加密归档与还原底座，暂未内置本地加密全文检索、密钥轮换命令或自动敏感词脱敏。\n\n欢迎大家直接审读 636 行 CLI 和 328 行 Worker 代码，拍砖密码学实现或提更多本地 AI 工具日志格式需求。"
+  },
+  {
     "number": "15249",
     "title": "【开源自荐】Wicket：人和 AI Agent 共用的隐私优先 Mac 邮箱（MIT 开源）",
     "state": "open",
@@ -880,14 +907,5 @@
     "created": "2026-12-17T15:00:56Z",
     "comments": 1,
     "body": "- **项目名称**：Wicket\n- **项目地址**：https://github.com/webkubor/wicket\n- **官网演示**：https://wicket.webkubor.online/\n- **开源协议**：MIT\n\n### 项目简介\n\nWicket 是一个免费开源的 Mac 邮箱客户端（Tauri + Vue 桌面端，内置零依赖 Python 命令行），创立之初即以保护隐私为核心，解决两个高频日常痛点：\n\n1. **人走大门**：在一个窗口里统一管理多个 Gmail、163、126、QQ 邮箱，跨账号搜索；列表直接提取并一键复制登录验证码；内置支持 Google Authenticator 迁移二维码的两步验证动态码（TOTP），并支持一键截图打码。\n2. **AI 走小门**：让 Claude Code、Codex、Cursor 等 AI Agent 通过本地 MCP 协议读信或起草回复——Agent 动手前必须先「敲门」申请范围（指定邮箱、发件人/收件地址/主题、动作权限与过期时长），桌面弹出审批框经用户批准后才放行，全程记录审计日志，且动态码绝不暴露给 MCP。\n\n### 隐私与架构特点\n\n- 邮箱密码和 2FA 密钥仅存在本机 macOS 钥匙串，不落明文配置；\n- IMAP 直连邮箱服务器，没有作者中转服务器，不上报使用统计，也不设私有反馈接口；\n- 官网首页做成了一支随鼠标滚动推进的纯代码交互短片，并内置面向 AI 的 `skill.md` 一键接入流程。\n\n![Wicket Agent 审批弹窗](https://raw.githubusercontent.com/webkubor/wicket/main/docs/assets/gate-dialog-light.png)"
-  },
-  {
-    "number": "4657",
-    "title": "[在线工具自荐]LaTex在线编辑器-scienhub.com",
-    "state": "open",
-    "labels": "weekly",
-    "created": "2024-06-18T02:41:43Z",
-    "comments": 4,
-    "body": "## ScienHub是什么\r\nScienHub 是一个在线的 LaTeX 写作、编译和分享平台。不必配置复杂的本地环境，您只需要一个浏览器，就可以方便的写作和编译 LaTeX 文档。\r\n您既可以在 ScienHub 上修改论文，书籍；也可以将设计好的模板放在 ScienHub 上与别人分享。\r\n\r\n## ScienHub 有什么特色\r\n- 易用\r\nScienHub 内置方便易用的编辑器，满足日常 LaTeX 写作和编译的大部分需求。 ScienHub 的基础功能都是免费的，例如文档编译、分享等。\r\n\r\n- 高辨识度的 用户/项目 主页\r\n每一个账户和 LaTeX 项目都有自己独立切辨识度高的主页，例如用户主页[Yang]( https://scienhub.com/Yang)，项目主页[CoDA]( https://scienhub.com/Yang/CoDA)。当您和用户分享自己的 LaTeX 项目/模板时，很方便建立品牌辨识度。\r\n- 丰富的模板库\r\nScienHub 的模板库 https://scienhub.com/templates 。ScienHub 设计之初就考虑到了以用户为中心的模板系统，所有的模板都来自用户的项目，每一个公开项目都有可能出现在模板库中，供他人参考。\r\n\r\n## 网站体验地址\r\n[www.scienhub.com](https://www.scienhub.com)\r\n\r\n## 编辑器以及模板库截图\r\n![编辑器](https://github.com/ruanyf/weekly/assets/6624209/19efb255-2348-4133-9889-ac75df6b3217)\r\n\r\n![模板](https://github.com/ruanyf/weekly/assets/6624209/6c4f79b8-07b7-4bc9-b0fb-6eafe855ea98)\r\n"
   }
 ]

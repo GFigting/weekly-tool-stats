@@ -1,5 +1,6 @@
 param(
-    [string]$FeedUrl = 'http://127.0.0.1:1200/github/comments/ruanyf/weekly'
+    [string]$FeedUrl = 'http://127.0.0.1:1200/github/comments/ruanyf/weekly',
+    [switch]$DeferCheckpoint
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,7 +15,7 @@ $logPath = Join-Path $data 'run-log.json'
 $itemsPath = Join-Path $data 'items.json'
 $log = $null
 if (Test-Path -LiteralPath $logPath) {
-    $log = Get-Content -Raw -Encoding utf8 $logPath | ConvertFrom-Json
+    $log = Get-Content -Raw -Encoding utf8 $logPath | ConvertFrom-Json -DateKind String
 }
 
 # Capture a fixed upper boundary before the network request. Items published
@@ -104,13 +105,16 @@ Move-Item -LiteralPath $itemsTemp -Destination $itemsPath -Force
 
 $completed = [datetimeoffset]::UtcNow
 $newLog = [ordered]@{
-    lastSyncAtUtc       = $syncTo.ToString('o')
-    lastFetchedUtc      = $syncTo.ToString('o') # backwards compatibility
+    lastSyncAtUtc       = $(if ($DeferCheckpoint) { $checkpoint.ToString('o') } else { $syncTo.ToString('o') })
+    lastFetchedUtc      = $(if ($DeferCheckpoint) { $checkpoint.ToString('o') } else { $syncTo.ToString('o') })
+    checkpointHeld      = [bool]$DeferCheckpoint
     lastRunStartedUtc   = $syncStarted.ToString('o')
     lastRunCompletedUtc = $completed.ToString('o')
     windowFromUtc       = $checkpoint.ToString('o')
     windowToUtc         = $syncTo.ToString('o')
     fetchedCount        = $rows.Count
+    issueCommentCount   = @($rows | Where-Object issue).Count
+    nonIssueCount       = @($rows | Where-Object { -not $_.issue }).Count
     totalComments       = $orderedRows.Count
     feedItemCount       = $feedItems.Count
     feedOldestUtc       = $feedOldest.ToString('o')
@@ -125,4 +129,4 @@ $zone = [TimeSpan]::FromHours(8)
 $fromLocal = $checkpoint.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')
 $toLocal = $syncTo.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')
 $gapText = if ($coverageGap) { ' COVERAGE_GAP=True (RSS 100 条窗口未覆盖检查点)' } else { '' }
-Write-Output ("SYNC_FROM={0} SYNC_TO={1} FETCHED={2} TOTAL={3} RSS_ITEMS={4} CHECKPOINT={5}{6}" -f $fromLocal, $toLocal, $rows.Count, $orderedRows.Count, $feedItems.Count, $syncTo.ToString('o'), $gapText)
+Write-Output ("SYNC_FROM={0} SYNC_TO={1} FETCHED={2} TOTAL={3} RSS_ITEMS={4} CHECKPOINT={5} HELD={6}{7}" -f $fromLocal, $toLocal, $rows.Count, $orderedRows.Count, $feedItems.Count, $newLog.lastSyncAtUtc, [bool]$DeferCheckpoint, $gapText)

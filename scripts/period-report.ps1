@@ -60,26 +60,26 @@ $rows = @(foreach ($g in $groups) {
         $categoryBasis = $auto.Basis
     } elseif ($m -and $m.title) {
         $category = '待分类（名称已识别）'
-        $categoryNote = if ($auto) { $null } else { '标题与正文关键词未同时命中' }
+        $categoryNote = '标题与正文双信号不足或分类冲突'
         $categoryBasis = '无'
     } else {
         $category = '待核验（身份未识别）'; $categoryNote = $null; $categoryBasis = '无'
     }
-    $name = if ($c) { $c.name } elseif ($m -and $m.title) { (($m.title -replace '^\[[^\]]+\]\s*','') -replace '^【[^】]+】\s*','') -replace '^(工具推荐|网站推荐)[:：]?\s*','' } else { "待识别 #$($g.Name)" }
+    $name = if ($m -and $m.title) { (($m.title -replace '^\[[^\]]+\]\s*','') -replace '^【[^】]+】\s*','') -replace '^(工具推荐|网站推荐)[:：]?\s*','' } elseif ($c) { $c.name } else { "待识别 #$($g.Name)" }
     $issueTitle = if ($m -and $m.title) { [string]$m.title } else { '' }
-    # 介绍优先级：目录简介 → Issue 正文首段 → 评论正文。
+    # 介绍优先级：Issue 正文 → 目录简介 → 评论正文。
     $bodyText = if ($m) { Clear-MarkdownNoise ((($m.body -replace '<[^>]+>', ' ') -replace '\s+', ' ').Trim()) } else { '' }
     if (-not $bodyText -and $c -and $c.intro) { $bodyText = [string]$c.intro }
     $commentText = (($g.Group | Select-Object -First 1).text -replace '\s+', ' ').Trim()
     $introSource = if ($bodyText) { $bodyText } else { $commentText }
-    $intro = if ($c) { $c.intro } else { $introSource.Substring(0, [Math]::Min(300, $introSource.Length)) }
+    $intro = $introSource.Substring(0, [Math]::Min(300, $introSource.Length))
     $created = if ($m) { ([datetimeoffset]$m.created).ToOffset($zone).ToString('yyyy-MM-dd HH:mm') } else { '' }
     $status = if ($catalogSignal) {
         if ($m) { if ($categoryNote) { "已分类；$categoryNote" } else { '已分类' } } else { '已分类；投稿时间待核验' }
     } elseif ($auto) {
         '自动分类（标题+正文双信号）；待人工复核'
     } elseif ($m) {
-        '名称已识别；分类待复核'
+        "名称已识别；分类待复核；$categoryNote"
     } else {
         'Issue 元数据待核验'
     }
@@ -91,9 +91,11 @@ $unverified = @($rows | Where-Object { $_.状态 -eq 'Issue 元数据待核验' 
 $refresh = Get-Content -Raw "$root/data/refresh-status.json" | ConvertFrom-Json
 $sync = Get-Content -Raw "$root/data/run-log.json" | ConvertFrom-Json
 $refreshNote = if ($refresh.rateLimited) { "GitHub Issue 接口限流；使用缓存 $($refresh.cached) 条，新增投稿时间待补核。" } else { "本次刷新 $($refresh.fetched) 条 Issue 元数据，缓存 $($refresh.cached) 条。" }
+if (-not $refresh.success) { $refreshNote += " 刷新未完成：$($refresh.failureReason)；缺失 $($refresh.missingAfter) 条。" }
 $syncFrom = if ($sync.windowFromUtc) { ([datetimeoffset]$sync.windowFromUtc).ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss') } else { '未记录' }
 $syncTo = if ($sync.windowToUtc) { ([datetimeoffset]$sync.windowToUtc).ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss') } else { '未记录' }
 $syncNote = "同步窗口：$syncFrom 至 $syncTo（北京时间，左开右闭）；本次新增评论 $($sync.fetchedCount) 条。"
+if ($sync.checkpointHeld) { $syncNote += ' Issue 刷新失败，检查点保留，下次重试同一窗口。' }
 if ($sync.coverageGap) { $syncNote += ' RSS 最近 100 条窗口未覆盖完整检查点，存在历史遗漏线索。' }
 $dates = @($items | ForEach-Object { [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture) } | Sort-Object)
 $groupsByCategory = $rows | Group-Object 分类 | Sort-Object Count -Descending

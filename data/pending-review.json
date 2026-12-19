@@ -28,41 +28,41 @@
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/13803",
     "工具": "faster-mac-use (fmu)：不抢鼠标焦点的 macOS 后台浏览器与原生应用 AI 操控引擎",
-    "分类": "系统与服务器",
+    "分类": "待分类（名称已识别）",
     "介绍": "你好阮老师，自荐一个开源的 macOS 后台 AI Agent 操控工具 faster-mac-use (fmu)（跑分与在线回放：clifan.com/faster-mac-use），解决 Claude Code / Codex 操作电脑时频繁抢占物理鼠标焦点、以及 Playwright MCP 跑 10 步烧掉 23 万 token 的痛点。 它通过单个 268-token 的 MCP/CLI 工具同时驱动 Chrome 后台 \"🤖 Agent\" 标签组（免 Chrome 144 远程调试弹窗）、Swift AXObserver 原生无障碍树增量 diff（< 1 ms）与 Apple ",
     "项目链接": "https://clifan.com/faster-mac-use/",
     "投稿时间": "2026-11-26 12:43",
     "本周最后评论": "2026-12-14 08:42",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【开源自荐】faster-mac-use (fmu)：不抢鼠标焦点的 macOS 后台浏览器与原生应用 AI 操控引擎",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14034",
     "工具": "工具自荐：中转查，逐项检查大模型 API 的接入兼容性",
-    "分类": "AI 与 Agent",
+    "分类": "待分类（名称已识别）",
     "介绍": "自荐一个给使用第三方大模型 API 的开发者用的小工具：中转查。我是网站运营者。 调试时，中转接口返回 HTTP 200，甚至返回预期的模型名，仍可能在流式响应、结构化输出或工具参数上和客户端的预期不一致。这个工具把这些检查拆开，展示逐项结果，帮助定位问题。 例如，这份公开 Claude 接口报告 的 7 项检查仅通过 3 项，可以对照查看 JSON 和工具参数检查。它记录的是一次测试，不能证明真实上游身份或长期稳定性。可先看检测方法；工具不另收费，实际调用可能消耗被测服务额度。",
     "项目链接": "https://zhongzhuancha.com/transit",
     "投稿时间": "2026-11-30 11:54",
     "本周最后评论": "2026-12-14 21:31",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "工具自荐：中转查，逐项检查大模型 API 的接入兼容性",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14122",
     "工具": "ZL-Music TV：专为 Android TV 打造的流光逐字歌词大屏音乐播放器，支持手机扫码掌控",
-    "分类": "媒体与下载",
+    "分类": "待分类（名称已识别）",
     "介绍": "ZL-Music TV 是一款面向 Android TV / 电视盒子（同时支持横屏平板与车机触控）的开源大屏音乐播放器（Apache-2.0，基于 React Native + TypeScript 构建，兼容洛雪生态音源与多端同步服务）。 做这个项目的初衷很简单：想在客厅 4K 大屏上舒服听歌，但电视上现有音乐软件普遍广告多、遥控器焦点乱飞、用遥控器打字更是折磨人。于是我们坚持一个设计原则——「电视负责好看好听，手机负责一切输入」： 客厅大屏沉浸美学：参考 Apple Music TV 与 Coda 视觉体验，播放页搭载专辑主色驱动的动态流光背景与毫秒级逐字扫光歌词（长按歌词进入全屏大字模",
     "项目链接": "https://github.com/user-attachments/assets/80a72b49-6ac1-4494-9845-627ff66719b4",
     "投稿时间": "2026-12-02 08:10",
     "本周最后评论": "2026-12-17 09:31",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【开源自荐】ZL-Music TV：专为 Android TV 打造的流光逐字歌词大屏音乐播放器，支持手机扫码掌控",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14242",
@@ -80,21 +80,21 @@
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14429",
     "工具": "ThsFund-Skill：同花顺爱基金官方交易 Agent Skill，让 AI 直接查持仓、买场外基金、跑定投",
-    "分类": "AI 与 Agent",
+    "分类": "待分类（名称已识别）",
     "介绍": "项目名称：ThsFund-Skill（同花顺爱基金官方交易 Skill） 项目地址：https://github.com/Hithink-Tech-Org/ThsFund-Skill 一句话简介：将它装进 Claude Code、Cursor、Codex 等支持 Skills 的 AI 工具后，可以直接用自然语言查场外基金持仓、买卖基金、撤单，并支持规则可控的快捷/自动定投。 核心特点 1. 带着真实持仓聊调仓：AI 直接读取你的真实持仓与今日盈亏，算完仓位顺手就能下单，不用再截屏或手抄份额。 2. 支持快捷与自动下单（v0.3.0）：默认每笔交易都会先列明细、由你确认后再提交；说一句“开启快",
     "项目链接": "",
     "投稿时间": "2026-12-07 14:41",
     "本周最后评论": "2026-12-14 19:44",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【开源自荐】ThsFund-Skill：同花顺爱基金官方交易 Agent Skill，让 AI 直接查持仓、买场外基金、跑定投",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14610",
-    "工具": "hi harness（小嗨）",
+    "工具": "hi harness（小嗨）：一个持续推进目标的Personal Agent",
     "分类": "AI 与 Agent",
-    "介绍": "持续推进长期目标的 Personal Agent，可持续跟进变化并在需要时联系用户。",
+    "介绍": "我们开源了hi harness，它是一个Personal Agent框架。 它和codex/claude code这类harness不同的地方在于：当你设置完目标和事件渠道后，它能主动帮你推进任务，不用你持续发出query。 因此，它更像一个没有绑定底层harness与模型，也没有绑定事件来源的开源版muse。 已经内置了不少事件源，你也可以自己使用webhook自定义事件。 目前已经支持了codex/pi/opencode/openclaw等harness，mac和windows端都已经支持。 更多harness和客户端也在路上！ 欢迎大家体验，也欢迎开源贡献者前来提bug，提pr。 BTW",
     "项目链接": "https://github.com/hi-harness/hi-harness/releases/tag/v1.2.0",
     "投稿时间": "2026-12-09 17:56",
     "本周最后评论": "2026-12-16 21:20",
@@ -106,28 +106,28 @@
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14665",
     "工具": "GitHalo：基于 Rust + GPUI 的原生跨平台桌面 Git 客户端",
-    "分类": "开发与前端工程",
+    "分类": "待分类（名称已识别）",
     "介绍": "自荐一下我的开源项目 GitHalo。 GitHalo 是一款使用 Rust 和 GPUI（与 Zed 编辑器同源的 GPU 渲染框架）开发的原生桌面 Git 客户端，Apache-2.0 协议开源，本地运行、免注册登录，面向经常同时维护多个仓库与 Git Worktree 的开发者。 官网与 30 秒互动演示：https://githalo.dev/ 40 秒实操视频：https://www.youtube.com/watch?v=OHC3tVGeIRA 解决的问题 日常开发经常需要同时跟进多个业务仓、公共组件库以及多个 worktree 分支：Electron / JVM 客户端在多仓切换",
     "项目链接": "https://githalo.dev/",
     "投稿时间": "2026-12-10 16:21",
     "本周最后评论": "2026-12-17 16:43",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【开源自荐】GitHalo：基于 Rust + GPUI 的原生跨平台桌面 Git 客户端",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14701",
     "工具": "Remote Control：开源免账号跨平台高刷远程桌面、手机导播台与 AI Agent 跨设备控制工具",
-    "分类": "系统与服务器",
+    "分类": "待分类（名称已识别）",
     "介绍": "项目地址：https://github.com/Peteroooooooo/remote-control 国内镜像（CNB）：https://cnb.cool/peteroooooooo/remote-control/-/releases 在线界面预览：https://peteroooooooo.github.io/remote-control/?lang=zh 开源协议：AGPL-3.0 简介 Remote Control 是一款基于 Rust 与 iroh（QUIC P2P）构建的开源跨平台远程桌面、终端与 AI Agent 控制工具。无需注册账号，现已覆盖 Windows / macOS",
     "项目链接": "",
     "投稿时间": "2026-12-11 02:13",
     "本周最后评论": "2026-12-14 17:54",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【开源自荐】Remote Control：开源免账号跨平台高刷远程桌面、手机导播台与 AI Agent 跨设备控制工具",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14826",
@@ -158,15 +158,15 @@
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14928",
     "工具": "Easy Resume：免注册、纯浏览器本地运行的免费简历制作与 ATS 检测工具箱",
-    "分类": "求职与职场",
+    "分类": "待分类（名称已识别）",
     "介绍": "推荐自己开发维护的免费纯本地简历制作与求职工具箱：Easy Resume（AI 简历陪练）。 做这个工具的初衷，是解决不少在线简历网站“编辑免费、导出才收会员费或带水印、必须手机号登录并把个人履历上传云端”的问题。核心功能全部在当前浏览器本地运行，无需注册账号： 1. 免注册在线编辑与全格式无水印导出：提供 12 套原创单双栏模板，标注了每套模板在网申系统（ATS）中的实测解析风险；支持免费无水印导出带真实可复制文字层的 PDF、可二次编辑的标准 Word（.docx）、JSON 备份与 Markdown。 2. 拆出了几个开箱即用的纯本地求职小工具： 简历 ATS 与 PDF 文字层检查：本",
     "项目链接": "https://github.com/Edifier-Ai/EasyResume",
     "投稿时间": "2026-12-14 12:58",
     "本周最后评论": "2026-12-14 14:15",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【工具自荐】Easy Resume：免注册、纯浏览器本地运行的免费简历制作与 ATS 检测工具箱",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/15028",
@@ -182,29 +182,42 @@
     "分类依据": "标题+正文"
   },
   {
+    "Issue": "https://github.com/ruanyf/weekly/issues/15220",
+    "工具": "Continuum Cryo Vault：给 Claude Code / Cursor / Codex 对话日志做的零知识无损加密金库",
+    "分类": "AI 与 Agent",
+    "介绍": "项目地址：https://github.com/continuum-spec/continuum 官网与文档：https://continuumspec.com 公开同步节点健康检查：https://vault.continuumspec.com/health 开源协议：MIT（Python CLI v0.2.0 仅 636 行 + Cloudflare Workers/D1 同步服务端 v0.1.2 仅 328 行，客户端与服务端全开源可审计） 解决什么痛点 深度使用 Claude Code、Cursor、Codex CLI 等 AI 编程工具一段时间后，最容易遇到三个现实问题： 1. 原始",
+    "项目链接": "https://github.com/continuum-spec/continuum/releases/tag/v0.3.0",
+    "投稿时间": "2026-12-17 17:50",
+    "本周最后评论": "2026-12-18 12:24",
+    "评论数": 1,
+    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "Issue标题": "【开源自荐】Continuum Cryo Vault：给 Claude Code / Cursor / Codex 对话日志做的零知识无损加密金库",
+    "分类依据": "标题+正文"
+  },
+  {
     "Issue": "https://github.com/ruanyf/weekly/issues/15249",
     "工具": "Wicket：人和 AI Agent 共用的隐私优先 Mac 邮箱（MIT 开源）",
-    "分类": "AI 与 Agent",
+    "分类": "待分类（名称已识别）",
     "介绍": "项目名称：Wicket 项目地址：https://github.com/webkubor/wicket 官网演示：https://wicket.webkubor.online/ 开源协议：MIT 项目简介 Wicket 是一个免费开源的 Mac 邮箱客户端（Tauri + Vue 桌面端，内置零依赖 Python 命令行），创立之初即以保护隐私为核心，解决两个高频日常痛点： 1. 人走大门：在一个窗口里统一管理多个 Gmail、163、126、QQ 邮箱，跨账号搜索；列表直接提取并一键复制登录验证码；内置支持 Google Authenticator 迁移二维码的两步验证动态码（TOTP），并",
     "项目链接": "https://github.com/adecubed/gigamail",
     "投稿时间": "2026-12-17 23:00",
     "本周最后评论": "2026-12-18 04:09",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【开源自荐】Wicket：人和 AI Agent 共用的隐私优先 Mac 邮箱（MIT 开源）",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/9010",
     "工具": "Seedance 2.0 提示词集合站 — 200+ 高质量视频生成提示词，免费、多语言、持续更新",
-    "分类": "AI 与 Agent",
+    "分类": "待分类（名称已识别）",
     "介绍": "很多朋友会发 AI 视频，但是提示词却很少发。 我们整理了 200+ 条高质量 Seedance 2.0 提示词，做成了一个开源集合站，持续从 X/Twitter 顶级创作者那里收录更新。 亮点： 🔍 支持 AI 搜索（不只是关键词搜索） 🌍 翻译为 16 种语言 📥 全量提示词可一键下载 🖼️ 部分提示词附带参考图，方便复现 🆓 完全免费，开源 在线 Gallery： https://youmind.com/seedance-2-0-prompts GitHub 仓库： https://github.com/YouMind-OpenLab/awesome-seedance-2-pr",
     "项目链接": "",
     "投稿时间": "2026-02-13 23:17",
     "本周最后评论": "2026-12-16 16:34",
     "评论数": 1,
-    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "状态": "名称已识别；分类待复核；标题与正文双信号不足或分类冲突",
     "Issue标题": "【开源自荐】Seedance 2.0 提示词集合站 — 200+ 高质量视频生成提示词，免费、多语言、持续更新",
-    "分类依据": "标题+正文"
+    "分类依据": "无"
   }
 ]

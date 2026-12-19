@@ -91,6 +91,12 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
     $stats.Add([pscustomobject]@{ Label='已分类'; Value="$($classificationMatch.Groups[1].Value) 项" })
     $stats.Add([pscustomobject]@{ Label='待核验'; Value="$($classificationMatch.Groups[4].Value) 项" })
   }
+  $currentClassification = [regex]::Match([string]$meta.ClassificationSummary, '人工目录已分类：\s*(\d+)\s*项；标题\+正文双信号自动分类：\s*(\d+)\s*项；待人工复核：\s*(\d+)\s*项')
+  if ($currentClassification.Success) {
+    $stats.Add([pscustomobject]@{ Label='人工分类'; Value="$($currentClassification.Groups[1].Value) 项" })
+    $stats.Add([pscustomobject]@{ Label='双信号自动分类'; Value="$($currentClassification.Groups[2].Value) 项" })
+    $stats.Add([pscustomobject]@{ Label='待人工复核'; Value="$($currentClassification.Groups[3].Value) 项" })
+  }
 
   $categoryRows = @()
   $tables = [regex]::Matches($html, '(?is)<table\b[^>]*>.*?</table>')
@@ -151,6 +157,7 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
     [void]$body.AppendLine("<div class=`"rss-stat`"><strong>$(& $esc $stat.Label)</strong><span class=`"rss-stat-value`">$(& $esc $stat.Value)</span></div>")
   }
   [void]$body.AppendLine('</section>')
+  if ($meta.ClassificationSummary) { [void]$body.AppendLine("<div class=`"rss-sync`">$(& $esc $meta.ClassificationSummary)</div>") }
   if ($meta.SyncSummary) { [void]$body.AppendLine("<div class=`"rss-sync`">$(& $esc $meta.SyncSummary)</div>") }
   if ($categoryRows.Count -gt 0) {
     [void]$body.AppendLine('<h2 class="rss-section-title">分类概览</h2><div class="rss-category-list">')
@@ -183,7 +190,7 @@ $dailyMeta = foreach ($f in $daily) {
   $summary = ''
   if ($html -match '<li>本周 RSS 评论：([^<]+)') { $summary = $Matches[1].Trim() }
   $classificationSummary = ''
-  if ($html -match '<li>(已知工具（已分类）：[^<]+)</li>') { $classificationSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
+  if ($html -match '<li>((?:人工目录已分类：|已知工具（已分类）：)[^<]+)</li>') { $classificationSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
   $syncSummary = ''
   if ($html -match '<li>(同步窗口：[^<]+)</li>') { $syncSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
   $generated = $null
@@ -203,7 +210,7 @@ $dailyMeta = foreach ($f in $daily) {
 # ── 复制历史周报到 docs/weekly/（并清理链接）
 foreach ($m in $dailyMeta) {
   $raw = Get-Content -Raw $m.File.FullName -Encoding utf8
-  Set-Content -Path (Join-Path $weekly "$($m.Name).html") -Value (Clean-Links $raw) -Encoding utf8
+  Set-Content -Path (Join-Path $weekly "$($m.Name).html") -Value (Clean-Links $raw) -Encoding utf8 -NoNewline
 }
 
 # ── 年度目录：按分类分组（catalog 已人工整理）
@@ -211,8 +218,8 @@ $catRows = foreach ($c in $catalog) {
   $iss = $issues | Where-Object number -eq ([int]$c.issue) | Select-Object -First 1
   [pscustomobject]@{
     Category = $c.category
-    Name     = $c.name
-    Intro    = $c.intro
+    Name     = if ($iss -and $iss.title) { [string]$iss.title -replace '^\[[^\]]+\]\s*', '' -replace '^【[^】]+】\s*', '' } else { $c.name }
+    Intro    = if ($iss -and $iss.body) { $text = Clear-MarkdownNoise ([string]$iss.body); $text.Substring(0, [Math]::Min(160, $text.Length)) } else { $c.intro }
     Issue    = "https://github.com/ruanyf/weekly/issues/$($c.issue)"
     Created  = if ($iss) { ([datetimeoffset]$iss.created).ToOffset($zone).ToString('yyyy-MM-dd') } else { '' }
     Title    = if ($iss) { [string]$iss.title } else { '' }
@@ -277,6 +284,7 @@ $syncNote = if ($sync.windowFromUtc -and $sync.windowToUtc) {
   "最近同步窗口：$from 至 $to（北京时间）；新增 $($sync.fetchedCount) 条。"
 } else { '最近同步窗口尚未记录。' }
 if ($sync.coverageGap) { $syncNote += ' RSS 最新 100 条未覆盖完整检查点。' }
+if ($sync.checkpointHeld) { $syncNote += ' Issue 刷新失败，保留数据检查点，下一轮重试。' }
 
 # ── 样式表
 $css = @'

@@ -8,14 +8,14 @@
 - RSS 只返回**最近 100 条评论**，`limit` / `offset` 参数无效，因此报告是**评论快照**，不是全年全量。
 - 当前快照覆盖时间随每日同步更新，以 `reports/YYYY-MM-DD-tools.html` 中的 RSS 快照覆盖区间为准；最新成功同步的上下界记录在 `data/run-log.json`。
 - `data/catalog.tsv` 是人工整理的项目目录，一列一个项目：`issue / category / name / intro`。同一项目的重复 Issue 在 `gen-report.ps1` 中按别名合并。
-- **分类采用双信号规则**（`scripts/classify.ps1`）：Issue 标题与正文关键词必须同时命中同一分类才自动归类；只命中一侧则保留「待分类」，交由人工复核。人工目录（`catalog.tsv`）始终优先，自动判定与其冲突时在状态里标注。
+- **分类采用双信号规则**（`scripts/classify.ps1`）：Issue 标题与正文关键词必须同时命中唯一同一分类才自动归类；单信号、多分类冲突均保留「待分类」，交由人工复核。人工目录（`catalog.tsv`）始终优先，自动判定与其冲突时在状态里标注。
 - Pages 左侧「本周新增」按北京时间周一 00:00 至页面生成时刻筛选，依据 Issue 创建日期动态计算，并可与关键词搜索组合过滤。
-- Issue 元数据（标题、正文、创建时间）通过已认证的 `gh` CLI 获取（5000 次/小时），失败时才回退匿名 REST；旧缓存缺少 `title`/`body` 会被视为无效并重新抓取。这是「待核验」曾经偏高的根因：匿名接口限流导致标题与正文缺失。
+- Issue 元数据（标题、正文、创建时间）通过已认证的 `gh` CLI 获取（5000 次/小时）；旧缓存缺少 `title`/`body` 会重新补取。认证、请求或字段校验失败时保留旧缓存，不写入部分结果，不推进数据检查点；缺失数量、失败原因和限流状态记录在 `data/refresh-status.json`。
 - `data/items.json` 是 RSS 评论快照；`data/issues.json` 是 GitHub Issue 元数据快照。
 - 时间统一为北京时间 `Asia/Shanghai`（UTC+8）；「投稿时间」取 Issue 创建时间，非软件首发时间。
 - 每次运行先固定同步上界，再抓取 `(上次成功同步时间, 本次同步上界]`；边界使用 RSS 发布时间（UTC）比较，避免脚本运行期间到达的新评论被提前越过。
 - `data/run-log.json` 记录 `lastSyncAtUtc`、`windowFromUtc`、`windowToUtc`、本次新增条数、RSS 窗口覆盖范围和完成时间。迁移旧日志时兼容读取 `lastFetchedUtc`；首跑回溯 30 天。
-- 快照文件成功落盘后才推进同步检查点；RSS/解析/快照写入失败时检查点保持不变，下次运行重试相同区间。RSS 评论按 Issue、发布时间、作者去重，重复区间可安全重跑。
+- 全流程在评论快照成功落盘且 Issue 刷新成功后才推进同步检查点；失败时检查点保持不变，下次运行重试相同区间。RSS 评论按 Issue、发布时间、作者去重，重复区间可重跑。`fetchedCount` 包含 RSS 窗口内全部评论，`issueCommentCount` 为 Issue 评论，`nonIssueCount` 为 PR 等非 Issue 评论（不进入工具快照）。需要 PowerShell 7.5+，以原始字符串读取检查点，保留 UTC 与小数秒精度。
 - RSSHub 目前只返回最新 100 条评论。若最早返回评论晚于上次检查点，日志与周报标记 `coverageGap`；快照会收录可取得的评论并继续推进检查点，避免重复卡在同一窗口。此时来源本身的 100 条上限可能导致区间历史遗漏。
 - 排除招聘帖、周刊勘误、撤回项与跨年旧帖；作者声称的性能/隐私特性未经独立验证。
 
@@ -33,6 +33,9 @@
 
 # 只在已有缓存的情况下重新生成报告（不再次联网，直接使用 data/ 里的快照）
 ./scripts/gen-report.ps1 -Year 2026
+
+# 离线回归：分类冲突、认证失败、缓存保留、检查点精度与成功推进
+./scripts/test-sync.ps1
 ```
 
 `gen-report.ps1` 与 `fetch.ps1` / `issues.ps1` 会覆盖 `data/` 下的快照文件；`gen-report.ps1` 只写 `reports/`。
