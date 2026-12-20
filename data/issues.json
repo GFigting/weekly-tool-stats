@@ -162,6 +162,15 @@
     "body": "Textus 是我开发的一款所见即所得 Markdown 编辑器，支持 macOS（Apple Silicon 与 Intel）、Windows 和 Linux，免费，MIT 协议开源。\n\n写作时看到的就是排版后的样子，公式、表格、Mermaid 图表都能直接编辑，也可以使用 Typora 主题。\n\n![Textus](https://raw.githubusercontent.com/CatVinci-Studio/Textus/main/docs/images/readme/zh/hero.png)\n\nAI 写作助手是可选的，默认不打扰：灰色补全按 Tab 接受；也可以让它逐句给出修改建议，或者在页边写批注，由你决定采纳哪一句。支持 DeepSeek、OpenAI、Claude、Gemini 等 20 多家模型，任何兼容 OpenAI 的接口，以及 Ollama 本地模型。\n\n不需要账号，没有遥测，文件就是你磁盘上的 .md。基于 Tauri 2（Rust）+ React 构建，安装包小。\n\n主页：https://textus.catvinci.com\n源码：https://github.com/CatVinci-Studio/Textus\n下载：https://github.com/CatVinci-Studio/Textus/releases/latest\nmacOS 也可以用 Homebrew：`brew install --cask catvinci-studio/tap/textus`\n"
   },
   {
+    "number": "12561",
+    "title": "【开源自荐】sideby：同时运行多个 Claude Code / Codex 账号并集中查看额度的本地工具",
+    "state": "open",
+    "labels": "",
+    "created": "2026-10-19T14:09:12Z",
+    "comments": 1,
+    "body": "自荐一个 MIT 开源的本地命令行与面板工具 **sideby**（最新已迭代至 v0.69.3），用来在同一台电脑上同时运行多个 AI 编程命令行账号（Claude Code、Codex CLI、Grok Build、pi、Antigravity CLI 以及 API key 账号），并集中查看各账号的 5 小时与每周额度。\n\n![sideby 本地额度面板](https://raw.githubusercontent.com/Adonis0123/sideby/main/docs/assets/panel.zh-CN.png)\n\n### 解决的问题与特点\n\n- **多账号并行，不覆写全局配置**：每个账号独立目录（如 `~/.claude-work`、`~/.codex-team`）和独立终端，工作号、个人号和 API 账号可以同时开工，互不干扰。\n- **一套配置共享，不漂移**：skills、hooks 和常用设置通过软链接共享主账号配置，登录态与会话历史各自隔离，提供 `sideby doctor --fix` 检查并修复配置漂移。\n- **额度与用量统一查看**：在终端（`sideby quota`）、本地 Web 面板（`127.0.0.1:17420`）和 macOS 菜单栏（`sideby menubar on`，快捷键 `⌥X`）里查看所有账号的 5 小时/每周剩余额度、重置倒计时与近 7 天 token 用量。\n- **可选自动接力与实用辅助**：支持可选的自动接力（Auto Handoff）、跨账号历史会话搜索（`sideby history`）、上下文压缩阈值调优（`sideby tune`）与代理出口国家检查（`sideby network`）。\n- **纯本地、不读凭据**：直接调用官方 CLI，不读取、不上传 token 或 API key，不做请求中转，支持 macOS 与 Linux（Node 22.18+）。\n\n![sideby macOS 状态栏](https://raw.githubusercontent.com/Adonis0123/sideby/main/docs/assets/menubar.zh-CN.png)\n\n![sideby 演示：多个账号共用配置并查看本地额度面板](https://raw.githubusercontent.com/Adonis0123/sideby/main/docs/assets/demo.gif)\n\n### 项目链接\n\n- GitHub：https://github.com/Adonis0123/sideby\n- 安装：`npm i -g sideby`（或 `npx sideby` 免安装试跑）\n"
+  },
+  {
     "number": 12578,
     "title": "【工具自荐】黄历查查：农历与节气查询、传统候选日期对比",
     "state": "open",
@@ -486,6 +495,15 @@
     "body": "阮老师好，想自荐一个最近完成的开源小工具 **ASCII Camera**。\n\n之前在修改 GitHub 个人主页的字符画时，想到能不能把摄像头的实时画面也转换成字符画，于是做了这个项目。\n\nASCII Camera 是一个基于浏览器的实时字符画相机，无需安装，电脑和手机均可使用。\n\n**主要功能：**\n\n- 实时将摄像头画面转换为动态字符画。\n- 内置六种视觉效果预设，支持自定义字符集、渐变调色板、字符密度、亮度和对比度。\n- 支持通过滑杆实时对比原画与字符画。\n- 支持 PNG 截图、MP4 / WebM 视频录制及 GIF 导出。\n- 支持中英文界面，所有画面均在浏览器本地处理，无需上传。\n\n网站内置了动态演示素材，不开启摄像头也可以直接体验全部视觉效果。\n\n**在线体验：** https://ascii.nine19een.com/\n\n**GitHub：** https://github.com/nine19een/ascii-camera\n\n项目免费开源，自有源码采用 MIT 许可证。\n\n感谢阅读，欢迎体验！\n\n<img width=\"640\" height=\"360\" alt=\"ascii-camera-demo\" src=\"https://github.com/user-attachments/assets/1735d57b-7cc1-440a-9a86-63913a9afe86\" />\n\n<img width=\"1920\" height=\"1200\" alt=\"adjust zh-CN\" src=\"https://github.com/user-attachments/assets/9b3fdb7b-09a5-430e-af15-17638b3588e7\" />"
   },
   {
+    "number": "13867",
+    "title": "【软件自荐】Sol Next v0.3.0：在手机后台虚拟屏替你跨 App 办事的端侧 AI 助手（Android）",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-11-27T06:27:56Z",
+    "comments": 1,
+    "body": "**Sol Next `v0.3.0` 正式版** —— 一款把 AI 助手装进 Android 手机、能直接在**后台虚拟屏**替你跨 App 办事的生产力智能体。\n\n- **交互官网与演示**：https://chongyangzhang92-hub.github.io/Sol-Next/\n- **GitHub 仓库**：https://github.com/chongyangzhang92-hub/Sol-Next\n- **v0.3.0 正式版下载**：https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0\n\n![Sol Next v0.3.0](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/hero-v030-zh-dark.png)\n\n### v0.3.0 核心特性\n\n1. **后台虚拟屏跨 App 自动执行，不抢占主屏幕**\n   你照常刷微信、看视频或回消息，Sol Next 在独立的后台虚拟屏里帮你完成查资料、比价、点外卖、填表等跨 App 多步操作；涉及付款、发消息、删文件等关键动作一律弹窗等你确认。\n2. **「闪念工坊」：一句话现场做出可运行小工具**\n   用大白话说出你的需求（例如“做个房贷计算器”“做个番茄钟待办清单”），几十秒生成并直接在手机里打开运行，离线可用，随手收藏复用。\n3. **双虚拟屏并发与游戏辅助悬浮窗**\n   支持竖屏与横屏小窗随时查看任务进度，支持多块虚拟屏同时运行，长任务和日常刷手机互不干扰。\n4. **36 种语言实时互译 + 自由接入你自己的大模型**\n   支持接入任意主流大模型 API Key（OpenAI、Claude、Gemini、DeepSeek 等），本地保存对话与个人记忆，免费使用、无广告。\n\n![Sol Next v0.3.0 实机演示](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-walkthrough.gif)\n\n- **支持平台**：Android 10–17 手机（ARM64 / Universal 安装包直装，无需 Root、无需连电脑）\n- **使用费用**：个人免费使用（源码可见协议）\n\n### 真机 120Hz 实拍视频演示（未加速、未剪辑）\n- **5.9 秒后台虚拟屏刷抖音搜 5090 + 120Hz 画中画播放与总结**：https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4\n- **15 步淘宝按销量排序精准提取前三价格与购机建议**：https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4\n- **0.1 秒零耗时读取系统状态 + 淘宝/京东双虚拟屏并排运行**：https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4\n- **真实用户手游实测**：已获用户真机实测可流畅在后台虚拟屏畅玩手游 App 版《问道》等大型横竖屏手游（支持日常任务、刷道挂机与画中画随时接手，并硬锁防误充）。\n\n\n\n---\n### 🔥 重磅补充：真实用户原速实录——后台全自动玩《问道》手游 + 诚邀全球贡献者提 PR\n[![真实用户《问道》实录](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao-preview.gif)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)\n- **用户实录原片（849 KB）**：[点击观看 Sol Next 后台独立虚拟屏自动跑《问道》任务、过对话与回合制战斗](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)（用户输入「去做任务」三字即可接管，横屏游戏画中画随手拖拽，内置充值硬锁防误充）\n- **🤝 欢迎全球开发者提 PR 共建**：仓库已开放 [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) 与 [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted) 议题，欢迎提交多机型适配、游戏实测、多语言润色与功能 PR！\n"
+  },
+  {
     "number": 13919,
     "title": "【开源自荐】fanqie-rank-scout：匿名抓番茄小说榜单，判断网文题材还剩多少读者",
     "state": "open",
@@ -673,6 +691,15 @@
     "created": "2026-12-05T05:30:12Z",
     "comments": 1,
     "body": "项目地址：https://github.com/zidliu11-ops/piaohui\n在线免费体验（免登录，自带8张样例一键试用）：https://zidliu11-ops.github.io/piaohui/\n解决痛点：报销整理几十张电子发票PDF手动录Excel耗时且怕重复报销，传到云端又有隐私顾虑。\n核心特点：100% 纯前端本地解析（PDF.js+中文CMap+pdf-lib+SheetJS），零字节上传服务器；支持数电票/普票/专票/铁路客票/滴滴发票，自动查重标红，一键导出财务三表 Excel 和带裁剪线的 A4 双拼/四拼 PDF。免费无广告，欢迎试用反馈！"
+  },
+  {
+    "number": "14333",
+    "title": "【工具自荐】table-cleaner：在线清洗 CSV/XLSX 表格，纯内存不落盘、免注册",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-05T16:12:29Z",
+    "comments": 1,
+    "body": "阮老师好，自荐一个我做的小工具。\n\n**table-cleaner（表格清洗小工具）**：给小商家和办公人员用的在线表格清洗工具。上传 CSV / XLSX 后，自动检查空值、重复行和可疑格式，勾选即可删行、改列、算新列，支持多文件批量处理和规则模板复用，导出时带公式注入防护，长编号（订单号、身份证号）不会被「转数字」改值。全部处理在内存中完成，不落盘、免注册，在线 Demo 点开即用，手机浏览器也能用。\n\n- 在线 Demo：https://table-cleaner.streamlit.app/\n- GitHub（MIT 开源）：https://github.com/ka-ggg/table-cleaner\n- 截图：https://raw.githubusercontent.com/ka-ggg/table-cleaner/main/docs/images/shot-sample.png\n\n工程上的一点数据：674 项自动化测试全过，mypy 零错误并设为 CI 门禁，依赖漏洞审计从 42 项清到 0。\n\n作者是一名高中生，这个项目主要是在 AI 编程工具的协助下完成的——代码和测试大多是 AI 帮我写的，我负责提需求和验收。感谢这个时代的工具，让普通学生也能把想法做成真正能用的东西。\n"
   },
   {
     "number": 14353,
@@ -864,6 +891,15 @@
     "body": "推荐自己开发维护的免费纯本地简历制作与求职工具箱：[Easy Resume（AI 简历陪练）](https://resume.esaylab.com/?utm_source=ruanyf)。\n\n做这个工具的初衷，是解决不少在线简历网站“编辑免费、导出才收会员费或带水印、必须手机号登录并把个人履历上传云端”的问题。核心功能全部在当前浏览器本地运行，无需注册账号：\n\n1. **免注册在线编辑与全格式无水印导出**：提供 12 套原创单双栏模板，标注了每套模板在网申系统（ATS）中的实测解析风险；支持免费无水印导出带真实可复制文字层的 PDF、可二次编辑的标准 Word（`.docx`）、JSON 备份与 Markdown。\n2. **拆出了几个开箱即用的纯本地求职小工具**：\n   - [简历 ATS 与 PDF 文字层检查](https://resume.esaylab.com/tools/ats-pdf-checker?utm_source=ruanyf)：本地拖入简历 PDF，直接查看网申系统实际读到的纯文本顺序，排查扫描件、乱码与双栏串行。\n   - [简历七维本地体检打分](https://resume.esaylab.com/tools/resume-score?utm_source=ruanyf)：粘贴经历或传本地 PDF，按公开权重定位空泛动词与量化缺失。\n   - [岗位 JD 关键词匹配](https://resume.esaylab.com/tools/jd-keyword-match?utm_source=ruanyf)：本地词表加同义词归一化核对简历与 JD 覆盖度。\n   - [免费简历证件照裁剪与一键换底](https://resume.esaylab.com/tools/resume-photo?utm_source=ruanyf)：纯前端 Canvas 裁切一寸/二寸/1:1 并换白/蓝/红/浅灰底，照片不上传服务器，无水印下载。\n3. **隐私边界透明**：简历数据、体检记录与投递看板仅保存在当前浏览器 IndexedDB；内置网络请求检查器可随时查看最近 20 条记录。如需 AI 改写或 5 种招聘视角首筛，可按需配置个人 API 密钥（支持 10 家服务商与本机 Ollama），不配密钥也可完整免费使用编辑、体检与全部导出。"
   },
   {
+    "number": "15013",
+    "title": "自荐免费纯前端 GIF 压缩与目标 KB 精准优化工具：CompressGIF",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-15T05:47:00Z",
+    "comments": 1,
+    "body": "分享一个免费、纯浏览器本地运行（WebAssembly，零上传保护隐私）的动图压缩工具：**CompressGIF**\n\n- 地址：https://compressgif.net/zh/ （英文主站：https://compressgif.net/）\n- 核心特性：\n  1. **目标体积精准压缩**：内置 256KB、Slack、WhatsApp、Discord 等常用平台体积上限预设（如 https://compressgif.net/compress-gif-to-256kb 和 https://compressgif.net/compress-gif-for-slack ）；\n  2. **100% 浏览器端处理**：文件完全在本地内存压缩，不上传服务器，适合包含内部界面录屏或敏感素材的技术文档配图；\n  3. **多功能一体**：支持调色板量化、抽帧调速、裁切缩放及 GIF 转 WebP（ https://compressgif.net/gif-to-webp ），免登录无水印。\n\n欢迎反馈使用体验！"
+  },
+  {
     "number": "15028",
     "title": "【开源自荐】MailCode：用邮件控制本地 AI 编程助手（Claude Code / Codex / OpenCode）",
     "state": "open",
@@ -907,5 +943,14 @@
     "created": "2026-12-17T15:00:56Z",
     "comments": 1,
     "body": "- **项目名称**：Wicket\n- **项目地址**：https://github.com/webkubor/wicket\n- **官网演示**：https://wicket.webkubor.online/\n- **开源协议**：MIT\n\n### 项目简介\n\nWicket 是一个免费开源的 Mac 邮箱客户端（Tauri + Vue 桌面端，内置零依赖 Python 命令行），创立之初即以保护隐私为核心，解决两个高频日常痛点：\n\n1. **人走大门**：在一个窗口里统一管理多个 Gmail、163、126、QQ 邮箱，跨账号搜索；列表直接提取并一键复制登录验证码；内置支持 Google Authenticator 迁移二维码的两步验证动态码（TOTP），并支持一键截图打码。\n2. **AI 走小门**：让 Claude Code、Codex、Cursor 等 AI Agent 通过本地 MCP 协议读信或起草回复——Agent 动手前必须先「敲门」申请范围（指定邮箱、发件人/收件地址/主题、动作权限与过期时长），桌面弹出审批框经用户批准后才放行，全程记录审计日志，且动态码绝不暴露给 MCP。\n\n### 隐私与架构特点\n\n- 邮箱密码和 2FA 密钥仅存在本机 macOS 钥匙串，不落明文配置；\n- IMAP 直连邮箱服务器，没有作者中转服务器，不上报使用统计，也不设私有反馈接口；\n- 官网首页做成了一支随鼠标滚动推进的纯代码交互短片，并内置面向 AI 的 `skill.md` 一键接入流程。\n\n![Wicket Agent 审批弹窗](https://raw.githubusercontent.com/webkubor/wicket/main/docs/assets/gate-dialog-light.png)"
+  },
+  {
+    "number": "15367",
+    "title": "【已撤回】",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-12-19T02:30:57Z",
+    "comments": 1,
+    "body": "已撤回，请忽略。"
   }
 ]

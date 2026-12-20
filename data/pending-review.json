@@ -1,5 +1,18 @@
 [
   {
+    "Issue": "https://github.com/ruanyf/weekly/issues/12561",
+    "工具": "sideby：同时运行多个 Claude Code / Codex 账号并集中查看额度的本地工具",
+    "分类": "开发与前端工程",
+    "介绍": "自荐一个 MIT 开源的本地命令行与面板工具 sideby（最新已迭代至 v0.69.3），用来在同一台电脑上同时运行多个 AI 编程命令行账号（Claude Code、Codex CLI、Grok Build、pi、Antigravity CLI 以及 API key 账号），并集中查看各账号的 5 小时与每周额度。 解决的问题与特点 多账号并行，不覆写全局配置：每个账号独立目录（如 ~/.claude-work、~/.codex-team）和独立终端，工作号、个人号和 API 账号可以同时开工，互不干扰。 一套配置共享，不漂移：skills、hooks 和常用设置通过软链接共享主账号配置，",
+    "项目链接": "",
+    "投稿时间": "2026-10-19 22:09",
+    "本周最后评论": "2026-12-19 18:42",
+    "评论数": 1,
+    "状态": "自动分类（标题+正文双信号）；待人工复核",
+    "Issue标题": "【开源自荐】sideby：同时运行多个 Claude Code / Codex 账号并集中查看额度的本地工具",
+    "分类依据": "标题+正文"
+  },
+  {
     "Issue": "https://github.com/ruanyf/weekly/issues/12705",
     "工具": "Snow Shot：拥有超丰富功能的高性能截图工具",
     "分类": "设计与内容制作",
@@ -76,6 +89,19 @@
     "状态": "自动分类（标题+正文双信号）；待人工复核",
     "Issue标题": "【开源自荐】星奈 Sena Prompt Pet：在任何输入框里按 ⌥E，口语草稿原地变专业提示词",
     "分类依据": "标题+正文"
+  },
+  {
+    "Issue": "https://github.com/ruanyf/weekly/issues/14333",
+    "工具": "table-cleaner：在线清洗 CSV/XLSX 表格，纯内存不落盘、免注册",
+    "分类": "待分类（名称已识别）",
+    "介绍": "阮老师好，自荐一个我做的小工具。 table-cleaner（表格清洗小工具）：给小商家和办公人员用的在线表格清洗工具。上传 CSV / XLSX 后，自动检查空值、重复行和可疑格式，勾选即可删行、改列、算新列，支持多文件批量处理和规则模板复用，导出时带公式注入防护，长编号（订单号、身份证号）不会被「转数字」改值。全部处理在内存中完成，不落盘、免注册，在线 Demo 点开即用，手机浏览器也能用。 在线 Demo：https://table-cleaner.streamlit.app/ GitHub（MIT 开源）：https://github.com/ka-ggg/table-cleaner ",
+    "项目链接": "https://ka-ggg.github.io/table-cleaner/",
+    "投稿时间": "2026-12-06 00:12",
+    "本周最后评论": "2026-12-19 12:06",
+    "评论数": 1,
+    "状态": "名称已识别；分类待复核；标题与正文未同时命中同一分类",
+    "Issue标题": "【工具自荐】table-cleaner：在线清洗 CSV/XLSX 表格，纯内存不落盘、免注册",
+    "分类依据": "无"
   },
   {
     "Issue": "https://github.com/ruanyf/weekly/issues/14429",
