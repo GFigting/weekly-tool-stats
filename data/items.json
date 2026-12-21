@@ -518,5 +518,105 @@
     "utc": "Sat, 19 Dec 2026 10:42:33 GMT",
     "links": "",
     "text": " 补充更新：已迭代至 v0.69.3，新增 Antigravity CLI 支持、macOS 状态栏额度面板、跨账号会话检索与代理出口检查，已更新主楼说明和最新中文界面截图。 "
+  },
+  {
+    "idx": 10,
+    "issue": "13917",
+    "author": "hafung",
+    "date": "2026-12-20",
+    "time": "2026-12-20 10:11",
+    "utc": "Sun, 20 Dec 2026 02:11:58 GMT",
+    "links": "",
+    "text": " 项目已从 v0.2.13 迭代至 v0.6.2，新增了 6 套视觉模板与动态图文、口播 AI 文案精剪与讲解画中画、四宫格 AI 识图、免费商用字体库及双缓冲无缝预览等核心功能。为避免重复，关闭此旧帖，已重新提交新版自荐：#15433 "
+  },
+  {
+    "idx": 9,
+    "issue": "14610",
+    "author": "GenerousMan",
+    "date": "2026-12-20",
+    "time": "2026-12-20 13:58",
+    "utc": "Sun, 20 Dec 2026 05:58:28 GMT",
+    "links": "",
+    "text": " 如何构建一个 Proactive Agent：hi-harness 架构解析与实践 当 Agent 的任务周期从几分钟延长到数个月，期间需要持续感知外部事件、自主决策、多次执行，并等待来自人或其他系统的反馈，传统的 Agent Loop 之外还需要哪些机制？ 本文以开源项目 hi harness 为例，介绍如何在 Codex、Claude Code 等现有 Harness 之上构建具备主动性的个人智能体。 涉及事件驱动的主动决策、长期目标与任务调度、跨 Harness 上下文迁移、记忆管理，以及一个值得关注的工程问题：如何以足够低的推理成本，持续感知高频变化的外部环境。 https://hi-harness.com/zh/blog/proactive-agent-architecture/ "
+  },
+  {
+    "idx": 8,
+    "issue": "15050",
+    "author": "liubendou",
+    "date": "2026-12-20",
+    "time": "2026-12-20 14:52",
+    "utc": "Sun, 20 Dec 2026 06:52:28 GMT",
+    "links": "https://github.com/liubendou/harness-distill/releases/tag/v0.3.0",
+    "text": " 补充 v0.3.0 重大更新 （方便阮老师和读者直接在线体验）： 上线零外部 CDN 交互式在线基准与显存实验室 ：https://liubendou.github.io/harness-distill/ （中英双语 + 亮暗切换，可交互对比 Holdout-20 / Django-10 / Holdout-30 全部 30 道题、Union Oracle 36/60 与 8 GB 本地 vs 云端成本模拟器） 新增 8 GB 消费级显卡本地三层卸载蒸馏 （ scripts/run_local_v030.sh ： offload_layers=39 + tail_prune 8K 轨迹压缩 + 逐 Epoch GGUF 导出） 零安装体验 ：已补齐 GitHub Codespaces、Google Colab 与 6 工具零依赖 stdio MCP Server（ harness-distill mcp ），正式发布 v0.3.0 。 "
+  },
+  {
+    "idx": 7,
+    "issue": "15449",
+    "author": "Allen-Lofy",
+    "date": "2026-12-20",
+    "time": "2026-12-20 15:14",
+    "utc": "Sun, 20 Dec 2026 07:14:01 GMT",
+    "links": "",
+    "text": " 哦以及附上两段B站上的演示视频，大约1k点赞2k收藏的样子，项目star 66 https://www.bilibili.com/video/BV1BhkkzgE7D https://www.bilibili.com/video/BV1c5yNz5ETd "
+  },
+  {
+    "idx": 6,
+    "issue": "15266",
+    "author": "ruanyf",
+    "date": "2026-12-20",
+    "time": "2026-12-20 17:48",
+    "utc": "Sun, 20 Dec 2026 09:48:01 GMT",
+    "links": "",
+    "text": " fixed "
+  },
+  {
+    "idx": 5,
+    "issue": "12034",
+    "author": "zhitongblog",
+    "date": "2026-12-20",
+    "time": "2026-12-20 18:16",
+    "utc": "Sun, 20 Dec 2026 10:16:51 GMT",
+    "links": "",
+    "text": " 补充一下 12 月刚发布的 v0.76.0 重大进展（MIT 开源，100% 本地，macOS/Windows/Linux 全平台签名包 + 国内高速直链）： 根治 Claude Code / Ink TUI 流式输出时向上翻看被拉回底部的问题 ，并在分段 CSI 3 J 重绘期间复用行缓冲，实测 3000 行整屏重绘提速 38% （7.8ms → 4.8ms） 密钥隔离连接器（Connectors） ：经 connector-stdio 把 GitHub、Linear、Stripe、Notion、Jira 等在线服务交给受管智能体，密钥留在系统凭据库，绝不进入提示词或环境变量 伴生插件运行时、事件触发（网页/文件夹/IMAP 邮件/日历变化自动跑）与敏感操作审核员 局域网 / Tailscale 零云端手机端 ：离座可在手机上看对话、审批、接手 Handover 并下发任务 Windows 零杀毒误报 ：彻底移除隐藏 PowerShell 截图与 reg.exe ，全面改写为纯 Rust 调 Win32 GDI 与注册表 API 官网与 v0.76.0 技术说明：https://unterm.app/blog/agent-runtime-v076-zh "
+  },
+  {
+    "idx": 4,
+    "issue": "11327",
+    "author": "EthanYoQ",
+    "date": "2026-12-20",
+    "time": "2026-12-20 20:28",
+    "utc": "Sun, 20 Dec 2026 12:28:01 GMT",
+    "links": "",
+    "text": " This project has been discontinued and taken offline. Please close this request / do not list it. "
+  },
+  {
+    "idx": 3,
+    "issue": "15377",
+    "author": "chongyangzhang92-hub",
+    "date": "2026-12-20",
+    "time": "2026-12-20 21:07",
+    "utc": "Sun, 20 Dec 2026 13:07:41 GMT",
+    "links": "https://x.com/sqr5u4",
+    "text": " 最新版本亮点补充（v0.3.8 Build 1083） APK 内置完整可自编译源码（ codex-go-source ） ：安装/升级后自动同步至本地工作区与 /sdcard/CodexGo/ ，随附 scripts/self-build-on-device.sh 端侧自编译脚本，手机里的 Codex 智能体可以直接读取、修改、优化并重新编译自身。 真机实测 ：直接问手机里的 Codex 为什么滑动有切档卡顿 → 它自己定位 frameRateBoostOnTouch 与源码问题、改完 Kotlin 代码并在手机原地编译重装预览包，自测连续滚动 578 帧 · Missed Vsync 0 · p50 8ms / p99 12ms · 全程稳 120Hz 。 内置 Dot（完整复刻 ChatGPT 官方 Dot / Muse 云电脑主动助理） ：运行在云端电脑异步执行任务，支持自带 DeepSeek Flash / OpenAI / Claude / Gemini 等任意模型（BYOK）。 4 步引导自动配置无线调试 + 连上秒配全权限 ：首次打开即可完成免 Root 环境配置。 项目主页：https://github.com/chongyangzhang92-hub/codex-go · 官网：https://solnext.app 💬 官方 X 用户交流群（点击直达） ：https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l （作者 @sqr5u4 ） "
+  },
+  {
+    "idx": 2,
+    "issue": "15480",
+    "author": "fyjn4r5",
+    "date": "2026-12-20",
+    "time": "2026-12-20 22:34",
+    "utc": "Sun, 20 Dec 2026 14:34:02 GMT",
+    "links": "",
+    "text": " 开源地址： https://github.com/fyjn4r5/floating-nav-key/ "
+  },
+  {
+    "idx": 1,
+    "issue": "15319",
+    "author": "rlaope",
+    "date": "2026-12-20",
+    "time": "2026-12-20 22:49",
+    "utc": "Sun, 20 Dec 2026 14:49:32 GMT",
+    "links": "https://github.com/rlaope/oh-my-hermes/blob/main/README.zh.md",
+    "text": " 补充一下最新进展： oh-my-hermes 刚发布 v6.0.0 （目前 6.8k+ Stars，已补全完整 简体中文 README ）： 告别 \"Skill Slop\" ：底层内置 148+ Skill，但用户无需背命令名，直接给目标，由 Agents（并行）/ DAG（依赖图 + write_scope 文件隔离 + 独立验收）/ Persistent Mode（持久模式，失败自动恢复，无需手动 \"keep going\"） 自动编排。 长期记忆提速 ~126 倍 ：同台 Mac 250 条记录 5 次热运行状态检查从 3.78s 降至 29.9ms ；多会话基准测试 24/24 全通过 ，检索 20/20 第一 （支持时间更新、多跳关系、多语言）。 本地开源模型（348 次实测） ： omh local-setup 适配 Qwen4-35B-A3B ( 18/18 , 100%)、Gemma-4-31B ( 12/12 )、DeepSeek DSML 工具调用修复，以及 16GB–128GB 显存配置表。 桌面端资源优化 ：CPU / 内存占用优化约 98%。 项目地址：https://github.com/rlaope/oh-my-hermes "
   }
 ]

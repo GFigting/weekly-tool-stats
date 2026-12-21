@@ -15,6 +15,7 @@
 - 时间统一为北京时间 `Asia/Shanghai`（UTC+8）；「投稿时间」取 Issue 创建时间，非软件首发时间。
 - 每次运行先固定同步上界，再抓取 `(上次成功同步时间, 本次同步上界]`；边界使用 RSS 发布时间（UTC）比较，避免脚本运行期间到达的新评论被提前越过。
 - `data/run-log.json` 记录 `lastSyncAtUtc`、`windowFromUtc`、`windowToUtc`、本次新增条数、RSS 窗口覆盖范围和完成时间。迁移旧日志时兼容读取 `lastFetchedUtc`；首跑回溯 30 天。
+- `reports/YYYY-MM-DD-tools.html` 主统计是本次成功同步窗口的评论增量；同时另列北京时间周一 00:00 至生成时间的本周累计。这样周一零点周界重置时，上一周末已同步的评论仍会进入当日报告。`data/pending-review.json` 与当日报告主统计使用同一批线索。
 - 全流程在评论快照成功落盘且 Issue 刷新成功后才推进同步检查点；失败时检查点保持不变，下次运行重试相同区间。RSS 评论按 Issue、发布时间、作者去重，重复区间可重跑。`fetchedCount` 包含 RSS 窗口内全部评论，`issueCommentCount` 为 Issue 评论，`nonIssueCount` 为 PR 等非 Issue 评论（不进入工具快照）。需要 PowerShell 7.5+，以原始字符串读取检查点，保留 UTC 与小数秒精度。
 - RSSHub 目前只返回最新 100 条评论。若最早返回评论晚于上次检查点，日志与周报标记 `coverageGap`；快照会收录可取得的评论并继续推进检查点，避免重复卡在同一窗口。此时来源本身的 100 条上限可能导致区间历史遗漏。
 - 排除招聘帖、周刊勘误、撤回项与跨年旧帖；`scripts/exclusions.ps1` 统一维护人工排除清单，周报与站点共用同一口径，并原样标注排除原因。作者声称的性能/隐私特性未经独立验证。
@@ -45,7 +46,7 @@
 
 已注册系统定时任务「统计每周周刊工具情况」，每日 09:00（北京时间）在独立会话执行，操作目录为本仓库。
 
-每次生成年度 HTML `reports/YYYY-tools.html` 和当日周报 `reports/YYYY-MM-DD-tools.html`。当日周报统计本周（周一零时至运行时间）的工具评论线索，读取 Issue 标题/正文和评论，将已识别工具归类并附项目相关链接；缺少证据的记录标注待核验。评论数不等同于新工具数。`data/items.json` 累积已抓取评论，`data/run-log.json` 保存同步窗口与成功检查点。RSS 最新 100 条窗口之外的数据可能遗漏；报告会注明同步窗口和覆盖缺口。GitHub 元数据限流时保留缓存并在报告中注明。
+每次生成年度 HTML `reports/YYYY-tools.html` 和当日周报 `reports/YYYY-MM-DD-tools.html`。当日周报主统计本次成功同步窗口 `(windowFromUtc, windowToUtc]` 的工具评论线索，并另列本周（周一零时至运行时间）累计；读取 Issue 标题/正文和评论，将已识别工具归类并附项目相关链接；缺少证据的记录标注待核验。评论数不等同于新工具数。`data/items.json` 累积已抓取评论，`data/run-log.json` 保存同步窗口与成功检查点。RSS 最新 100 条窗口之外的数据可能遗漏；报告会注明同步窗口和覆盖缺口。GitHub 元数据限流时保留缓存并在报告中注明。
 
 ## GitHub Pages 部署
 

@@ -81,7 +81,7 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
   $stats = New-Object System.Collections.Generic.List[object]
   $summaryMatch = [regex]::Match([string]$meta.Summary, '(\d+)\s*条.*?线索：\s*(\d+)\s*项')
   if ($summaryMatch.Success) {
-    $stats.Add([pscustomobject]@{ Label='本周评论'; Value="$($summaryMatch.Groups[1].Value) 条" })
+    $stats.Add([pscustomobject]@{ Label='本期评论'; Value="$($summaryMatch.Groups[1].Value) 条" })
     $stats.Add([pscustomobject]@{ Label='项目与线索'; Value="$($summaryMatch.Groups[2].Value) 项" })
   } elseif ($meta.Summary) {
     $stats.Add([pscustomobject]@{ Label='本期摘要'; Value=[string]$meta.Summary })
@@ -188,7 +188,7 @@ $dailyMeta = foreach ($f in $daily) {
   $html = Get-Content -Raw $f.FullName -Encoding utf8
   $title = if ($html -match '<h1>([^<]+)</h1>') { $Matches[1].Trim() } else { $f.BaseName }
   $summary = ''
-  if ($html -match '<li>本周 RSS 评论：([^<]+)') { $summary = $Matches[1].Trim() }
+  if ($html -match '<li>(?:本次同步|本期|本周)[^<]*RSS 评论：([^<]+)') { $summary = $Matches[1].Trim() }
   $classificationSummary = ''
   if ($html -match '<li>((?:人工目录已分类：|已知工具（已分类）：)[^<]+)</li>') { $classificationSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
   $syncSummary = ''
@@ -339,7 +339,7 @@ AddLine "<div class='hero-stat'><strong>$($catRows.Count)</strong><span>目录�
 if ($latest) {
   $latestSummary = [System.Net.WebUtility]::HtmlEncode([string]$latest.Summary)
   $latestLink = "weekly/$($latest.Name).html"
-  AddLine "<section class='latest-strip' aria-label='最新周报'><div><div class='latest-label'>本周最新 · $latestDate</div><strong>$latestSummary</strong><div class='latest-meta'>目录收录 $($catRows.Count) 项 · RSS 快照 $($items.Count) 条</div></div><a class='latest-action' href='$latestLink'>打开完整周报 ↗</a></section>"
+  AddLine "<section class='latest-strip' aria-label='最新周报'><div><div class='latest-label'>最新统计 · $latestDate</div><strong>$latestSummary</strong><div class='latest-meta'>目录收录 $($catRows.Count) 项 · RSS 快照 $($items.Count) 条</div></div><a class='latest-action' href='$latestLink'>打开完整周报 ↗</a></section>"
 }
 
 # 搜索、分类筛选、排序与卡片/列表视图

@@ -90,6 +90,15 @@
     "body": "\n网站地址：[https://weekly.jiaxiaojiaolian.com](https://weekly.jiaxiaojiaolian.com)\n\n之前周刊介绍过一个用来检索周刊历史内容的网站，但试用了一下实在不符合程序员的心意，一言难尽，检索结果不准确、排版混乱、数据不全。\n\n于是自己做了一个。\n\n实现关键字检索，结果按期刊倒序排序，匹配字符突出显示，分为精确搜索和模糊（断字符）搜索。\n\nGPT是2022年底对大众全面发布的，周刊AI相关内容也是之后开始，在此之前的工具或许已经过时，于是只收录了2023年及其之后的历史周刊。\n\n废话不多说，看图。\n\n<img width=\"1001\" height=\"379\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/7fdff56e-ac22-41ed-9a9d-848399d8e496\" />\n\n搜索结果：\n\n<img width=\"872\" height=\"689\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ed853095-9ea4-4cdd-b2ef-635b003b96e5\" />\n"
   },
   {
+    "number": "11327",
+    "title": "【开源自荐】InvoiceFlowAI：邮件发票批量整理与 Excel 报销汇总",
+    "state": "closed",
+    "labels": "weekly",
+    "created": "2026-08-23T17:23:46Z",
+    "comments": 1,
+    "body": "项目地址：https://github.com/EthanYoQ/Invoice-Downloader\n\nInvoiceFlowAI 是一个开源的电子发票整理与报销准备工具。连接用户自己的 QQ 或 163 邮箱后，它可以批量收集邮件中的 PDF、OFD、XML 发票和部分发票下载链接，完成 OCR 识别、分类归档，并生成 Excel 汇总。\n\n主要特点：\n\n- 提供 Windows x64 安装版、免安装版和 macOS Apple Silicon 安装包。\n- 邮件和发票文件在本地处理；启用 GLM OCR、视觉识别或 DSH 模型提取时，相应发票图片或 OCR 文本会发送给用户配置的模型服务商。\n- 识别置信度不足的结果进入人工检查目录，不把输出冒充财务、税务或会计结论。\n- 另有独立的 DeepSeek Harness 插件，可从侧边栏运行下载、OCR、归档和 Excel 汇总流程。\n\n流程图：https://raw.githubusercontent.com/EthanYoQ/Invoice-Downloader/main/docs/funnel.svg"
+  },
+  {
     "number": 11482,
     "title": "【开源自荐】AI WorkDeck：律师写的开源「律师 IDE」，把整个案子装进一个窗口",
     "state": "open",
@@ -504,6 +513,15 @@
     "body": "**Sol Next `v0.3.0` 正式版** —— 一款把 AI 助手装进 Android 手机、能直接在**后台虚拟屏**替你跨 App 办事的生产力智能体。\n\n- **交互官网与演示**：https://chongyangzhang92-hub.github.io/Sol-Next/\n- **GitHub 仓库**：https://github.com/chongyangzhang92-hub/Sol-Next\n- **v0.3.0 正式版下载**：https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.0\n\n![Sol Next v0.3.0](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/hero-v030-zh-dark.png)\n\n### v0.3.0 核心特性\n\n1. **后台虚拟屏跨 App 自动执行，不抢占主屏幕**\n   你照常刷微信、看视频或回消息，Sol Next 在独立的后台虚拟屏里帮你完成查资料、比价、点外卖、填表等跨 App 多步操作；涉及付款、发消息、删文件等关键动作一律弹窗等你确认。\n2. **「闪念工坊」：一句话现场做出可运行小工具**\n   用大白话说出你的需求（例如“做个房贷计算器”“做个番茄钟待办清单”），几十秒生成并直接在手机里打开运行，离线可用，随手收藏复用。\n3. **双虚拟屏并发与游戏辅助悬浮窗**\n   支持竖屏与横屏小窗随时查看任务进度，支持多块虚拟屏同时运行，长任务和日常刷手机互不干扰。\n4. **36 种语言实时互译 + 自由接入你自己的大模型**\n   支持接入任意主流大模型 API Key（OpenAI、Claude、Gemini、DeepSeek 等），本地保存对话与个人记忆，免费使用、无广告。\n\n![Sol Next v0.3.0 实机演示](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-walkthrough.gif)\n\n- **支持平台**：Android 10–17 手机（ARM64 / Universal 安装包直装，无需 Root、无需连电脑）\n- **使用费用**：个人免费使用（源码可见协议）\n\n### 真机 120Hz 实拍视频演示（未加速、未剪辑）\n- **5.9 秒后台虚拟屏刷抖音搜 5090 + 120Hz 画中画播放与总结**：https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4\n- **15 步淘宝按销量排序精准提取前三价格与购机建议**：https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4\n- **0.1 秒零耗时读取系统状态 + 淘宝/京东双虚拟屏并排运行**：https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4\n- **真实用户手游实测**：已获用户真机实测可流畅在后台虚拟屏畅玩手游 App 版《问道》等大型横竖屏手游（支持日常任务、刷道挂机与画中画随时接手，并硬锁防误充）。\n\n\n\n---\n### 🔥 重磅补充：真实用户原速实录——后台全自动玩《问道》手游 + 诚邀全球贡献者提 PR\n[![真实用户《问道》实录](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao-preview.gif)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)\n- **用户实录原片（849 KB）**：[点击观看 Sol Next 后台独立虚拟屏自动跑《问道》任务、过对话与回合制战斗](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)（用户输入「去做任务」三字即可接管，横屏游戏画中画随手拖拽，内置充值硬锁防误充）\n- **🤝 欢迎全球开发者提 PR 共建**：仓库已开放 [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) 与 [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted) 议题，欢迎提交多机型适配、游戏实测、多语言润色与功能 PR！\n"
   },
   {
+    "number": "13917",
+    "title": "【开源自荐】帧舟（FrameSkiff）：把写完文案之后的配音、字幕、配画面串成一条本地短视频流水线",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-11-28T04:11:59Z",
+    "comments": 1,
+    "body": "自己做短视频的时候，慢慢发现写完稿子其实只完成了一小半，后面那堆琐事才最耗时间：先找配音工具合成旁白，导进剪辑软件切停顿，再逐句打字幕、调高亮，翻素材库给每句话配画面，找不会踩版权坑的背景音乐，最后还要调人声和配乐的闪避混音。来回切四五个工具，稍微改两句文案就得重来一遍。\n\n所以自己做了 **帧舟（FrameSkiff）**，一个跑在本机的开源桌面视频工作台，把写完文案之后的流程尽量串在一起。目前主要支持两种常见场景：\n\n1. **文案成片**：贴一段文案进去（有没有原始视频都行），它会先拆分成镜，在本机生成旁白并用 SenseVoice 按真实语音对齐字词级时间轴，再结合原片智能选段、本地素材库或免费在线素材（Pexels、Pixabay、Coverr、Wikimedia Commons）自动配画面，叠加 Openverse 开放授权音乐和三路混音，生成可播放的预览，最后导出 MP4、MP3 以及 SRT/ASS 字幕。预览完觉得哪句画面不合适，可以直接在分镜卡片里换画面或合并几句共用一个镜头，也可以用 `|` 微调字幕高亮短语，改字幕不用重新配音。\n2. **口播精剪**：导入自己录好的真人口播，保留原声，自动整理过长的静音停顿、试听口头语删减建议，给重点句子补提示卡、B-roll 或画中画，也能提取精彩片段并一键打包导出成片、封面帧和发布文案。\n\n做这个项目时有几个自己比较在意的点：\n\n- **拿真实声音当时间轴**：不是先拍脑袋给每段定个固定时长，而是先拿到真实旁白和语音起止点，再让字幕、停顿和镜头切换跟着声音走，听起来和看起来会自然不少。\n- **全本地跑，不挑显卡**：内置了基于原生 C 引擎的 Qwen3-TTS（也支持参考音频音色克隆）、SenseVoice 字幕对齐和可选的 Qwen3.5-4B / llama.cpp 分镜理解，普通电脑 CPU 就能跑，不需要自己折腾 Python 环境，也不绑付费云端订阅。\n- **尽量照顾国内网络和老设备**：首次下载模型前可以先选非系统盘目录，也支持后台一键跨盘迁移，并内置了 HF-Mirror 和魔搭社区（ModelScope）国内镜像。如果电脑配置偏老或不想下 4.5 GB 的内置旁白模型，也可以在设置里直接接入 AudioCpp-Desktop、qwentts.cpp 这类 OpenAI 兼容的本地 TTS 接口。\n- **素材授权留底**：内置的免费音乐搜索默认只筛 CC0 曲目，素材入库时会把作者、来源和许可信息一起存下来，导出发片时心里有底。\n\n目前桌面安装包面向 Windows x64，源码采用 MIT 协议开源（基于 Electron + TypeScript + React + FFmpeg + HyperFrames）。因为是纯本地推理，生成速度和机器性能挂钩，但胜在离线可控、没有按量计费的焦虑，欢迎有类似需求的朋友试用和提建议。\n\n- GitHub：https://github.com/hafung/LocalVideoFactory\n- Windows 安装包下载：https://github.com/hafung/LocalVideoFactory/releases/latest\n- 成片演示视频：https://github.com/user-attachments/assets/723e1f45-4b08-49d9-9ba9-29a704ffc896\n\n![帧舟工作台界面：文案输入、成片预览与分镜卡片](https://raw.githubusercontent.com/hafung/LocalVideoFactory/main/docs/screenshots/studio.png)\n"
+  },
+  {
     "number": 13919,
     "title": "【开源自荐】fanqie-rank-scout：匿名抓番茄小说榜单，判断网文题材还剩多少读者",
     "state": "open",
@@ -909,6 +927,15 @@
     "body": "大家好，我是海东（GitHub: haidong-dev），一名独立开发者。平时我在自己的 Mac 上用 Claude Code、Codex、OpenCode 等命令行编程智能体干活，离开工位后想让它继续跑任务、或者看一眼代码改动，通常得搭 Telegram/Discord 机器人，或者暴露一个 Web 服务。\n\n于是我做了 **MailCode**：把邮箱变成本地编程智能体的异步控制台，全部代码已经以 MIT 协议开源（最新 `v0.2.0`）。\n\n### 它是怎么工作的\n\n- **实时触发**：用专用邮箱收信，IMAP IDLE 实时监听，1–2 秒内把邮件变成任务。\n- **原生多线程续聊**：每封邮件的线程通过标准 `In-Reply-To` / `References` 头对应一个持久化的 CLI 会话；直接回复邮件，就等于在同一个会话里继续追问。\n- **多项目 & 多引擎路由**：支持通过 `agent+backend@yourdomain.com` 子地址或主题 `[repo:backend]` 自动切换本地不同代码库，并用 `[claude]`、`[codex]`、`[opencode]`、`[gemini]`、`[agy]` 或 `[plan]`（只读模式）按需路由引擎与模式。\n- **邮件内嵌红绿着色 `git diff` 审阅卡片**：当 Agent 修改或提交代码后，回信自动附带 GitHub 风格的红绿高亮 Diff 摘要，在手机邮箱里看完改动就能直接回复 `commit and push`。\n- **双向附件与定时简报闭环**：转发的邮件、内联截图、PDF 会自动落盘给 Agent 查看；放进 `outbox/` 的成品会自动随回信发送。回复 `/status` 查看运行中任务，回复 `/stop` 立即终止；配合 `mailcode send`，收到定时脚本发来的日报或告警后直接回复即可让本机 Agent 顺着上下文排查。\n\n### 值得一提的点\n\n- **零第三方依赖**：纯 Python 3.10+ 标准库实现（IMAP IDLE、SMTP SSL/STARTTLS、SQLite WAL、移动端优先 Markdown→HTML 卡片渲染器），无需公网端口和云中转。\n- **开箱即用**：自带 Gmail / Fastmail / iCloud / Outlook / QQ 邮箱 / 阿里企业邮箱等预设的 `mailcode init` 向导，以及 Dockerfile 和 macOS `launchd` / Linux `systemd` 服务安装命令。\n- **纵深安全边界**：严格发件人白名单 + 可选 RFC 8601 `Authentication-Results`（DMARC / DKIM / SPF）防伪造校验 + 环境变量密钥注入 + 防重启重复执行保护。\n\n### 项目地址\n\n- GitHub：https://github.com/haidong-dev/mailcode\n- 中文 README：https://github.com/haidong-dev/mailcode/blob/main/README_ZH.md\n\n![MailCode 预览](https://raw.githubusercontent.com/haidong-dev/mailcode/main/docs/assets/preview.png)\n\n欢迎试用和提意见，谢谢！"
   },
   {
+    "number": "15050",
+    "title": "开源项目自荐：HarnessDistill — 把多 Agent 框架与多语言能力上限脱壳蒸馏为 95.7 MB llama.cpp GGUF LoRA",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-15T13:00:48Z",
+    "comments": 1,
+    "body": "- **项目名称**：HarnessDistill\n- **项目地址**：https://github.com/liubendou/harness-distill\n- **模型权重（HuggingFace）**：https://huggingface.co/liubendou/Qwen4-35B-A3B-HarnessDistill-Round1\n- **开源协议**：MIT\n- **项目简介**：一个基于 Qwen4-35B-A3B 的低成本本地模型自进化（RSI）脱壳蒸馏工具链。不依赖外部闭源强老师，也不做容易坍缩的纯自博弈，而是在本地单提交反作弊沙箱（`git archive`）中驱动 6 套主流开源 Coding Agent（Claude Code、Codex、Pi、OpenCode、DeepSeek Harness 等）与中/英/日/俄四种语言挖掘模型潜藏上限（40 道 SWE-bench Verified 实测从 47.5% 提至 97.5%），再通过单测验真与跨语言脱壳重构，以 ¥13.75（约 $1.90）单卡云端算力将其压缩为一个 95.7 MB 的 `llama.cpp` GGUF LoRA。在 20 道严格留出未见真题（40 次中英对照）上，丢掉全部外部框架纯裸考通过率从 27.5% 升至 40.0%，中文裸考翻倍（20% → 40%）且全程 0 回退。仓库同时附带可独立使用的 Qwen4（`qwen4exp`）Gated DeltaNet 融合层精确 GGUF LoRA 导出器、stdio MCP Server 与 Agent Skill。"
+  },
+  {
     "number": "15053",
     "title": "推荐项目：daily-100-fund —— 零依赖 Python 场外基金定投 Agent 与实时公开实盘看板",
     "state": "open",
@@ -945,6 +972,24 @@
     "body": "- **项目名称**：Wicket\n- **项目地址**：https://github.com/webkubor/wicket\n- **官网演示**：https://wicket.webkubor.online/\n- **开源协议**：MIT\n\n### 项目简介\n\nWicket 是一个免费开源的 Mac 邮箱客户端（Tauri + Vue 桌面端，内置零依赖 Python 命令行），创立之初即以保护隐私为核心，解决两个高频日常痛点：\n\n1. **人走大门**：在一个窗口里统一管理多个 Gmail、163、126、QQ 邮箱，跨账号搜索；列表直接提取并一键复制登录验证码；内置支持 Google Authenticator 迁移二维码的两步验证动态码（TOTP），并支持一键截图打码。\n2. **AI 走小门**：让 Claude Code、Codex、Cursor 等 AI Agent 通过本地 MCP 协议读信或起草回复——Agent 动手前必须先「敲门」申请范围（指定邮箱、发件人/收件地址/主题、动作权限与过期时长），桌面弹出审批框经用户批准后才放行，全程记录审计日志，且动态码绝不暴露给 MCP。\n\n### 隐私与架构特点\n\n- 邮箱密码和 2FA 密钥仅存在本机 macOS 钥匙串，不落明文配置；\n- IMAP 直连邮箱服务器，没有作者中转服务器，不上报使用统计，也不设私有反馈接口；\n- 官网首页做成了一支随鼠标滚动推进的纯代码交互短片，并内置面向 AI 的 `skill.md` 一键接入流程。\n\n![Wicket Agent 审批弹窗](https://raw.githubusercontent.com/webkubor/wicket/main/docs/assets/gate-dialog-light.png)"
   },
   {
+    "number": "15266",
+    "title": "【周刊问题】第 424 期 关于宇宙寿命的表述错误",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-12-18T01:05:37Z",
+    "comments": 1,
+    "body": "现在的主流观点，宇宙应该诞生自138亿年前。"
+  },
+  {
+    "number": "15319",
+    "title": "【开源自荐】omher × Oh My Hermes v5：开源多 Agent 桌面控制台 + 348 次实测本地开源模型编排层",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-18T10:35:20Z",
+    "comments": 1,
+    "body": "- **项目名称**：omher × Oh My Hermes (v5)\n- **项目地址**：https://github.com/rlaope/oh-my-hermes\n- **官网与免安装在线预览**：https://omher.app/zh/ （内置浏览器端实时预览，可直接体验桌面控制台）\n- **本地开源模型实测指南**：https://omher.app/docs/local-models/\n- **开源协议**：MIT\n\n### 一句话介绍\n\n面向 Nous Research 开源项目 **Hermes Agent** 的零侵入编排层与跨平台开源桌面控制台 **omher**（Tauri，支持 macOS / Windows / Linux）：把复杂任务拆成多模型并行 DAG 执行，并用实测中间件让 20B–35B 本地开源模型稳定跑通多轮编码工作流。\n\n![omher 跨平台桌面控制台](https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/assets/omher-hero.webp)\n\n### 核心更新（v5 里程碑）\n\n1. **omher 多 Agent 桌面控制台**：在一个窗口内同时管理本地与 SSH 远程的 Hermes 机器人，并可与 Claude Code、Codex、Gemini CLI、OpenCode 等终端会话并行协同；支持多 Bot 切换、实时 DAG 任务树与文件/终端面板。\n2. **多模型并行 DAG（`/dag-ulw`）**：将复杂任务按写集拆分为互不冲突的并行节点，每个节点按任务类别分配最合适的模型与推理强度，并由独立验证节点检查通过后才标记完成。\n\n![/dag-ulw 并行 DAG 终端视图](https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/assets/omh-dag-ulw-tui.gif)\n\n3. **本地开源模型实测中间件（`omh local-setup`）**：一条命令自动探测本地 Ollama / llama.cpp / LM Studio / vLLM / MLX 并预览配置。通过 5 工具精简面、泄露工具调用文本解析（Gemma 4 / Qwen XML / Harmony / DeepSeek DSML）、推理强度限幅与失败测试防误报守卫，在 2026-12-14 于 Nous Portal 端点进行的 12 个开源模型 348 次 `live-model-tools/v1` 与 30 次 `product-ab/v1` 实测中：\n   - `gpt-oss-20b`：通过率 50% → 83%，Token 消耗 **-57%**，耗时 **-68%**\n   - `gemma-4-31b-it`：通过率 67% → **100%**（12/12），Token -26%，成本 -27%\n   - `gemma-4-26b-a4b-it` + `omh-lsp`：通过率 58% → **100%**（12/12），LSP 场景成本与耗时 **-41%**\n   - `qwen4-35b-a3b`（24GB 内存单模型常驻）：18/18（**100%**），Token -14%\n   - `gpt-oss-120b`：通过率 67% → 92%，中位 Token -29%\n\n> **实测边界说明**：上述数据基于 Nous Portal 托管开源权重端点（2026-12-14）实测，本地 GGUF / MLX 量化构建的实际表现可能略有差异；文档中包含 16GB / 24–32GB / 64GB / 96–128GB 内存 tiers 配方与 vLLM/Ollama 参数对照表，且官网与文档均提供中文界面。"
+  },
+  {
     "number": "15367",
     "title": "【已撤回】",
     "state": "closed",
@@ -952,5 +997,32 @@
     "created": "2026-12-19T02:30:57Z",
     "comments": 1,
     "body": "已撤回，请忽略。"
+  },
+  {
+    "number": "15377",
+    "title": "【开源/应用自荐】codex go：把 Codex CLI 搬进安卓手机，内置能平替 Skydive 的手机虚拟屏引擎",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-19T04:13:22Z",
+    "comments": 1,
+    "body": "### 项目名称\n**codex go**（Android 10–17 · ARM64 · Build 1081）\n\n### 项目地址\n- GitHub：https://github.com/chongyangzhang92-hub/codex-go\n- 官网与真机演示页：https://solnext.app/demo.html\n- 最新下载与校验：https://dl.solnext.app/fast/\n\n### 一句话简介\n**把 Codex CLI 直接搬进安卓手机，并且内置了能平替 Skydive 的「手机里的 Skydive」虚拟屏执行引擎**——无需连接电脑、无需云手机、无需 Root，前台照常刷手机，AI 在后台悬浮虚拟屏里帮你跨 App 干活。\n\n### 实机演示（3 段 1080p 无剪辑/双语录屏）\n- **52 秒中英双语字幕合集（推荐先看）**：https://solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4 （[国内高速直连](https://dl.solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4)）\n- **20 秒原片 · 戳穿「拆机卡」话术并当场砍价**：https://solnext.app/media/v038/demo-v038-taobao-5090-audit-bargain.mp4\n- **32 秒原片 · 秒算「含税加九个点」并实时还价**：https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4\n\n![codex go 后台虚拟屏实操淘宝搜 RTX 5090 并实时砍价](https://raw.githubusercontent.com/chongyangzhang92-hub/codex-go/main/docs/media/v038/demo-v038-codex-skydive-global-reel-preview.gif)\n\n录屏里都是真实安卓手机本机运行（非云手机、非电脑投屏）：\n1. 后台虚拟屏 7 进淘宝某显卡店询价 56,000 元 RTX 5090，客服回「个人玩家回收拆机卡、95-99 新」，codex go 立刻对照商品标题里的「全新未拆｜三年质保」当场发消息质问，逼得客服马上改口「这个是全新的」，随后顺势还价 54,500 包邮带票或送显卡支架。\n2. 后台虚拟屏 2 进另一家店看到客服回复「标价不含税，含税加九个点」，秒算含税超 6.2 万，当场发出 49,000 含税还价。\n\n### 技术亮点（v0.3.8 · Build 1081）\n- **本机 ARM64 Codex CLI + 完整端侧工具链**：内置 `bash` / `bun` / `python3` / `git`，写代码、跑脚本、操作手机应用在一个界面闭环完成。\n- **内置能平替 Skydive 的端侧虚拟屏内核（`SkydiveVirtualCore`）**：基于 Android `VirtualDisplay`（支持多屏并发画中画）+ 端侧 Set-of-Mark 视觉标注，单应用任务直连极速执行通道。\n- **双引擎一键全自动配齐权限**：接入官方 Shizuku（手机已启 Shizuku 时点一次允许免配对码秒启，支持移动网络），无 Shizuku 时自动走内置无线调试并支持 `WRITE_SECURE_SETTINGS` 断线自愈，覆盖小米/OPPO/vivo/华为/三星分品牌 3 步引导。\n- **全模型自由配置与聊天页热切换**：支持自带 OpenAI / Anthropic / Gemini / DeepSeek / 本地端点 Key，聊天页下拉直接热切模型无需重启会话。\n\n> 说明：本项目由重阳（Chongyang）独立开发和发行，与 OpenAI 无隶属关系（此前以旧名 Sol Next v0.3.0 提交过 #13867，已自行关闭旧帖避免重复）。"
+  },
+  {
+    "number": "15449",
+    "title": "【开源自荐】GeoSketch，一款能导出 TikZ和接入AI助手 的动态几何画板",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-20T07:08:23Z",
+    "comments": 1,
+    "body": "这是一款面向数学讲义、出题和备课的开源几何画板，可以绘制平面几何、函数图像和立体截面，也可以直接用 LaTeX 写图上的标注（以及手写），并增加了许多几何画板/Geogebra并没有的智能吸附和便捷操作。\n\n比如，画好三角形和它的外接圆后，拖动任意顶点，外接圆会跟着变，标注里的边长和角度也会实时更新。图画好后，可以导出为可编辑的 TikZ 或 Typst（CeTZ）代码，直接放进讲义里。\n\nAI 辅助作图。 可以用一句话描述要画的图，也可以贴一张题目截图，让助手在画板里搭出几何构造。生成后可以继续拖点、加辅助线、测量和修改。助手支持自配模型接口，并内置 MCP 服务。\n\n[项目仓库](https://github.com/Allen-Lofy/GeoSketch)\n\n<img width=\"1600\" height=\"1032\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9e99f56f-a287-49ca-a8b6-f72d7f218f52\" />"
+  },
+  {
+    "number": "15480",
+    "title": "【工具自荐】推荐一款安卓小工具：悬浮导航键——导航键、电源键坏了，用屏幕上的小球代替",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-20T13:49:01Z",
+    "comments": 1,
+    "body": "\n\n推荐一款安卓小工具，免费、完全离线、无广告。\n\n**悬浮导航键**：手机导航键、主页键坏了，或者电源键不想再按的时候，在屏幕上放一个可以自由拖动的小球，点开小球就是返回、主页、最近任务、锁屏。只选一个功能时，点一下小球就直接执行，不用展开。\n\n它最初是为一台中间导航键失灵的手机做的，后来我自己也用它来少按电源键。\n\n几个特点：\n\n- 完全离线运行，不联网、不要悬浮窗权限，靠无障碍服务工作；只有 89 KB，老安卓手机也能装（我自己的测试机是安卓 8、2GB 内存）；\n- 小球可以贴边吸附，闲置几秒自动缩进边缘只露一小半，不挡内容；不开贴边时在原地缩小变淡；\n- 常用应用可以放进小球：勾选微信、相机等已安装应用，点图标直接打开，不用回桌面找；功能和应用的图标可以拖拽排序、混排；\n- 支持挥手亮屏（距离传感器）：屏幕黑着时在手机上方挥一下手就能亮屏，不用按电源键；\n- 无障碍服务被系统省电清理关掉时能自动恢复：可选「高级保活」，连电脑授权一次，之后被关掉、开机、更新后都自己回来，不用反复去设置里开。\n\n介绍和下载：\nhttps://software7.indevs.in/softwares/floating-nav-key.html\n\ngithub:\nhttps://github.com/fyjn4r5/floating-nav-key/\n\n详情页下面有建议评论区，用了有什么问题或想要什么功能，可以直接在那里留言。\n\n<img width=\"1500\" height=\"900\" alt=\"未命名\" src=\"https://github.com/user-attachments/assets/13b865a0-ad72-426d-9f72-47c78ca2fcc2\" />\n\n\n\n<img width=\"447\" height=\"863\" alt=\"2026-12-20 21-52-56屏幕截图\" src=\"https://github.com/user-attachments/assets/7ce3dcdb-7689-4be8-9168-e3755efeb3ab\" />"
   }
 ]
