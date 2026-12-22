@@ -50,7 +50,7 @@ $feedDates = @($feedItems | ForEach-Object {
 $feedOldest = $feedDates[0]
 $feedNewest = $feedDates[-1]
 
-# RSSHub exposes only its newest 100 comments. Mark a coverage gap when the
+# RSSHub exposes only its newest 100 issues. Mark a coverage gap when the
 # source window starts after our checkpoint; still advance after saving what it
 # did return, otherwise every daily run would remain stuck at the same checkpoint.
 $coverageGap = $checkpoint -lt $feedOldest
@@ -69,9 +69,6 @@ if (Test-Path -LiteralPath $itemsPath) {
 $rows = New-Object System.Collections.Generic.List[object]
 foreach ($item in $feedItems) {
     $published = [datetimeoffset]::Parse([string]$item.pubDate, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime()
-    # Half-open interval (checkpoint, now]: no duplicates across successful runs.
-    if ($published -le $checkpoint -or $published -gt $syncTo) { continue }
-
     $description = [string]$item.description
     $plain = [System.Net.WebUtility]::HtmlDecode($description)
     $plain = ($plain -replace '<[^>]+>', ' ') -replace '\s+', ' '
@@ -92,8 +89,12 @@ foreach ($item in $feedItems) {
         links  = ($links -join ' ;; ')
         text   = $plain
     }
-    $rows.Add($record)
+    # Always retain the complete current RSS window, even when a route switch
+    # or a fresh checkout makes the incremental checkpoint older than the
+    # cached snapshot. Only rows inside (checkpoint, syncTo] count as today's
+    # increment.
     if ($issue) { $allRows["$issue|$($item.pubDate)|$author"] = $record }
+    if ($published -gt $checkpoint -and $published -le $syncTo) { $rows.Add($record) }
 }
 
 # Write snapshot first, then atomically replace the checkpoint. If snapshot

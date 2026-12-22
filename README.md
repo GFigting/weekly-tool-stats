@@ -5,19 +5,19 @@
 ## 数据口径
 
 - 数据源：`http://127.0.0.1:1200/github/issue/ruanyf/weekly`
-- RSS 只返回**最近 100 条评论**，`limit` / `offset` 参数无效，因此报告是**评论快照**，不是全年全量。
+- Issue RSS 只返回**最近 100 条 Issue**，`limit` / `offset` 参数无效；脚本每次保留这 100 条的完整当前窗口，并通过已认证 `gh` CLI 补齐 Issue 标题、正文和创建时间。报告不是全年全量，超过 RSS 窗口的历史 Issue 需从 GitHub API 补抓。
 - 当前快照覆盖时间随每日同步更新，以 `reports/YYYY-MM-DD-tools.html` 中的 RSS 快照覆盖区间为准；最新成功同步的上下界记录在 `data/run-log.json`。
 - `data/catalog.tsv` 是人工整理的项目目录，一列一个项目：`issue / category / name / intro`。同一项目的重复 Issue 在 `gen-report.ps1` 中按别名合并。
 - **分类采用双信号规则**（`scripts/classify.ps1`）：Issue 标题与正文必须同时命中同一「核心用途」分类才自动归类，只命中一侧则保留「待分类」。只按用途计分，运行平台（macOS / Android / 浏览器 / Rust）不参与分类；英文关键词按词边界匹配并剔除链接，避免 `UI` 命中 `GPUI`、`AI` 命中 `mail`。AI 属于横切能力：只有当 AI 信号比产品形态高出 2 分以上才归入 AI 类，否则按产品形态归类（如 AI 邮箱 → 系统与服务器）。两个非 AI 用途同分才算真冲突，保留人工复核并在状态中写明冲突分类。人工目录（`catalog.tsv`）始终优先，自动判定与其冲突时在状态里标注。
 - Pages 左侧「本周新增」按北京时间周一 00:00 至页面生成时刻筛选，依据 Issue 创建日期动态计算，并可与关键词搜索组合过滤。
 - Issue 元数据（标题、正文、创建时间）通过已认证的 `gh` CLI 获取（5000 次/小时）；旧缓存缺少 `title`/`body` 会重新补取。认证、请求或字段校验失败时保留旧缓存，不写入部分结果，不推进数据检查点；缺失数量、失败原因和限流状态记录在 `data/refresh-status.json`。
-- `data/items.json` 是 RSS 评论快照；`data/issues.json` 是 GitHub Issue 元数据快照。
+- `data/items.json` 是 RSS Issue 快照；`data/issues.json` 是 GitHub Issue 元数据快照。
 - 时间统一为北京时间 `Asia/Shanghai`（UTC+8）；「投稿时间」取 Issue 创建时间，非软件首发时间。
 - 每次运行先固定同步上界，再抓取 `(上次成功同步时间, 本次同步上界]`；边界使用 RSS 发布时间（UTC）比较，避免脚本运行期间到达的新评论被提前越过。
 - `data/run-log.json` 记录 `lastSyncAtUtc`、`windowFromUtc`、`windowToUtc`、本次新增条数、RSS 窗口覆盖范围和完成时间。迁移旧日志时兼容读取 `lastFetchedUtc`；首跑回溯 30 天。
 - `reports/YYYY-MM-DD-tools.html` 主统计是本次成功同步窗口的评论增量；同时另列北京时间周一 00:00 至生成时间的本周累计。这样周一零点周界重置时，上一周末已同步的评论仍会进入当日报告。`data/pending-review.json` 与当日报告主统计使用同一批线索。
 - 全流程在评论快照成功落盘且 Issue 刷新成功后才推进同步检查点；失败时检查点保持不变，下次运行重试相同区间。RSS 评论按 Issue、发布时间、作者去重，重复区间可重跑。`fetchedCount` 包含 RSS 窗口内全部评论，`issueCommentCount` 为 Issue 评论，`nonIssueCount` 为 PR 等非 Issue 评论（不进入工具快照）。需要 PowerShell 7.5+，以原始字符串读取检查点，保留 UTC 与小数秒精度。
-- RSSHub 目前只返回最新 100 条评论。若最早返回评论晚于上次检查点，日志与周报标记 `coverageGap`；快照会收录可取得的评论并继续推进检查点，避免重复卡在同一窗口。此时来源本身的 100 条上限可能导致区间历史遗漏。
+- RSSHub 目前只返回最新 100 条 Issue。若最早返回 Issue 晚于上次检查点，日志与周报标记 `coverageGap`；快照会收录当前可取得的 Issue 并继续推进检查点。来源本身的 100 条上限可能导致更早历史遗漏；需要全量时以 `gh issue list`/GitHub API 补抓。
 - 排除招聘帖、周刊勘误、撤回项与跨年旧帖；`scripts/exclusions.ps1` 统一维护人工排除清单，周报与站点共用同一口径，并原样标注排除原因。作者声称的性能/隐私特性未经独立验证。
 
 ## 运行结果

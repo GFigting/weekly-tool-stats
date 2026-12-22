@@ -167,7 +167,7 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
   [void]$body.AppendLine("<h2 class=`"rss-section-title`">本周工具线索（$($toolCards.Count)）</h2><section class=`"rss-tools`">")
   foreach ($card in $toolCards) { [void]$body.AppendLine($card) }
   [void]$body.AppendLine('</section>')
-  [void]$body.AppendLine('<section class="rss-method"><h2>统计口径</h2><p>数据来自 ruanyf/weekly Issue 评论 RSS 与本地 Issue 元数据缓存。RSS 最多返回最近 100 条评论；评论数不等于新增工具数。</p><p>重复 Issue 合并；待核验项目的名称、分类、介绍和项目链接仍需人工复核。投稿时间取 Issue 创建时间。</p></section>')
+  [void]$body.AppendLine('<section class="rss-method"><h2>统计口径</h2><p>数据来自 ruanyf/weekly Issue RSS 与本地 Issue 元数据缓存。RSS 最多返回最近 100 条 Issue；Issue 数量不等于工具数。</p><p>重复 Issue 合并；待核验项目的名称、分类、介绍和项目链接仍需人工复核。投稿时间取 Issue 创建时间。</p></section>')
   [void]$body.AppendLine("<div class=`"rss-foot`">生成时间：$($meta.Generated.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')) Asia/Shanghai · <a href=`"$(& $esc $BaseUrl)`">周刊工具库首页</a></div></main></body></html>")
   return $body.ToString()
 }
@@ -188,7 +188,7 @@ $dailyMeta = foreach ($f in $daily) {
   $html = Get-Content -Raw $f.FullName -Encoding utf8
   $title = if ($html -match '<h1>([^<]+)</h1>') { $Matches[1].Trim() } else { $f.BaseName }
   $summary = ''
-  if ($html -match '<li>(?:本次同步|本期|本周)[^<]*RSS 评论：([^<]+)') { $summary = $Matches[1].Trim() }
+  if ($html -match '<li>(?:本次同步|本期|本周)[^<]*(?:RSS Issue|RSS 评论)：([^<]+)') { $summary = $Matches[1].Trim() }
   $classificationSummary = ''
   if ($html -match '<li>((?:人工目录已分类：|已知工具（已分类）：)[^<]+)</li>') { $classificationSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
   $syncSummary = ''
@@ -343,7 +343,7 @@ if ($latest) {
 }
 
 # 搜索、分类筛选、排序与卡片/列表视图
-AddLine "<section id=`"directory`" aria-labelledby=`"directory-title`"><div class=`"discovery-head`"><div><h2 id=`"directory-title`">工具发现</h2><p>搜索名称、介绍或 Issue 编号；分类可组合浏览。</p></div><div class=`"freshness`">RSS 快照：$snapMin — $snapMax<br>UTC+8 · 评论快照，非全年全量</div></div>"
+AddLine "<section id=`"directory`" aria-labelledby=`"directory-title`"><div class=`"discovery-head`"><div><h2 id=`"directory-title`">工具发现</h2><p>搜索名称、介绍或 Issue 编号；分类可组合浏览。</p></div><div class=`"freshness`">Issue RSS 快照：$snapMin — $snapMax<br>UTC+8 · 最近 100 条 Issue 窗口，非全年全量</div></div>"
 AddLine '<div class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="试试：本地知识库、截图、AI Agent…" aria-label="搜索工具、功能说明或 Issue 编号" autocomplete="off"><span class="key-hint"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd></span><button id="clear-search" type="button" disabled>清除</button></div>'
 AddLine '<div class="discovery-layout"><aside class="category-rail" aria-label="按分类筛选"><div class="rail-title">分类</div>'
 $groupIndex = 0
@@ -377,7 +377,7 @@ foreach ($m in ($dailyMeta | Select-Object -First 8)) {
   AddLine "<li><a href='$href'>$($m.Date) 周报 ↗</a><div class='sub'>$summary</div></li>"
 }
 AddLine '</ul></section><section class="support-section"><h2>数据与口径</h2><details class="methodology"><summary>展开来源、同步状态和统计范围</summary><ul>'
-AddLine '<li>数据源为本地 RSSHub 的 ruanyf/weekly Issue 评论 RSS。RSS 每次最多返回最近 100 条，报告为评论快照，不等于全年全量。</li>'
+AddLine '<li>数据源为本地 RSSHub 的 ruanyf/weekly Issue RSS。RSS 每次最多返回最近 100 条 Issue，报告为当前窗口快照，不等于全年全量。</li>'
 AddLine "<li>当前 RSS 快照 $($items.Count) 条，覆盖 $snapMin 至 $snapMax（北京时间 UTC+8）。</li>"
 AddLine "<li>$syncNote</li><li>$rateNote</li>"
 AddLine '<li>目录按人工整理归类，含待核验条目；投稿时间取 Issue 创建时间，非软件首发时间。重复 Issue 合并，招聘、勘误及撤回项排除。</li>'
