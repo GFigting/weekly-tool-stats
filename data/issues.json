@@ -81,6 +81,15 @@
     "body": "网址：https://sichang.xyz/\n\n主要的几个特点：\n1. 默认无登录/匿名访问，所有对话存储在本地浏览器。登录后可提高使用限额，存储逻辑不变。\n2. 保证全流程对话不存储/内容无审查 (模型可能因预训练材料问题有认知偏差，但在系统层不会有任何干预)\n3. 尤其是 \"自由模式\"，底层使用的 Uncensored Model(GLM 4.7 Flash Heretic)，是个不会说 NO 的模型，the sky is the limit😁\n4. 同时可以自定义角色，可以跟梦中的他/她在线对话..."
   },
   {
+    "number": "9647",
+    "title": "【工具自荐】ProxyCC - AI模型中转站导航，一键对比Claude Code/OpenAI/Gemini中转平台",
+    "state": "closed",
+    "labels": "",
+    "created": "2026-04-16T06:03:14Z",
+    "comments": 1,
+    "body": "## 工具介绍\n\nProxyCC 是一个 AI 模型 API 中转站导航平台，聚合了国内主流的 Claude Code / OpenAI / Gemini 等大模型 API 中转服务，提供价格对比、稳定性评测和接入教程，帮助国内开发者快速找到合适的中转方案。\n\n国内开发者使用 AI 大模型 API 一直面临两个核心问题：一是官方 API 国内访问困难，二是中转平台众多、价格和服务参差不齐，选错了既浪费钱又影响开发效率。ProxyCC 把市面上的中转平台汇总到一起，横向对比价格、速度、稳定性，一键跳转注册，零门槛上手。\n\n网站地址：[https://proxycc.cc](https://proxycc.cc)\n\nGitHub 仓库：[https://github.com/Jordonwang/proxycc](https://github.com/Jordonwang/proxycc)\n\n## 适用场景\n\n- 国内开发者需要接入 Claude Code / OpenAI / Gemini 等 API，但无法直接访问官方服务\n- 手上有多个中转站，想要对比价格和稳定性，选择最优方案\n- 新手第一次配置中转 API，需要详细的图文教程\n- 团队选型，需要横向对比各平台优劣势\n\n## 核心价值\n\n- 一站式对比：收录 10+ 主流中转平台，价格、模型支持、稳定性一目了然\n- 零门槛导航：无需注册，打开即用，选好平台一键跳转\n- 持续更新：平台信息和价格实时维护，避免踩坑\n- 配套教程：提供 Claude Code / OpenAI 等主流模型的详细接入指南\n"
+  },
+  {
     "number": 11016,
     "title": "【网站推荐】阮一峰周刊关键字快速检索查找需要的工具",
     "state": "open",
@@ -945,6 +954,15 @@
     "body": "1. 项目名称：daily-100-fund\n2. 仓库地址：https://github.com/cp3hxc/daily-100-fund\n3. 在线看板（GitHub Pages 实时实盘）：https://cp3hxc.github.io/daily-100-fund/\n4. 项目简介：\n厌倦了装几十个依赖、烧 Token 让多个 LLM 吵架的 AI 炒股玩具，我用纯 Python 3.9+ 标准库 + SQLite + 零构建静态页面写了个极简的场外基金定投管理工具：\n- **零 pip install、免 API Key 直接跑**：内置公开净值兜底源，克隆后 5 秒就能拉取 8 只核心基金近 3 年真实净值、跑完双基准回测并打开 8 卡看板；\n- **3 条人话规则**：便宜买宽基、留 3 成黄金国债打底、涨贵了卖 20% 高切低，全 JSON 配置；\n- **公开透明实验**：默认纯演练不动真钱；作者本人每天 14:15 真盘投入 100~300 元，下单/对账后自动脱敏推送到 GitHub Pages 公开接受围观（实盘与回测严格分离）。\n\n![看板总览](https://raw.githubusercontent.com/cp3hxc/daily-100-fund/main/docs/assets/dashboard-overview.png)"
   },
   {
+    "number": "15123",
+    "title": "【开源自荐】MyXterm：开源免费的 SSH 客户端和连接管理器，MobaXterm 的跨平台替代品",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-16T10:08:17Z",
+    "comments": 1,
+    "body": "**MyXterm**：开源免费的 SSH 客户端和连接管理器（MobaXterm 的跨平台替代品）\n\n- 项目地址：https://github.com/adramelech/MyXterm\n- 官网/下载：https://myxterm.org\n\n用 Rust + GPUI 编写，支持 macOS、Windows 和 Linux。一个窗口里有会话树、SSH/Telnet/串口标签页、紧挨终端的 SFTP 面板、隧道和跳板机，以及标签页内的 RDP 和 VNC。可导入 MobaXterm、PuTTY、SecureCRT 的会话；密码只存系统钥匙串；无需账号、无遥测，Apache-2.0 许可，没有付费版。\n\n说明：大量代码借助 AI 编程助手完成，每个改动都经过三平台 CI 测试。\n\n![MyXterm](https://raw.githubusercontent.com/adramelech/MyXterm/main/docs/screenshots/hosts-dark.png)\n"
+  },
+  {
     "number": "15199",
     "title": "【开源自荐】GiliGili：使用 Rust 和 GPUI 构建的轻量级跨平台哔哩哔哩桌面客户端",
     "state": "closed",
@@ -988,6 +1006,15 @@
     "created": "2026-12-18T10:35:20Z",
     "comments": 1,
     "body": "- **项目名称**：omher × Oh My Hermes (v5)\n- **项目地址**：https://github.com/rlaope/oh-my-hermes\n- **官网与免安装在线预览**：https://omher.app/zh/ （内置浏览器端实时预览，可直接体验桌面控制台）\n- **本地开源模型实测指南**：https://omher.app/docs/local-models/\n- **开源协议**：MIT\n\n### 一句话介绍\n\n面向 Nous Research 开源项目 **Hermes Agent** 的零侵入编排层与跨平台开源桌面控制台 **omher**（Tauri，支持 macOS / Windows / Linux）：把复杂任务拆成多模型并行 DAG 执行，并用实测中间件让 20B–35B 本地开源模型稳定跑通多轮编码工作流。\n\n![omher 跨平台桌面控制台](https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/assets/omher-hero.webp)\n\n### 核心更新（v5 里程碑）\n\n1. **omher 多 Agent 桌面控制台**：在一个窗口内同时管理本地与 SSH 远程的 Hermes 机器人，并可与 Claude Code、Codex、Gemini CLI、OpenCode 等终端会话并行协同；支持多 Bot 切换、实时 DAG 任务树与文件/终端面板。\n2. **多模型并行 DAG（`/dag-ulw`）**：将复杂任务按写集拆分为互不冲突的并行节点，每个节点按任务类别分配最合适的模型与推理强度，并由独立验证节点检查通过后才标记完成。\n\n![/dag-ulw 并行 DAG 终端视图](https://raw.githubusercontent.com/rlaope/oh-my-hermes/main/assets/omh-dag-ulw-tui.gif)\n\n3. **本地开源模型实测中间件（`omh local-setup`）**：一条命令自动探测本地 Ollama / llama.cpp / LM Studio / vLLM / MLX 并预览配置。通过 5 工具精简面、泄露工具调用文本解析（Gemma 4 / Qwen XML / Harmony / DeepSeek DSML）、推理强度限幅与失败测试防误报守卫，在 2026-12-14 于 Nous Portal 端点进行的 12 个开源模型 348 次 `live-model-tools/v1` 与 30 次 `product-ab/v1` 实测中：\n   - `gpt-oss-20b`：通过率 50% → 83%，Token 消耗 **-57%**，耗时 **-68%**\n   - `gemma-4-31b-it`：通过率 67% → **100%**（12/12），Token -26%，成本 -27%\n   - `gemma-4-26b-a4b-it` + `omh-lsp`：通过率 58% → **100%**（12/12），LSP 场景成本与耗时 **-41%**\n   - `qwen4-35b-a3b`（24GB 内存单模型常驻）：18/18（**100%**），Token -14%\n   - `gpt-oss-120b`：通过率 67% → 92%，中位 Token -29%\n\n> **实测边界说明**：上述数据基于 Nous Portal 托管开源权重端点（2026-12-14）实测，本地 GGUF / MLX 量化构建的实际表现可能略有差异；文档中包含 16GB / 24–32GB / 64GB / 96–128GB 内存 tiers 配方与 vLLM/Ollama 参数对照表，且官网与文档均提供中文界面。"
+  },
+  {
+    "number": "15359",
+    "title": "【开源自荐】Real：把几十个 Claude Code、Codex 会话按项目放进一个窗口的桌面应用",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-18T21:48:13Z",
+    "comments": 1,
+    "body": "Real 是一个 macOS 和 Windows 桌面应用（MIT 协议），给同时在几个项目里开着很多 Claude Code、Codex 会话的人用。它没有代码编辑器，窗口里只有对话，以及管理这些对话要用的工具。\n\nGitHub：https://github.com/RazinAleksandr/real-app\n官网（界面可以直接在网页里操作）：https://real-agents.dev/\n\n![Real](https://gist.githubusercontent.com/RazinAleksandr/aff1180a0436b4622fc0874faedd831f/raw/38e61b07e10c4c6c83b040f1207bc02302e2719b/real-home.png)\n\n几个具体的功能：\n\n- 地图（⌘G）把所有项目的会话画在一张图上，蓝色在工作，黄色在等你回答；等你的会话还会按等待时间排成一个列表。\n- 每个“空间”对应一家公司或一个客户，有自己的目录和独立的 Claude Code、Codex 账号，公司账号和个人账号可以同时登录。Claude Code 仓库里请求这个功能的 issue（#18435）有约 1190 个赞。\n- 在 Mac 的任何应用里按 ⌥Space 写下任务，Real 会把它交给已经熟悉相关代码的那个会话。\n- 对话旁边有白板，可以自己画示意图交给智能体，也可以让智能体在白板上用便签讲解。\n- 手机扫码就能远程查看和回复，任何网络都能用，不需要注册，手机和电脑之间端到端加密。\n- 主动模式默认关闭，打开后会在各个会话里找出欠着的回复和做了一半的工作，提出下一步，你点 Yes 才会发送。\n- 每个会话都是智能体自己的后台会话，终端和 VS Code 可以连上同一个会话。\n\n安装：`brew install --cask razinaleksandr/real/real`，Windows 版在 Releases 页面下载。\n"
   },
   {
     "number": "15367",

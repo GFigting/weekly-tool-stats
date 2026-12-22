@@ -618,5 +618,45 @@
     "utc": "Sun, 20 Dec 2026 14:49:32 GMT",
     "links": "https://github.com/rlaope/oh-my-hermes/blob/main/README.zh.md",
     "text": " 补充一下最新进展： oh-my-hermes 刚发布 v6.0.0 （目前 6.8k+ Stars，已补全完整 简体中文 README ）： 告别 \"Skill Slop\" ：底层内置 148+ Skill，但用户无需背命令名，直接给目标，由 Agents（并行）/ DAG（依赖图 + write_scope 文件隔离 + 独立验收）/ Persistent Mode（持久模式，失败自动恢复，无需手动 \"keep going\"） 自动编排。 长期记忆提速 ~126 倍 ：同台 Mac 250 条记录 5 次热运行状态检查从 3.78s 降至 29.9ms ；多会话基准测试 24/24 全通过 ，检索 20/20 第一 （支持时间更新、多跳关系、多语言）。 本地开源模型（348 次实测） ： omh local-setup 适配 Qwen4-35B-A3B ( 18/18 , 100%)、Gemma-4-31B ( 12/12 )、DeepSeek DSML 工具调用修复，以及 16GB–128GB 显存配置表。 桌面端资源优化 ：CPU / 内存占用优化约 98%。 项目地址：https://github.com/rlaope/oh-my-hermes "
+  },
+  {
+    "idx": 4,
+    "issue": "9647",
+    "author": "laozaidad",
+    "date": "2026-12-21",
+    "time": "2026-12-21 14:25",
+    "utc": "Mon, 21 Dec 2026 06:25:51 GMT",
+    "links": "",
+    "text": " 哈哈哈哈哈哈 "
+  },
+  {
+    "idx": 3,
+    "issue": "15123",
+    "author": "adramelech",
+    "date": "2026-12-21",
+    "time": "2026-12-21 17:14",
+    "utc": "Mon, 21 Dec 2026 09:14:02 GMT",
+    "links": "",
+    "text": " 更新：MyXterm 0.1.5 已于 2026-12-20 发布 https://github.com/adramelech/MyXterm/releases/tag/v0.1.5 这一版的新功能： 界面支持简体中文（也支持英、德、西、法、葡、俄、乌） 标签页可以拆成独立窗口，再合并回来 SSH 断线后自动重连 每个会话可单独配置端口转发，可一键开 SOCKS 代理 网页会话在 MyXterm 标签页里打开 一个分屏里放多台主机，并可同时输入 文件面板支持多选、下载文件夹和拖出文件 预览版功能：通过 MCP 让 AI 代理逐条请求执行命令，每条都需人工批准，代理拿不到密码 首次提供 Linux aarch64 软件包 依旧是 Apache-2.0，免费，无账号、无遥测。 "
+  },
+  {
+    "idx": 2,
+    "issue": "14058",
+    "author": "mdjhny",
+    "date": "2026-12-21",
+    "time": "2026-12-21 19:31",
+    "utc": "Mon, 21 Dec 2026 11:31:06 GMT",
+    "links": "",
+    "text": " @joeyyangod 你好，没有写投递方式呢 "
+  },
+  {
+    "idx": 1,
+    "issue": "15359",
+    "author": "RazinAleksandr",
+    "date": "2026-12-21",
+    "time": "2026-12-21 22:49",
+    "utc": "Mon, 21 Dec 2026 14:49:07 GMT",
+    "links": "",
+    "text": " 更新：Real 0.12.0 已发布 https://github.com/RazinAleksandr/real-app/releases/tag/v0.12.0 新增智能体：Qwen Code、Kimi Code、OpenCode，和 Claude Code、Codex、Antigravity 在同一个窗口里管理。 Claude Code 可以接 DeepSeek、Kimi、GLM、Qwen 等服务：在 Settings → Accounts 里填地址和 API key，可以给某个空间或某个对话单独使用。 一个对话可以用 orbit send 把任务交给另一个对话，跨空间也可以。 iPhone 应用开放 TestFlight 公测：https://testflight.apple.com/join/J3vRyPaR "
   }
 ]
