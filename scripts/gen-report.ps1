@@ -65,7 +65,7 @@ $html += "<body>"
 $html += "<h1> $Year 年工具分类与介绍：RSS 评论快照</h1>"
 
 # ── 统计口径
-$html += "<p><b>来源：</b> http://127.0.0.1:1200/github/comments/ruanyf/weekly</p>"
+$html += "<p><b>来源：</b> http://127.0.0.1:1200/github/issue/ruanyf/weekly</p>"
 $html += "<p><b>抓取日期：</b> $(Get-Date -Format 'yyyy-MM-dd HH:mm')；时区：Asia/Shanghai（UTC+8）。</p>"
 $allDates = @($items | ForEach-Object { [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture) } | Sort-Object)
 $min = if ($allDates.Count -gt 0) { $allDates[0].ToOffset($zone).ToString('yyyy-MM-dd HH:mm') } else { '无评论数据' }

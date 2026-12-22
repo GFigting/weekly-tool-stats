@@ -51,7 +51,7 @@ $lines = @(
   '',
   '## 统计口径',
   '',
-  '- 来源：http://127.0.0.1:1200/github/comments/ruanyf/weekly',
+  '- 来源：http://127.0.0.1:1200/github/issue/ruanyf/weekly',
   "- 生成时间：$(Get-Date -Format 'yyyy-MM-dd HH:mm')；时区：Asia/Shanghai（UTC+8）。",
   "- RSS 返回 $($items.Count) 条评论，覆盖 $($min.ToString('yyyy-MM-dd HH:mm')) 至 $($max.ToString('yyyy-MM-dd HH:mm'))。",
   '- RSS 只返回最近 100 条评论，limit/offset 参数无效；本表不是全年全量统计。',

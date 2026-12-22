@@ -2,7 +2,7 @@
 
 ## 统计口径
 
-- 来源：http://127.0.0.1:1200/github/comments/ruanyf/weekly
+- 来源：http://127.0.0.1:1200/github/issue/ruanyf/weekly
 - 生成时间：2026-12-09 11:14；时区：Asia/Shanghai（UTC+8）。
 - RSS 返回 100 条评论，覆盖 2026-11-22 23:26 至 2026-12-09 11:07。
 - RSS 只返回最近 100 条评论，limit/offset 参数无效；本表不是全年全量统计。

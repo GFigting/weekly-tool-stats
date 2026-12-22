@@ -1051,5 +1051,50 @@
     "created": "2026-12-20T13:49:01Z",
     "comments": 1,
     "body": "\n\n推荐一款安卓小工具，免费、完全离线、无广告。\n\n**悬浮导航键**：手机导航键、主页键坏了，或者电源键不想再按的时候，在屏幕上放一个可以自由拖动的小球，点开小球就是返回、主页、最近任务、锁屏。只选一个功能时，点一下小球就直接执行，不用展开。\n\n它最初是为一台中间导航键失灵的手机做的，后来我自己也用它来少按电源键。\n\n几个特点：\n\n- 完全离线运行，不联网、不要悬浮窗权限，靠无障碍服务工作；只有 89 KB，老安卓手机也能装（我自己的测试机是安卓 8、2GB 内存）；\n- 小球可以贴边吸附，闲置几秒自动缩进边缘只露一小半，不挡内容；不开贴边时在原地缩小变淡；\n- 常用应用可以放进小球：勾选微信、相机等已安装应用，点图标直接打开，不用回桌面找；功能和应用的图标可以拖拽排序、混排；\n- 支持挥手亮屏（距离传感器）：屏幕黑着时在手机上方挥一下手就能亮屏，不用按电源键；\n- 无障碍服务被系统省电清理关掉时能自动恢复：可选「高级保活」，连电脑授权一次，之后被关掉、开机、更新后都自己回来，不用反复去设置里开。\n\n介绍和下载：\nhttps://software7.indevs.in/softwares/floating-nav-key.html\n\ngithub:\nhttps://github.com/fyjn4r5/floating-nav-key/\n\n详情页下面有建议评论区，用了有什么问题或想要什么功能，可以直接在那里留言。\n\n<img width=\"1500\" height=\"900\" alt=\"未命名\" src=\"https://github.com/user-attachments/assets/13b865a0-ad72-426d-9f72-47c78ca2fcc2\" />\n\n\n\n<img width=\"447\" height=\"863\" alt=\"2026-12-20 21-52-56屏幕截图\" src=\"https://github.com/user-attachments/assets/7ce3dcdb-7689-4be8-9168-e3755efeb3ab\" />"
+  },
+  {
+    "number": "15585",
+    "title": "【开源自荐】Donut Browser：开源的反检测浏览器，配置文件只存在本地",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-22T01:13:18Z",
+    "comments": 0,
+    "body": "阮老师好，我是 Donut Browser 的开发者。\n\nDonut Browser 是一个开源的反检测浏览器（AGPL-3.0），支持 macOS（仅 Apple 芯片）、Windows 和 Linux。每个配置文件在网站看来是一台不同的设备，有自己的指纹、Cookie 和代理或 VPN。可以用来把工作、个人和购物身份分开，或者在同一个网站上同时登录多个账号。\n\n它不需要注册账号，不发送任何遥测数据，配置文件只存在你自己的电脑上，本地配置文件数量不限，免费。同步是可选的，端到端加密，也可以用 Docker 自己部署同步服务器。\n\n- 每个配置文件可以单独设置代理或 VPN：HTTP、SOCKS5、Shadowsocks、WireGuard、VLESS、VMess、Trojan、Hysteria2 等\n- 启动前检查出口 IP 的时区和语言是否和指纹一致，不一致就不启动\n- 配置文件可以设密码加密，也可以只存在内存里，关掉就没了\n- 网站尝试读取指纹时会提示\n- 界面支持中文\n\n指纹由 Wayfern 在 Chromium 引擎里设置，不往页面注入脚本。Wayfern 引擎是闭源的二进制，Donut 应用本身是开源的。\n\n![Donut Browser](https://raw.githubusercontent.com/donutbrowser/donutbrowser/main/public/clips/welcome-light.webp)\n\n- GitHub：https://github.com/donutbrowser/donutbrowser\n- 官网：https://donutbrowser.com/zh\n"
+  },
+  {
+    "number": "15586",
+    "title": "【工具自荐】表格轻取 Tablivo：把分页和滚动加载的网页表格导出为 Excel、CSV 或 Markdown",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-22T01:26:57Z",
+    "comments": 0,
+    "body": "我是「表格轻取 Tablivo」的开发者，推荐一下自己做的 Chrome 扩展。\n\n它用来把当前网页上的表格导出为 Excel、CSV 或 Markdown，也可以直接复制。\n\n主要功能：\n\n- 导出当前页的表格；\n- 自动翻页，把多页表格合并成一个文件；\n- 滚动采集，收集虚拟列表和无限加载列表中的数据；\n- 导出前可以预览、选列、排序、修改列名和调整数据类型。\n\n文件在浏览器本地生成。适用于桌面版 Chrome 116 及以上，当前版本 v0.28.4。\n\n免费版每月可本地导出 20 次。Pro 版 19.90 美元，一次性买断，本地下载不限次数，支持批量导出和导出到 Google Sheets。\n\n官网：https://tablivo.xsigelo.com/\nChrome 应用商店：https://chromewebstore.google.com/detail/fcpnhgpomnffkbadhgnfoejakblnfdfb\n\n感谢审阅。"
+  },
+  {
+    "number": "15587",
+    "title": "【网站自荐】玩转电报 (tgnav.com)：带活跃监测与实用工具的 Telegram 群组/频道目录",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-22T01:58:12Z",
+    "comments": 0,
+    "body": "网址：https://tgnav.com/?utm_source=ruanyf_weekly\n\n这是一个整理 Telegram 公开群组、频道和机器人的导航站，目前共收录 1590 个公开条目（频道 938、群组 389、机器人 263），其中中文条目 498 个。支持简中、繁中、英、韩、西、越 6 个语言界面，免费访问，无需注册登录。\n\n除了按分类检索，站内还做了成员数历史变化榜单、公开频道近期动态聚合，以及 6 个免登录的在线工具：\n\n- 文案排版预览：实时模拟聊天气泡，支持剧透遮罩、折叠引用与内联按钮，可导出 HTML 或自动转义的 MarkdownV2\n- 账号与 ID 查询：查看公开资料与成员数，按数字 ID 区间估算注册时间\n- 贴纸包下载：解析 `addstickers` / `addemoji` 链接，在线预览 WEBP / WEBM / TGS 并支持整包 ZIP 下载\n- 链上与汇率查询：TON 地址/域名查账、TRON（TRC20 USDT）余额与能量查询、常见币种实时换算\n\n另有 29 篇 Telegram 基础与进阶使用教程。数据均来自公开可访问的信息，网站会定期检测存活和活跃度，只做索引与跳转，不托管也不存储任何群聊文件。\n\n网站本身没有开源；中文群组与频道数据已开源，仓库地址：https://github.com/navlist/tghub\n\n欢迎提意见交流。\n\n<img width=\"1914\" height=\"911\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b08aa3fc-d352-493a-a8f7-bf291288a7a8\" />\n\n<img width=\"1917\" height=\"907\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f79e72d5-a578-4d59-8df5-47ed776dfb44\" />"
+  },
+  {
+    "number": "15588",
+    "title": "【开源自荐】Savu：打通私有 NAS / 网盘直存与跨网页免下载回传的浏览器插件",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-22T02:01:02Z",
+    "comments": 0,
+    "body": "自荐我开发的开源 Chrome / Edge 浏览器插件 Savu。\n\n平时在网页收集图片、视频或截图，大多数插件只负责「下载到本机桌面」；想整理进 NAS 或网盘要自己再搬一遍，过两天在 AI 对话框、编辑器或表单里要用时，又得重新下载回桌面再上传。\n\nSavu 在具备基础网页素材收集能力（原图转格式、无损 DASH / M3U8 视频合流与字幕提取、长截图、单文件 HTML）之上，重点做了两个差异化能力：\n\n- **打通私有 NAS 与主流网盘直存**：无需安装桌面同步客户端，浏览器点对点直连私有 NAS（WebDAV，内置绿联、飞牛、群晖、极空间、Nextcloud、OpenList / AList 预设）以及百度网盘、OneDrive、Dropbox、Google Drive（最小权限 `drive.file`）。悬停一键保存或拖拽到常用目录，即可直接归档到指定文件夹。\n- **跨网页免下载选件回传 & 侧边栏拖拽上传**：在任意网页上传框旁悬浮「从 Savu 选用」，可直接从 NAS、网盘或最近保存记录里选文件交给网页；也支持直接打开侧边栏浏览远端目录，**将 NAS / 网盘里的文件直接拖拽到网页上传区**。默认克制不劫持网页原生上传按钮，随时可一键切回本地电脑。\n\n仓库：https://github.com/savulabs/savu\n官网与演示视频：https://savu.top/zh/\nChrome 商店：https://chromewebstore.google.com/detail/lmopjnllmnefkenbajoelhjjaflbkodc\nEdge 商店：https://microsoftedge.microsoft.com/addons/detail/geddlehnemmmhpbkncdkphfhlljpfkk\n\n<img width=\"1100\" height=\"740\" alt=\"capture-drag\" src=\"https://github.com/user-attachments/assets/4d02d558-0184-4843-ae98-69a75738079a\" />\n\n<img width=\"1600\" height=\"1076\" alt=\"capture-upload\" src=\"https://github.com/user-attachments/assets/f0d51b96-bc1b-478d-9829-706512357bae\" />"
+  },
+  {
+    "number": "15589",
+    "title": "【开源自荐】One Note：保留 Obsidian 双链穿透与关系图谱，彻底告别 Markdown 源码语法（纯 Python 零依赖）",
+    "state": "open",
+    "labels": "",
+    "created": "2026-12-22T02:02:32Z",
+    "comments": 0,
+    "body": "阮老师好，我是 One Note 的作者，想自荐一款刚刚开源的本地笔记软件（MIT 协议）。\n\n很多人喜欢 Obsidian 的双向链接、悬浮预览和知识图谱，但在写长文或整理跨学科数理化笔记时，满屏的 `[[文件名|别名]]`、`![[img.png|300]]` 和手敲表格竖线非常打断自然语言的写作心流。**One Note** 尝试把 Obsidian 的知识穿透能力装进一个纯粹的所见即所得稿纸编辑器里。\n\n它采用**本地优先 + 零依赖**架构，后端只用 Python 3 标准库 + SQLite WAL（无需 pip / npm，告别 Electron，常驻内存约 15MB），数据完全掌握在自己硬盘里：\n\n- **无语法自然语言写作**：所见即所得，支持知乎风格等 6 套中文字体、局部/全局字号、经典荧光笔笔记色与波浪重点线；图片直接粘贴/拖入并拖拽缩放，表格网格可视化插入。\n- **双向链接与多级悬浮穿透**：正文输入 `@` 或 `Ctrl+K` 即可建链；鼠标悬停在链接上原地弹出预览卡，还能在浮窗内继续点击下一层链接逐级穿透并按面包屑回溯。\n- **离线 KaTeX 数学公式**：正文敲 `$E=mc^2$` 松手即原地渲染，敲 `$$` 弹出独立公式块与实时预览可视化符号面板（含常用结构、微积分物理、希腊字母、化学反应箭头模板）。\n- **文件夹自动派生标签 + 拖拽整理**：取消手动打标签，笔记放进嵌套文件夹（如 `化学 / 原子与成键`）即自动生成 `#化学 / #原子与成键`，支持左侧直接拖拽笔记和文件夹嵌套。\n- **2× Retina 零抽搐关系图谱**：拓扑指纹防抖（打字绝不惊动图谱）+ 两阶段 6 方位防遮挡标注排布算法 + 矢量点状背景与生长回放（Timelapse）。\n- **无锁死数据迁出**：图片按 SHA-256 去重保存在本地 `assets/`，随时一键导出标准嵌套文件夹 Markdown `.zip`（自动保留 `[[WikiLinks]]`、公式与图片）。\n\n![One Note 主界面](https://raw.githubusercontent.com/Brian-macro/One-Note/main/docs/preview-main.png)\n\n- GitHub 仓库：https://github.com/Brian-macro/One-Note\n- 在线试玩（免安装，GitHub Pages）：https://brian-macro.github.io/One-Note/"
   }
 ]

@@ -4,7 +4,7 @@
 
 ## 数据口径
 
-- 数据源：`http://127.0.0.1:1200/github/comments/ruanyf/weekly`
+- 数据源：`http://127.0.0.1:1200/github/issue/ruanyf/weekly`
 - RSS 只返回**最近 100 条评论**，`limit` / `offset` 参数无效，因此报告是**评论快照**，不是全年全量。
 - 当前快照覆盖时间随每日同步更新，以 `reports/YYYY-MM-DD-tools.html` 中的 RSS 快照覆盖区间为准；最新成功同步的上下界记录在 `data/run-log.json`。
 - `data/catalog.tsv` 是人工整理的项目目录，一列一个项目：`issue / category / name / intro`。同一项目的重复 Issue 在 `gen-report.ps1` 中按别名合并。

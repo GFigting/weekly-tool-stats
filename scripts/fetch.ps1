@@ -1,5 +1,5 @@
 param(
-    [string]$FeedUrl = 'http://127.0.0.1:1200/github/comments/ruanyf/weekly',
+    [string]$FeedUrl = 'http://127.0.0.1:1200/github/issue/ruanyf/weekly',
     [switch]$DeferCheckpoint
 )
 
