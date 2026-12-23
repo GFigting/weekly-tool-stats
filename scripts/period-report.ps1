@@ -44,6 +44,8 @@ function Get-ToolRows {
         if (-not $candidateTool -and $m -and ([string]$m.title -match '自荐|推荐|投稿|Show HN') -and ([string]$m.title -notmatch '周刊问题|谁在招人|招聘|勘误|错误指正|错别字|404|测试|已关闭')) {
             $candidateTool = $true
         }
+        # 文章 / 资料投稿产出的是可读内容而非可用软件，即使正文提到技术词也不算工具。
+        if ($candidateTool -and $m -and (Test-NonToolSubmission ([string]$m.title))) { $candidateTool = $false }
         if (-not $candidateTool) { continue }
 
         $last = ($g.Group | ForEach-Object { [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture) } | Sort-Object -Descending | Select-Object -First 1).ToOffset($zone)
@@ -118,6 +120,17 @@ $week = @($items | Where-Object { $dt = [datetimeoffset]::Parse($_.utc, [Globali
 $weekRows = @(Get-ToolRows -SourceItems $week -At $now)
 $weekCounts = Get-ClassificationCounts -ToolRows $weekRows
 
+# 今日新增：按 Issue 创建日期取北京时间当天，而不是按评论时间。
+# 这样「今天投稿的工具」与同步窗口解耦：窗口跨零点时，前一天投稿、今天才有评论的工具
+# 不会混进今日新增；今天投稿、明天才有评论的工具也不会被漏掉。
+$dayStart = [datetimeoffset]::new($now.Year, $now.Month, $now.Day, 0, 0, 0, $zone)
+$today = @($items | Where-Object {
+    $dt = [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture)
+    $dt -ge $dayStart -and $dt -le $now
+})
+$todayRows = @(Get-ToolRows -SourceItems $today -At $now)
+$todayCounts = Get-ClassificationCounts -ToolRows $todayRows
+
 $refresh = Get-Content -Raw "$root/data/refresh-status.json" | ConvertFrom-Json
 $sync = Get-Content -Raw "$root/data/run-log.json" | ConvertFrom-Json -DateKind String
 $hasSyncWindow = [bool]($sync.windowFromUtc -and $sync.windowToUtc)
@@ -146,9 +159,21 @@ $dates = @($items | ForEach-Object { [datetimeoffset]::Parse($_.utc, [Globalizat
 $groupsByCategory = $rows | Group-Object 分类 | Sort-Object Count -Descending
 $esc = { param($v) [System.Net.WebUtility]::HtmlEncode([string]$v) }
 $lines = @('<!doctype html>','<html lang="zh-CN"><head><meta charset="utf-8">',"<meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>$stamp 周刊工具统计（每日增量）</title>",'')
-$lines += '<style>body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:1200px;margin:32px auto;padding:0 18px;color:#202124}h1{font-size:30px}h2{font-size:22px;margin-top:28px}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{border:1px solid #d9dee7;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f3f6fa}a{color:#1769aa;overflow-wrap:anywhere}.muted{color:#596579}.pill{white-space:nowrap}.week{margin-top:34px;padding:14px 18px;background:#f5f7f9;border:1px solid #d9dee7;border-radius:8px}</style></head><body>'
+$lines += '<style>body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:1200px;margin:32px auto;padding:0 18px;color:#202124}h1{font-size:30px}h2{font-size:22px;margin-top:28px}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{border:1px solid #d9dee7;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f3f6fa}a{color:#1769aa;overflow-wrap:anywhere}.muted{color:#596579}.pill{white-space:nowrap}.week{margin-top:34px;padding:14px 18px;background:#f5f7f9;border:1px solid #d9dee7;border-radius:8px}.today{margin:22px 0 8px;padding:14px 18px;background:#f2f8f4;border:1px solid #cfe3d5;border-radius:8px}.today h2{margin-top:4px}</style></head><body>'
 $lines += "<h1>$stamp 周刊工具统计（每日增量）</h1><p class=""muted"">本次同步窗口：$syncFrom 至 $syncTo；本周累计区间：$($start.ToString('yyyy-MM-dd HH:mm')) 至 $($now.ToString('yyyy-MM-dd HH:mm'))（北京时间 UTC+8）</p>"
 $lines += "<ul><li>本次同步 RSS Issue：$($syncItems.Count) 条；工具项目及线索：$($rows.Count) 项。</li><li>人工目录已分类：$($counts.Manual) 项；标题+正文双信号自动分类：$($counts.Auto) 项；待人工复核：$($counts.Pending) 项（其中 Issue 元数据缺失 $($counts.Unverified) 项）。</li><li>Issue RSS 快照：$($items.Count) 条，覆盖 $($dates[0].ToOffset($zone).ToString('yyyy-MM-dd HH:mm')) 至 $($dates[-1].ToOffset($zone).ToString('yyyy-MM-dd HH:mm'))。</li><li>$syncNote</li><li>$refreshNote</li><li>Issue RSS 仅提供最近 100 条 Issue；Issue 数量不等于工具数，线索数量不等同于全部新增投稿。</li></ul>"
+$lines += "<section class=`"today`"><h2>今日新增（$($now.ToString('yyyy-MM-dd')) 投稿）</h2><p>今日投稿的 Issue：$($today.Count) 条；工具项目及线索：$($todayRows.Count) 项。人工目录已分类：$($todayCounts.Manual) 项；标题+正文双信号自动分类：$($todayCounts.Auto) 项；待人工复核：$($todayCounts.Pending) 项（其中 Issue 元数据缺失 $($todayCounts.Unverified) 项）。</p>"
+if ($todayRows.Count -gt 0) {
+    $lines += '<table><thead><tr><th>工具 / Issue</th><th>分类</th><th>介绍</th><th>投稿时间<br>北京时间</th><th>状态</th></tr></thead><tbody>'
+    foreach ($r in ($todayRows | Sort-Object 投稿时间 -Descending)) {
+        $todayIssueLink = "<a href=""$($r.Issue)"">$(& $esc $r.工具)</a>"
+        $lines += "<tr><td>$todayIssueLink<br><span class=""muted"">#$($r.Issue -replace '.*/','')</span></td><td>$(& $esc $r.分类)</td><td>$(& $esc $r.介绍)</td><td class=""pill"">$(& $esc $r.投稿时间)</td><td>$(& $esc $r.状态)</td></tr>"
+    }
+    $lines += '</tbody></table>'
+} else {
+    $lines += '<p class="muted">今日暂无新增工具投稿。本节按 Issue 创建日期统计，与上方同步窗口口径独立。</p>'
+}
+$lines += '</section>'
 $lines += '<h2>本次同步分类线索统计</h2><table><thead><tr><th>分类</th><th>项目数</th></tr></thead><tbody>'
 foreach ($g in $groupsByCategory) { $lines += "<tr><td>$(& $esc $g.Name)</td><td>$($g.Count)</td></tr>" }
 $lines += '</tbody></table><h2>本次同步项目明细</h2><table><thead><tr><th>工具 / Issue</th><th>分类</th><th>介绍</th><th>项目相关链接</th><th>投稿时间<br>北京时间</th><th>最后评论<br>北京时间</th><th>状态</th></tr></thead><tbody>'
