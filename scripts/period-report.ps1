@@ -8,6 +8,7 @@ $stamp = $now.ToString('yyyy-MM-dd')
 $items = @(Get-Content -Raw "$root/data/items.json" | ConvertFrom-Json)
 . (Join-Path $PSScriptRoot 'classify.ps1')
 . (Join-Path $PSScriptRoot 'exclusions.ps1')
+. (Join-Path $PSScriptRoot 'icons.ps1')
 
 # Issue 正文含 Markdown 标记，转纯文本时清理，避免 `**加粗**`、`### 标题` 直接露出。
 function Clear-MarkdownNoise([string]$text) {
@@ -159,7 +160,7 @@ $dates = @($items | ForEach-Object { [datetimeoffset]::Parse($_.utc, [Globalizat
 $groupsByCategory = $rows | Group-Object 分类 | Sort-Object Count -Descending
 $esc = { param($v) [System.Net.WebUtility]::HtmlEncode([string]$v) }
 $lines = @('<!doctype html>','<html lang="zh-CN"><head><meta charset="utf-8">',"<meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>$stamp 周刊工具统计（每日增量）</title>",'')
-$lines += '<style>body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:1200px;margin:32px auto;padding:0 18px;color:#202124}h1{font-size:30px}h2{font-size:22px;margin-top:28px}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{border:1px solid #d9dee7;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f3f6fa}a{color:#1769aa;overflow-wrap:anywhere}.muted{color:#596579}.pill{white-space:nowrap}.week{margin-top:34px;padding:14px 18px;background:#f5f7f9;border:1px solid #d9dee7;border-radius:8px}.today{margin:22px 0 8px;padding:14px 18px;background:#f2f8f4;border:1px solid #cfe3d5;border-radius:8px}.today h2{margin-top:4px}</style></head><body>'
+$lines += '<style>body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:1200px;margin:32px auto;padding:0 18px;color:#202124}h1{font-size:30px}h2{font-size:22px;margin-top:28px}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{border:1px solid #d9dee7;padding:9px 11px;text-align:left;vertical-align:top}th{background:#f3f6fa}a{color:#1769aa;overflow-wrap:anywhere}.muted{color:#596579}.pill{white-space:nowrap}.week{margin-top:34px;padding:14px 18px;background:#f5f7f9;border:1px solid #d9dee7;border-radius:8px}.today{margin:22px 0 8px;padding:14px 18px;background:#f2f8f4;border:1px solid #cfe3d5;border-radius:8px}.today h2{margin-top:4px}.ico{width:14px;height:14px;vertical-align:-2px;margin-right:5px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.ico-sm{width:12px;height:12px;vertical-align:-1px;margin-right:4px}</style></head><body>'
 $lines += "<h1>$stamp 周刊工具统计（每日增量）</h1><p class=""muted"">本次同步窗口：$syncFrom 至 $syncTo；本周累计区间：$($start.ToString('yyyy-MM-dd HH:mm')) 至 $($now.ToString('yyyy-MM-dd HH:mm'))（北京时间 UTC+8）</p>"
 $lines += "<ul><li>本次同步 RSS Issue：$($syncItems.Count) 条；工具项目及线索：$($rows.Count) 项。</li><li>人工目录已分类：$($counts.Manual) 项；标题+正文双信号自动分类：$($counts.Auto) 项；待人工复核：$($counts.Pending) 项（其中 Issue 元数据缺失 $($counts.Unverified) 项）。</li><li>Issue RSS 快照：$($items.Count) 条，覆盖 $($dates[0].ToOffset($zone).ToString('yyyy-MM-dd HH:mm')) 至 $($dates[-1].ToOffset($zone).ToString('yyyy-MM-dd HH:mm'))。</li><li>$syncNote</li><li>$refreshNote</li><li>Issue RSS 仅提供最近 100 条 Issue；Issue 数量不等于工具数，线索数量不等同于全部新增投稿。</li></ul>"
 $lines += "<section class=`"today`"><h2>今日新增（$($now.ToString('yyyy-MM-dd')) 投稿）</h2><p>今日投稿的 Issue：$($today.Count) 条；工具项目及线索：$($todayRows.Count) 项。人工目录已分类：$($todayCounts.Manual) 项；标题+正文双信号自动分类：$($todayCounts.Auto) 项；待人工复核：$($todayCounts.Pending) 项（其中 Issue 元数据缺失 $($todayCounts.Unverified) 项）。</p>"
@@ -167,7 +168,7 @@ if ($todayRows.Count -gt 0) {
     $lines += '<table><thead><tr><th>工具 / Issue</th><th>分类</th><th>介绍</th><th>投稿时间<br>北京时间</th><th>状态</th></tr></thead><tbody>'
     foreach ($r in ($todayRows | Sort-Object 投稿时间 -Descending)) {
         $todayIssueLink = "<a href=""$($r.Issue)"">$(& $esc $r.工具)</a>"
-        $lines += "<tr><td>$todayIssueLink<br><span class=""muted"">#$($r.Issue -replace '.*/','')</span></td><td>$(& $esc $r.分类)</td><td>$(& $esc $r.介绍)</td><td class=""pill"">$(& $esc $r.投稿时间)</td><td>$(& $esc $r.状态)</td></tr>"
+        $lines += "<tr><td>$todayIssueLink<br><span class=""muted"">#$($r.Issue -replace '.*/','')</span></td><td>$(New-CategoryIcon $r.分类 'ico')$(& $esc $r.分类)</td><td>$(& $esc $r.介绍)</td><td class=""pill"">$(& $esc $r.投稿时间)</td><td>$(& $esc $r.状态)</td></tr>"
     }
     $lines += '</tbody></table>'
 } else {
@@ -175,12 +176,12 @@ if ($todayRows.Count -gt 0) {
 }
 $lines += '</section>'
 $lines += '<h2>本次同步分类线索统计</h2><table><thead><tr><th>分类</th><th>项目数</th></tr></thead><tbody>'
-foreach ($g in $groupsByCategory) { $lines += "<tr><td>$(& $esc $g.Name)</td><td>$($g.Count)</td></tr>" }
+foreach ($g in $groupsByCategory) { $lines += "<tr><td>$(New-CategoryIcon $g.Name 'ico')$(& $esc $g.Name)</td><td>$($g.Count)</td></tr>" }
 $lines += '</tbody></table><h2>本次同步项目明细</h2><table><thead><tr><th>工具 / Issue</th><th>分类</th><th>介绍</th><th>项目相关链接</th><th>投稿时间<br>北京时间</th><th>最后评论<br>北京时间</th><th>状态</th></tr></thead><tbody>'
 foreach ($r in ($rows | Sort-Object 本周最后评论 -Descending)) {
     $issueLink = "<a href=""$($r.Issue)"">$(& $esc $r.工具)</a>"
     $projectLink = if ($r.项目链接) { "<a href=""$(& $esc $r.项目链接)"">项目主页 / 链接</a>" } else { '<span class="muted">评论中未提取到项目链接</span>' }
-    $lines += "<tr><td>$issueLink<br><span class=""muted"">#$($r.Issue -replace '.*/','')</span></td><td>$(& $esc $r.分类)</td><td>$(& $esc $r.介绍)</td><td>$projectLink</td><td class=""pill"">$(& $esc $r.投稿时间)</td><td class=""pill"">$(& $esc $r.本周最后评论)</td><td>$(& $esc $r.状态)</td></tr>"
+    $lines += "<tr><td>$issueLink<br><span class=""muted"">#$($r.Issue -replace '.*/','')</span></td><td>$(New-CategoryIcon $r.分类 'ico')$(& $esc $r.分类)</td><td>$(& $esc $r.介绍)</td><td>$projectLink</td><td class=""pill"">$(& $esc $r.投稿时间)</td><td class=""pill"">$(& $esc $r.本周最后评论)</td><td>$(& $esc $r.状态)</td></tr>"
 }
 $lines += '</tbody></table>'
 $lines += "<section class=`"week`"><h2>本周累计（周一 00:00 至生成时间）</h2><p>本周 Issue：$($week.Count) 条；工具项目及线索：$($weekRows.Count) 项。人工目录已分类：$($weekCounts.Manual) 项；标题+正文双信号自动分类：$($weekCounts.Auto) 项；待人工复核：$($weekCounts.Pending) 项（其中 Issue 元数据缺失 $($weekCounts.Unverified) 项）。</p></section>"
