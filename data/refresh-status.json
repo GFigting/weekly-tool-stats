@@ -1,13 +1,13 @@
 {
-  "fetched": 85,
-  "requested": 293,
-  "cached": 302,
-  "missing": 85,
+  "fetched": 100,
+  "requested": 393,
+  "cached": 402,
+  "missing": 100,
   "missingAfter": 0,
   "ghMode": true,
   "ghFailures": 0,
   "rateLimited": false,
   "success": true,
   "failureReason": "",
-  "generatedAt": "2026-12-23T09:16:03.8233906+08:00"
+  "generatedAt": "2026-12-24T09:18:42.6149256+08:00"
 }
