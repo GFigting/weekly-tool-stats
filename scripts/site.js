@@ -71,9 +71,8 @@
   const hasRead = num => (marks.read[String(num)] || 0) > 0;
   function setMark(kind, num, on) {
     const key = String(num);
-    if (on) marks[kind][key] = Date.now();
-    else if (marks[kind][key]) marks[kind][key] = 0;
-    else delete marks[kind][key];
+    // 正数时间戳 = 选中；负数时间戳 = 取消（墓碑，绝对值参与新旧比较）
+    marks[kind][key] = on ? Date.now() : -Date.now();
     saveMarks();
     scheduleSync();
   }
@@ -82,9 +81,9 @@
     ['fav', 'read'].forEach(kind => {
       const other = (remote && remote[kind]) || {};
       Object.keys(other).forEach(key => {
-        const mine = marks[kind][key] || 0;
+        const mine = Number(marks[kind][key]) || 0;
         const theirs = Number(other[key]) || 0;
-        if (theirs > mine) { marks[kind][key] = theirs; changed = true; }
+        if (Math.abs(theirs) > Math.abs(mine)) { marks[kind][key] = theirs; changed = true; }
       });
     });
     if (changed) saveMarks();
