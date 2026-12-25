@@ -55,7 +55,8 @@
 
   function fetchCatalog() {
     state.attempts += 1;
-    return fetch(catalogUrl)
+    // credentials 与 <link rel=preload as=fetch> 的默认值对齐，避免预加载作废、二次下载。
+    return fetch(catalogUrl, { credentials: 'include' })
       .then(res => { if (!res.ok) throw new Error(`catalog.json ${res.status}`); return res.json(); })
       .then(data => {
         state.icons = data.icons || {};
