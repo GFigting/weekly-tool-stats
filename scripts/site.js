@@ -10,7 +10,31 @@
   if (!grid || !input || !sort) return;
 
   const PAGE_SIZE = 60;
-  const state = { rows: [], icons: {}, todayIcon: '', weekIcon: '', ready: false, pending: null, category: '*', query: '', sort: sort.value, view: 'list', page: 1, results: [] };
+  const MAX_RETRIES = 2;
+  const RETRY_DELAY = 700;
+
+  // 复用生成站点时写入的版本号，让预加载与脚本请求命中同一份缓存
+  const scriptTag = document.querySelector('script[src*="site.js"]');
+  const scriptQuery = scriptTag ? String(scriptTag.src || '').split('?')[1] || '' : '';
+  const catalogUrl = scriptQuery
+    ? `catalog.json?${/^[^=]+=/.test(scriptQuery) ? scriptQuery : `v=${scriptQuery}`}`
+    : 'catalog.json';
+
+  const state = {
+    rows: [],
+    icons: {},
+    todayIcon: '',
+    weekIcon: '',
+    ready: false,
+    pending: null,
+    attempts: 0,
+    category: '*',
+    query: '',
+    sort: sort.value,
+    view: 'list',
+    page: 1,
+    results: []
+  };
 
   const norm = value => String(value || '').toLocaleLowerCase('zh-CN').replace(/[\u3000\s]+/g, ' ').trim();
   const terms = value => norm(value).split(/[\s,，。；;、|/]+/).filter(Boolean);
@@ -29,18 +53,37 @@
       `<a class="card-action" href="${esc(row.i)}" target="_blank" rel="noopener">查看原始投稿 ↗</a></div></article>`;
   }
 
+  function fetchCatalog() {
+    state.attempts += 1;
+    return fetch(catalogUrl)
+      .then(res => { if (!res.ok) throw new Error(`catalog.json ${res.status}`); return res.json(); })
+      .then(data => {
+        state.icons = data.icons || {};
+        state.todayIcon = data.todayIcon || '';
+        state.weekIcon = data.weekIcon || '';
+        state.rows = (data.rows || []).map(row => ({ ...row, s: norm(row.s) }));
+        state.ready = true;
+      });
+  }
+
+  function attemptLoad(retry) {
+    return fetchCatalog().catch(error => {
+      if (retry >= MAX_RETRIES) throw error;
+      const next = retry + 1;
+      if (count) count.textContent = `目录加载中…（重试 ${next}/${MAX_RETRIES}）`;
+      console.warn('catalog.json 加载失败，准备重试', error);
+      return new Promise(resolve => setTimeout(resolve, RETRY_DELAY * next)).then(() => attemptLoad(next));
+    });
+  }
+
   function load() {
     if (state.ready) return Promise.resolve();
     if (!state.pending) {
-      state.pending = fetch('catalog.json', { cache: 'force-cache' })
-        .then(res => { if (!res.ok) throw new Error(`catalog.json ${res.status}`); return res.json(); })
-        .then(data => {
-          state.icons = data.icons || {};
-          state.todayIcon = data.todayIcon || '';
-          state.weekIcon = data.weekIcon || '';
-          state.rows = (data.rows || []).map(row => ({ ...row, s: norm(row.s) }));
-          state.ready = true;
-        });
+      state.pending = attemptLoad(0).catch(error => {
+        // 终态失败后释放 pending，下一次交互可以重新发起加载
+        state.pending = null;
+        throw error;
+      });
     }
     return state.pending;
   }
@@ -76,7 +119,14 @@
       if (!button || button.disabled) return;
       goPage(state.page + (button.dataset.go === 'next' ? 1 : -1));
     });
-    node.querySelector('input').addEventListener('change', event => {
+    const jump = node.querySelector('input');
+    jump.addEventListener('change', event => {
+      const value = parseInt(event.target.value, 10);
+      if (Number.isFinite(value)) goPage(value);
+    });
+    jump.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
       const value = parseInt(event.target.value, 10);
       if (Number.isFinite(value)) goPage(value);
     });
@@ -117,11 +167,12 @@
 
   function query(resetPage) {
     if (resetPage) state.page = 1;
+    if (!state.ready && count) count.textContent = '目录加载中…';
     load().then(() => {
       state.results = state.rows.filter(matches).sort(compare);
       paint();
     }).catch(error => {
-      count.textContent = '目录数据加载失败，请打开年度完整目录';
+      if (count) count.textContent = '目录数据加载失败，请打开年度完整目录';
       console.error(error);
     });
   }
