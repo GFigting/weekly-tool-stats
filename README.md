@@ -9,6 +9,8 @@
 - `fetch.ps1` 调用 `repos/ruanyf/weekly/issues`，每页 100 条、排除 PR，按 Issue 编号去重；不是 `issues/comments`。API 的 `since` 按更新时间过滤，请求下界回退一天，新增计数严格使用创建时间 `(windowFromUtc, windowToUtc]`。
 - 仅收录标题含「自荐」的工具投稿；文章自荐、资料、招聘、勘误与人工排除项剔除。人工目录仅作为分类信号，不绕过自荐筛选。
 - 首页默认单列列表，完整保留 Issue 标题和正文；正文以转义原文展示，源 URL 单独生成链接，新标签页打开。搜索、分类、今日/本周筛选均可组合使用。目录支持页码分页（每页 60 条，可跳页），全量数据由带版本号的 catalog.json 提供并预加载，加载失败自动重试。
+- 收藏 / 已读：卡片底部按钮记录到 localStorage（`weekly-tool-stats:marks:v2`，`{fav:{issue:ts}, read:{issue:ts}}`，时间戳用于合并）。侧栏「我的收藏 / 未读 / 已读」筛选并显示计数。点击「查看原始投稿」自动记为已读。
+- 跨设备同步：侧栏「我的同步」填 GitHub Token（仅 gist 权限）后自动读写私有 Gist `weekly-tool-stats-marks.json`（Gist ID 留空则自动创建）。按条目的时间戳 LWW 合并；也支持导出/导入 JSON 与复制同步码。Token 只存本机 localStorage，不写进仓库。
 - `issues.ps1` 优先从 API 投稿快照同步元数据，仅对缺失编号使用 REST 补取。空正文保留并标记；404/410 记录失效终态。认证或其他请求失败保留旧缓存及检查点。
 - 评论数来自 GitHub Issue 的 `comments` 元数据，与新增投稿数、项目数量分开。
 - 手动回填：`./scripts/fetch.ps1 -FullBackfill -DeferCheckpoint`，默认从 2026-11-01 UTC 起。回填窗口会如实写入日志；日常运行用 `./scripts/run-all.ps1`。
