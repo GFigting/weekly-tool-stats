@@ -6,8 +6,8 @@ Assert (-not (Test-SelfIntroIssueTitle '【工具推荐】项目')) 'Recommendat
 Assert (-not (Test-SelfIntroIssueTitle '【文章自荐】文章')) 'Article incorrectly accepted'
 $body = "完整正文 **保留标记**`n<script>alert(1)</script>"
 $html = New-BodyHtml $body
-$plain = [System.Net.WebUtility]::HtmlDecode(($html -replace '^<div[^>]+>|</div>$',''))
-Assert ($plain -ceq $body) 'Original body not preserved'
+Assert ($html -match '&lt;script&gt;alert\(1\)&lt;/script&gt;') 'Original body text missing'
+Assert ($html -match '<strong>保留标记</strong>') 'Markdown emphasis not rendered'
 Assert ($html -notmatch '<script>') 'Submission HTML executed'
 $urls = Get-ExtractedLinks '[源项目](https://example.com/repo_(one)) https://github.com/user/repo(MIT License) https://example.com/?a=1&b=2 https://github.com/ruanyf/weekly/issues/1'
 Assert ($urls.Contains('https://example.com/repo_(one)')) 'Balanced URL truncated'
