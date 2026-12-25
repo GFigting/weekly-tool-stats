@@ -1,8 +1,21 @@
 # weekly-tool-stats
 
-统计 `ruanyf/weekly`（科技爱好者周刊）Issue 评论中出现的**工具项目**：分类、去重、标注北京时间，**HTML 格式报告**。数据来自本地 RSSHub 实例。
+统计 `ruanyf/weekly`（科技爱好者周刊）中标题明确含「自荐」的 **Issue 投稿帖**：分类、去重、展示完整标题与正文，并标注北京时间，生成 HTML 报告。数据通过已认证 GitHub CLI 分页拉取 Issue 投稿帖。
 
-## 数据口径
+## 当前实现（2026-12 更新）
+
+以下规则取代旧版 RSS 评论快照描述：
+
+- `fetch.ps1` 调用 `repos/ruanyf/weekly/issues`，每页 100 条、排除 PR，按 Issue 编号去重；不是 `issues/comments`。API 的 `since` 按更新时间过滤，请求下界回退一天，新增计数严格使用创建时间 `(windowFromUtc, windowToUtc]`。
+- 仅收录标题含「自荐」的工具投稿；文章自荐、资料、招聘、勘误与人工排除项剔除。人工目录仅作为分类信号，不绕过自荐筛选。
+- 首页默认单列列表，完整保留 Issue 标题和正文；正文以转义原文展示，源 URL 单独生成链接，新标签页打开。搜索、分类、今日/本周筛选均可组合使用。
+- `issues.ps1` 优先从 API 投稿快照同步元数据，仅对缺失编号使用 REST 补取。空正文保留并标记；404/410 记录失效终态。认证或其他请求失败保留旧缓存及检查点。
+- 评论数来自 GitHub Issue 的 `comments` 元数据，与新增投稿数、项目数量分开。
+- 手动回填：`./scripts/fetch.ps1 -FullBackfill -DeferCheckpoint`，默认从 2026-11-01 UTC 起。回填窗口会如实写入日志；日常运行用 `./scripts/run-all.ps1`。
+- 内容与产物回归：`./scripts/test-post-content.ps1`；分类回归：`./scripts/test-classify.ps1`。需要 PowerShell 7.5+、已认证 `gh` CLI。
+- `data/period-current.json` 保存当期完整结构化报告；RSS 当前期直接消费它，正文包含分类摘要、同步窗口、状态、完整标题/正文及源链接。输出不生成 CSV 报告。
+
+## 旧版数据口径（历史说明）
 
 - 数据源：`http://127.0.0.1:1200/github/issue/ruanyf/weekly`
 - Issue RSS 只返回**最近 100 条 Issue**，`limit` / `offset` 参数无效；脚本每次保留这 100 条的完整当前窗口，并通过已认证 `gh` CLI 补齐 Issue 标题、正文和创建时间。报告不是全年全量，超过 RSS 窗口的历史 Issue 需从 GitHub API 补抓。

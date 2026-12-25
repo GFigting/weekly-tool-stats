@@ -1,5 +1,8 @@
 param(
-    [string]$FeedUrl = 'http://127.0.0.1:1200/github/issue/ruanyf/weekly',
+    # 回填起点（仅首次运行或 -FullBackfill 时使用）；平时增量窗口从检查点开始。
+    [string]$BackfillSinceUtc = '2026-11-01T00:00:00Z',
+    # 首次接入或需要历史补齐时打开：忽略 RSS 时代的旧检查点，从 BackfillSinceUtc 全量拉取。
+    [switch]$FullBackfill,
     [switch]$DeferCheckpoint
 )
 
@@ -18,91 +21,127 @@ if (Test-Path -LiteralPath $logPath) {
     $log = Get-Content -Raw -Encoding utf8 $logPath | ConvertFrom-Json -DateKind String
 }
 
-# Capture a fixed upper boundary before the network request. Items published
-# after this instant are deliberately picked up in the next synchronization.
+# Capture a fixed upper boundary before the network request. Issue creation
+# timestamps after this instant are picked up in the next synchronization.
 $syncTo = [datetimeoffset]::UtcNow
 $syncStarted = $syncTo
+
+# ── 增量窗口按 created_at 计数；请求下界回退一天，最终严格筛选窗口。
 $checkpoint = $null
+$usedBackfill = $false
 if ($log) {
     if ($log.lastSyncAtUtc) { $checkpoint = [datetimeoffset]::Parse([string]$log.lastSyncAtUtc, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime() }
     elseif ($log.lastFetchedUtc) { $checkpoint = [datetimeoffset]::Parse([string]$log.lastFetchedUtc, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime() }
+    if ($log.coverageGap -and $log.sourceMode -ne 'github-api' -and $log.windowFromUtc) {
+        $checkpoint = [datetimeoffset]::Parse([string]$log.windowFromUtc, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime()
+        $usedBackfill = $true
+    }
 }
-if (-not $checkpoint) {
-    # First run / legacy log without checkpoint: seed with 30 days of history.
-    $checkpoint = $syncTo.AddDays(-30)
+if (-not $checkpoint -or $FullBackfill) {
+    $checkpoint = [datetimeoffset]::Parse($BackfillSinceUtc, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime()
+    $usedBackfill = $true
 }
 if ($checkpoint -gt $syncTo) {
     throw "同步检查点晚于当前时间：$($checkpoint.ToString('o'))"
 }
+$sinceIso = $checkpoint.AddDays(-1).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
 
-$response = Invoke-WebRequest -Uri $FeedUrl -UseBasicParsing -TimeoutSec 40
-[xml]$rss = $response.Content
-if (-not $rss.rss.channel.item) {
-    throw 'RSS feed 没有可解析的 channel/item 节点；保留原检查点。'
+# ── 认证检查：无认证 gh api 配额极低，直接失败保留旧检查点。
+gh auth status *> $null
+if ($LASTEXITCODE -ne 0) {
+    throw 'gh CLI 认证不可用；保留原检查点，不推进数据窗口。'
 }
 
-$ns = New-Object System.Xml.XmlNamespaceManager($rss.NameTable)
-$ns.AddNamespace('dc', 'http://purl.org/dc/elements/1.1/')
-$feedItems = @($rss.rss.channel.item)
-$feedDates = @($feedItems | ForEach-Object {
-    [datetimeoffset]::Parse([string]$_.pubDate, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime()
-} | Sort-Object)
-$feedOldest = $feedDates[0]
-$feedNewest = $feedDates[-1]
+function Invoke-GhIssuesPage {
+    param([int]$Page, [string]$Since)
+    # state=all 覆盖已关闭 Issue；since 按 updated_at 过滤，结果再按 created_at 筛选。
+    $raw = @(gh api "repos/ruanyf/weekly/issues?per_page=100&page=$Page&state=all&sort=created&direction=asc&since=$Since" 2>&1)
+    $code = $LASTEXITCODE
+    $json = ($raw | ForEach-Object { "$_" }) -join "`n"
+    if ($code -ne 0) { throw "gh api Issue 分页失败（page=$Page）：$json" }
+    return @($json | ConvertFrom-Json)
+}
 
-# RSSHub exposes only its newest 100 issues. Mark a coverage gap when the
-# source window starts after our checkpoint; still advance after saving what it
-# did return, otherwise every daily run would remain stuck at the same checkpoint.
-$coverageGap = $checkpoint -lt $feedOldest
+$pages = New-Object System.Collections.Generic.List[object]
+$pageIndex = 1
+$rateLimited = $false
+try {
+    while ($true) {
+        $pageRows = Invoke-GhIssuesPage -Page $pageIndex -Since $sinceIso
+        if ($pageRows.Count -eq 0) { break }
+        $pages.AddRange([object[]]$pageRows)
+        if ($pageRows.Count -lt 100) { break }
+        $pageIndex++
+        Start-Sleep -Milliseconds 150
+    }
+} catch {
+    $rateLimited = "$_" -match '403|429|rate.?limit'
+    throw "Issue 拉取中断，保留原检查点：$_"
+}
 
-# Merge old snapshot first. Replaying the last boundary is safe because the key
-# below is deterministic; strict start/end bounds prevent an unbounded reread.
-$allRows = @{}
+# ── 每个 Issue 编号仅保留一条记录，API 本体覆盖旧 RSS 数据。
+$allRows = [ordered]@{}
 if (Test-Path -LiteralPath $itemsPath) {
     foreach ($old in (Get-Content -Raw -Encoding utf8 $itemsPath | ConvertFrom-Json)) {
-        if ($old.issue -and $old.utc -and $old.author) {
-            $allRows["$($old.issue)|$($old.utc)|$($old.author)"] = $old
-        }
+        if (-not $old.issue) { continue }
+        $allRows[[string]$old.issue] = $old
     }
 }
 
 $rows = New-Object System.Collections.Generic.List[object]
-foreach ($item in $feedItems) {
-    $published = [datetimeoffset]::Parse([string]$item.pubDate, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime()
-    $description = [string]$item.description
-    $plain = [System.Net.WebUtility]::HtmlDecode($description)
-    $plain = ($plain -replace '<[^>]+>', ' ') -replace '\s+', ' '
-    $issue = ''
-    if ([string]$item.link -match 'issues/(\d+)') { $issue = $Matches[1] }
-    $creatorNode = $item.SelectSingleNode('dc:creator', $ns)
-    $author = if ($creatorNode) { [string]$creatorNode.InnerText } else { '?' }
-    $links = New-Object System.Collections.Generic.List[string]
-    foreach ($match in [regex]::Matches($description, 'href="([^"]+)"')) { $links.Add($match.Groups[1].Value) }
+$trimChars = @(')',']','>', '.',',',';', '。','，','、','；','：','？','！','（','）','【','】','《','》','·','…')
+foreach ($c in $pages) {
+    # 排除 Pull Request：issues 列表端点会混入 PR，投稿统计只要 Issue。
+    if ($c.pull_request) {
+        $allRows.Remove([string]$c.number)
+        continue
+    }
+    $created = [datetimeoffset]::Parse([string]$c.created_at, [Globalization.CultureInfo]::InvariantCulture).ToUniversalTime()
+    $issue = "$($c.number)"
+    $author = if ($c.user -and $c.user.login) { [string]$c.user.login } else { '?' }
+    $body = [string]$c.body
 
+    # Markdown 正文里的链接与裸 URL 全部提取，供报告拆分为源项目外链。
+    $links = New-Object System.Collections.Generic.List[string]
+    foreach ($m in [regex]::Matches($body, '(?<![\w.])https?://[^\s<>"\)\]\|]+')) {
+        $u = $m.Value
+        $na = [regex]::Match($u, '[^\x00-\x7F]')
+        if ($na.Success) { $u = $u.Substring(0, $na.Index) }
+        $u = $u.TrimEnd([char[]]$trimChars)
+        if ($u) { $links.Add($u) }
+    }
+    $local = $created.ToOffset([TimeSpan]::FromHours(8))
     $record = [pscustomobject]@{
-        idx    = $rows.Count + 1
+        cid    = "$($c.id)"
         issue  = $issue
         author = $author
-        date   = $published.ToOffset([TimeSpan]::FromHours(8)).ToString('yyyy-MM-dd')
-        time   = $published.ToOffset([TimeSpan]::FromHours(8)).ToString('yyyy-MM-dd HH:mm')
-        utc    = $item.pubDate
-        links  = ($links -join ' ;; ')
-        text   = $plain
+        date   = $local.ToString('yyyy-MM-dd')
+        time   = $local.ToString('yyyy-MM-dd HH:mm')
+        utc    = $created.ToString('o')
+        links  = (($links | Select-Object -Unique) -join ' ;; ')
+        text   = $body
+        title  = [string]$c.title
+        body   = $body
+        state  = [string]$c.state
+        labels = (($c.labels | ForEach-Object { $_.name }) -join ',')
+        created = $created.ToString('o')
+        comments = [int]$c.comments
+        source = 'api'
     }
-    # Always retain the complete current RSS window, even when a route switch
-    # or a fresh checkout makes the incremental checkpoint older than the
-    # cached snapshot. Only rows inside (checkpoint, syncTo] count as today's
-    # increment.
-    if ($issue) { $allRows["$issue|$($item.pubDate)|$author"] = $record }
-    if ($published -gt $checkpoint -and $published -le $syncTo) { $rows.Add($record) }
+    $allRows[$issue] = $record
+    if ($created -gt $checkpoint -and $created -le $syncTo) { $rows.Add($record) }
 }
 
 # Write snapshot first, then atomically replace the checkpoint. If snapshot
 # writing fails, the old checkpoint remains and the same window is retried.
 $orderedRows = @($allRows.Values | Sort-Object { [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture) })
 $itemsTemp = "$itemsPath.tmp"
-$orderedRows | ConvertTo-Json -Depth 4 | Set-Content -Path $itemsTemp -Encoding utf8
+ConvertTo-Json -InputObject $orderedRows -Depth 4 | Set-Content -Path $itemsTemp -Encoding utf8
 Move-Item -LiteralPath $itemsTemp -Destination $itemsPath -Force
+
+# GitHub API is authoritative for this snapshot. Legacy RSS coverage can be
+# repaired by -FullBackfill; the legacy run-log signal is retained as metadata.
+$coverageGap = [bool]($log -and $log.coverageGap -and $log.sourceMode -ne 'github-api' -and -not $FullBackfill)
 
 $completed = [datetimeoffset]::UtcNow
 $newLog = [ordered]@{
@@ -114,13 +153,18 @@ $newLog = [ordered]@{
     windowFromUtc       = $checkpoint.ToString('o')
     windowToUtc         = $syncTo.ToString('o')
     fetchedCount        = $rows.Count
-    issueCommentCount   = @($rows | Where-Object issue).Count
-    nonIssueCount       = @($rows | Where-Object { -not $_.issue }).Count
+    issueCount          = $rows.Count
+    totalIssues         = $orderedRows.Count
+    requestSinceUtc     = $sinceIso
+    issueCommentCount   = $rows.Count
+    nonIssueCount       = 0
     totalComments       = $orderedRows.Count
-    feedItemCount       = $feedItems.Count
-    feedOldestUtc       = $feedOldest.ToString('o')
-    feedNewestUtc       = $feedNewest.ToString('o')
+    feedItemCount       = $pages.Count
+    feedOldestUtc       = $(if ($pages.Count) { ([datetimeoffset]::Parse([string]$pages[0].created_at)).ToUniversalTime().ToString('o') } else { '' })
+    feedNewestUtc       = $(if ($pages.Count) { ([datetimeoffset]::Parse([string]$pages[$pages.Count - 1].created_at)).ToUniversalTime().ToString('o') } else { '' })
     coverageGap         = $coverageGap
+    sourceMode          = 'github-api'
+    backfill            = [bool]$usedBackfill
 }
 $logTemp = "$logPath.tmp"
 $newLog | ConvertTo-Json | Set-Content -Path $logTemp -Encoding utf8
@@ -129,5 +173,5 @@ Move-Item -LiteralPath $logTemp -Destination $logPath -Force
 $zone = [TimeSpan]::FromHours(8)
 $fromLocal = $checkpoint.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')
 $toLocal = $syncTo.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')
-$gapText = if ($coverageGap) { ' COVERAGE_GAP=True (RSS 100 条窗口未覆盖检查点)' } else { '' }
-Write-Output ("SYNC_FROM={0} SYNC_TO={1} FETCHED={2} TOTAL={3} RSS_ITEMS={4} CHECKPOINT={5} HELD={6}{7}" -f $fromLocal, $toLocal, $rows.Count, $orderedRows.Count, $feedItems.Count, $newLog.lastSyncAtUtc, [bool]$DeferCheckpoint, $gapText)
+$modeText = if ($usedBackfill) { '回填' } else { '增量' }
+Write-Output ("SYNC_FROM={0} SYNC_TO={1} FETCHED={2} TOTAL={3} API_ITEMS={4} PAGES={5} CHECKPOINT={6} HELD={7} MODE={8} COVERAGE_GAP=False" -f $fromLocal, $toLocal, $rows.Count, $orderedRows.Count, $pages.Count, $pageIndex, $newLog.lastSyncAtUtc, [bool]$DeferCheckpoint, $modeText)

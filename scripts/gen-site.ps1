@@ -50,6 +50,88 @@ function Clean-Links([string]$html) {
   } catch { return $html }
 }
 
+# 从 Issue 正文提取源地址；正文仍按原文展示，链接以独立 chips 提供。
+function Get-BodyLinks([string]$text) {
+  $found = New-Object System.Collections.Generic.List[string]
+  if (-not $text) { return ,$found }
+  foreach ($m in [regex]::Matches($text, '(?<![\w.])https?://[^\s<>"\)\]\|]+')) {
+    $url = Trim-UrlEnd $m.Value
+    if ($url -and $url -notmatch 'github\.com/ruanyf/weekly/(issues|pull)') { $found.Add($url) }
+  }
+  $seen = @{}
+  $unique = New-Object System.Collections.Generic.List[string]
+  foreach ($url in $found) { if (-not $seen.ContainsKey($url)) { $seen[$url] = $true; $unique.Add($url) } }
+  return ,$unique
+}
+
+# 剥离 URL 尾部的 HTML 实体残留（文本已转义时 &amp; 等会贴在 URL 尾部）。
+function Strip-HtmlEntityTail([string]$u) {
+  while ($u -match '&(amp|lt|gt|quot);$') { $u = $u.Substring(0, $u.Length - $Matches[0].Length) }
+  return $u
+}
+
+# 原文 HTML 化：只编码，不删除 Markdown、HTML 源码或空白。
+function New-BodyHtml([string]$text) {
+  if (-not $text) { return '' }
+  return '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + [System.Net.WebUtility]::HtmlEncode($text) + '</div>'
+}
+
+. (Join-Path $PSScriptRoot 'post-content.ps1')
+function Get-BodyLinks([string]$text) { return ,(Get-ExtractedLinks $text) }
+
+# 当期报告结构化数据：period-report.ps1 产出 data/period-current.json，
+# RSS 卡片直接消费，完整正文与全部源链接不再依赖 HTML 表格正则。
+$script:PeriodData = $null
+$periodDataPath = Join-Path $data 'period-current.json'
+if (Test-Path $periodDataPath) {
+  try { $script:PeriodData = Get-Content -Raw $periodDataPath -Encoding utf8 | ConvertFrom-Json } catch { $script:PeriodData = $null }
+}
+
+function Get-RssStatusClass([string]$status) {
+  if ($status -like '已分类*') { return 'rt-st-manual' }
+  if ($status -like '自动分类*') { return 'rt-st-auto' }
+  return 'rt-st-pending'
+}
+
+# ── 从结构化 JSON 构建 RSS content：完整正文卡片 + 全部源项目外链。
+function New-RssContentFromPeriodData($pd, [string]$baseUrl) {
+  $esc = { param($v) [System.Net.WebUtility]::HtmlEncode([string]$v) }
+  $sb = New-Object System.Text.StringBuilder
+  [void]$sb.AppendLine('<style>.rt{background:#fff;border:1px solid #dce4e9;border-radius:12px;padding:14px;margin:0 0 12px;overflow:hidden}.rt-top{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.rt-cat{display:inline-flex;align-items:center;gap:4px;background:#e6f3f0;color:#0f7a72;font-size:11px;font-weight:750;border-radius:6px;padding:4px 8px}.rt-status{font-size:10px;border-radius:999px;padding:4px 9px;font-weight:650}.rt-st-manual{background:#e8f4e3;color:#2e6d33}.rt-st-auto{background:#fdf1e6;color:#a8551e}.rt-st-pending{background:#eef2f5;color:#5a6a78}.rt h3{font-size:17px;line-height:1.35;margin:11px 0 3px}.rt h3 a{color:#10243a}.rt-meta{font-size:11px;color:#68788a;margin:0 0 10px}.rt-meta a{font-weight:700}.rt-body{font-size:13px;line-height:1.72;color:#3d4e60;border-top:1px dashed #e2e8ec;padding-top:10px;overflow-wrap:anywhere;word-break:break-word}.rt-body a{color:#0f7a72}.rt-links{margin-top:11px}.rt-links-label{font-size:10px;color:#68788a;font-weight:750;display:block;margin-bottom:5px;letter-spacing:.04em}.rt-chiprow{display:flex;flex-wrap:wrap;gap:6px}.rt-link{display:inline-flex;align-items:center;background:#e6f3f0;border:1px solid #c8e2dc;color:#0f7a72;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:650;text-decoration:none}.rt-link:hover{background:#d8eee9}.rt-ico{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:3px}.rt-section{font-size:16px;margin:20px 2px 10px;color:#10243a}.rt-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.rt-pill{display:inline-flex;align-items:center;gap:4px;background:#eef4f0;color:#0f7a72;border:1px solid #d3e3dc;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:650}.rt-week{background:#f0f4f8;border:1px solid #d6e0e9;border-radius:10px;padding:11px 13px;font-size:12px;color:#3d5266;margin:18px 0 6px}.rt-note{background:#eef4f0;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:12px;color:#42565c}</style>')
+  [void]$sb.AppendLine("<div class=`"rt-note`"><b>同步窗口</b>：$(& $esc $pd.syncFrom) 至 $(& $esc $pd.syncTo)（北京时间，左开右闭）；本次新增自荐 Issue $($pd.counts.selfIntroPosts) 条（剔除 $($pd.excludedNonIntro) 条非自荐）。</div>")
+  [void]$sb.AppendLine("<div class=`"rt-note`">$(& $esc $pd.refreshNote)</div>")
+  if ($pd.categories -and $pd.categories.Count -gt 0) {
+    [void]$sb.AppendLine('<div class="rt-section">分类概览</div><div class="rt-pills">')
+    foreach ($cat in $pd.categories) {
+      [void]$sb.AppendLine("<span class=`"rt-pill`">$(New-CategoryIcon $cat.name 'rt-ico')$(& $esc $cat.name) · $($cat.count)</span>")
+    }
+    [void]$sb.AppendLine('</div>')
+  }
+  $rssRows = @($pd.rows)
+  if ($rssRows.Count -eq 0) { $rssRows = @($pd.today.rows) }
+  [void]$sb.AppendLine("<div class=`"rt-section`">自荐项目明细（$($rssRows.Count) 项 · 完整正文）</div>")
+  foreach ($r in $rssRows) {
+    $issueNum = ([string]$r.Issue -replace '.*/issues/','')
+    $bodyHtml = New-BodyHtml ([string]$r.正文)
+    $chips = ''
+    if ($r.链接) {
+      $chipList = foreach ($u in @($r.链接)) {
+        $host_ = try { ([uri]$u).Host } catch { $u }
+        $safeU = & $esc $u
+        $safeHost = & $esc $host_
+        "<a class=`"rt-link`" href=`"$safeU`" target=`"_blank`" rel=`"noopener`">↗ $safeHost</a>"
+      }
+      $chips = "<div class=`"rt-links`"><span class=`"rt-links-label`">源项目链接（$(@($r.链接).Count)）</span><div class=`"rt-chiprow`">$chipList</div></div>"
+    }
+    $stClass = Get-RssStatusClass ([string]$r.状态)
+    [void]$sb.AppendLine("<article class=`"rt`"><div class=`"rt-top`"><span class=`"rt-cat`">$(New-CategoryIcon $r.分类 'rt-ico')$(& $esc $r.分类)</span><span class=`"rt-status $stClass`">$(& $esc $r.状态)</span></div><h3><a href=`"$(& $esc $r.Issue)`" target=`"_blank`" rel=`"noopener`">$(& $esc $r.Issue标题)</a></h3><div class=`"rt-meta`"><a href=`"$(& $esc $r.Issue)`" target=`"_blank`" rel=`"noopener`">Issue #$issueNum ↗</a> · 投稿 $(& $esc $r.投稿时间) · 最后评论 $(& $esc $r.本周最后评论) · 评论 $($r.评论数)</div><div class=`"rt-body`">$bodyHtml</div>$chips</article>")
+  }
+  [void]$sb.AppendLine("<div class=`"rt-week`"><b>本周累计</b>：自荐 Issue $($pd.week.posts) 条；项目与线索 $($pd.week.projects) 项；人工 $($pd.week.manual) / 自动 $($pd.week.auto) / 待复核 $($pd.week.pending)。</div>")
+  [void]$sb.AppendLine("<div class=`"rt-note`">统计口径：仅统计工具自荐 Issue 投稿帖（人工目录收录或标题带自荐/推荐/投稿标记），文章/资料/勘误/招聘剔除；Issue 快照 $($pd.snapshotCount) 条，覆盖 $($pd.snapshotFrom) 至 $($pd.snapshotTo)。正文中的源项目 URL 已拆分为外链。生成时间：$(& $esc $pd.generated) Asia/Shanghai。</div>")
+  [void]$sb.AppendLine("<p style=`"text-align:center;margin:14px 0`"><a class=`"rss-open`" href=`"${baseUrl}weekly/$($pd.stamp)-tools.html`">打开网页完整周报 ↗</a></p>")
+  return $sb.ToString()
+}
+
 # ── RSS 正文专用移动优先模板：将周报表格转换为易读的项目卡片
 function Convert-HtmlFragmentToText([string]$fragment) {
   $text = [regex]::Replace($fragment, '<br\s*/?>', ' ' , 'IgnoreCase')
@@ -74,6 +156,10 @@ function Clear-MarkdownNoise([string]$text) {
 }
 
 function New-RssMobileContent($meta, [string]$baseUrl) {
+  # 当期报告有结构化数据时直接消费（完整正文 + 源链接卡片）；历史期报告继续表格解析。
+  if ($script:PeriodData -and $meta.Name -eq "$($script:PeriodData.stamp)-tools") {
+    return New-RssContentFromPeriodData $script:PeriodData $baseUrl
+  }
   $html = [string]$meta.Html
   $esc = { param($v) [System.Net.WebUtility]::HtmlEncode([string]$v) }
   $zone = [TimeSpan]::FromHours(8)
@@ -138,15 +224,19 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
       $issueAnchor = [regex]::Match($cells[0].Groups[1].Value, '(?is)<a\b[^>]*href=["'']([^"'']+)["''][^>]*>.*?</a>')
       $issueLink = if ($issueAnchor.Success) { [System.Net.WebUtility]::HtmlDecode($issueAnchor.Groups[1].Value) } else { '' }
       $issueNumber = if ($issueLink -match '/issues/(\d+)') { $Matches[1] } else { '' }
+      $original = $issueByNumber[[string]$issueNumber]
+      if (-not $original -or -not (Test-SelfIntroIssueTitle ([string]$original.title))) { continue }
+      if (Test-ExcludedIssue ([string]$issueNumber)) { continue }
+      $name = [string]$original.title
       $createdText = if ($created) { "投稿 $created" } else { '投稿时间待核验' }
       $commentText = if ($commented) { "最近评论 $commented" } else { '' }
       $safeName = & $esc $name
       $safeCategory = & $esc $category
-      $safeIntro = & $esc $intro
+      $safeIntro = New-BodyHtml ([string]$original.body)
       $safeStatus = & $esc $status
       $safeMeta = & $esc (($createdText, $commentText | Where-Object { $_ }) -join ' · ')
-      $issueHtml = if ($issueLink) { "<a class=`"rss-issue`" href=`"$(& $esc $issueLink)`">Issue #$issueNumber ↗</a>" } else { '' }
-      $projectHtml = if ($projectLink) { "<a class=`"rss-project`" href=`"$(& $esc $projectLink)`">打开项目 ↗</a>" } else { '' }
+      $issueHtml = if ($issueLink) { "<a class=`"rss-issue`" href=`"$(& $esc $issueLink)`" target=`"_blank`" rel=`"noopener`">Issue #$issueNumber ↗</a>" } else { '' }
+      $projectHtml = if ($projectLink) { "<a class=`"rss-project`" href=`"$(& $esc $projectLink)`" target=`"_blank`" rel=`"noopener`">打开项目 ↗</a>" } else { '' }
       $toolCards.Add("<article class=`"rss-tool`"><div class=`"rss-card-top`"><span class=`"rss-category`">$(New-CategoryIcon $category 'rss-ico')$safeCategory</span>$issueHtml</div><h3>$safeName</h3><p>$safeIntro</p><div class=`"rss-status`">$safeStatus</div><div class=`"rss-card-bottom`"><span>$safeMeta</span>$projectHtml</div></article>")
     }
   }
@@ -170,7 +260,7 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
   [void]$body.AppendLine("<h2 class=`"rss-section-title`">本周工具线索（$($toolCards.Count)）</h2><section class=`"rss-tools`">")
   foreach ($card in $toolCards) { [void]$body.AppendLine($card) }
   [void]$body.AppendLine('</section>')
-  [void]$body.AppendLine('<section class="rss-method"><h2>统计口径</h2><p>数据来自 ruanyf/weekly Issue RSS 与本地 Issue 元数据缓存。RSS 最多返回最近 100 条 Issue；Issue 数量不等于工具数。</p><p>重复 Issue 合并；待核验项目的名称、分类、介绍和项目链接仍需人工复核。投稿时间取 Issue 创建时间。</p></section>')
+  [void]$body.AppendLine('<section class="rss-method"><h2>统计口径</h2><p>数据来自 GitHub Issues API（gh CLI 认证分页拉取 Issue 投稿帖）与本地 Issue 元数据缓存；窗口统计按 Issue 创建时间，无 RSS 最近 100 条容量上限；仅统计工具自荐投稿。</p><p>重复 Issue 合并；待核验项目的名称、分类、介绍和项目链接仍需人工复核。投稿时间取 Issue 创建时间。</p></section>')
   [void]$body.AppendLine("<div class=`"rss-foot`">生成时间：$($meta.Generated.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')) Asia/Shanghai · <a href=`"$(& $esc $BaseUrl)`">周刊工具库首页</a></div></main></body></html>")
   return $body.ToString()
 }
@@ -192,8 +282,14 @@ $dailyMeta = foreach ($f in $daily) {
   $title = if ($html -match '<h1>([^<]+)</h1>') { $Matches[1].Trim() } else { $f.BaseName }
   $summary = ''
   if ($html -match '<li>(?:本次同步|本期|本周)[^<]*(?:RSS Issue|RSS 评论)：([^<]+)') { $summary = $Matches[1].Trim() }
+  elseif ($script:PeriodData -and $f.BaseName -eq "$($script:PeriodData.stamp)-tools") {
+    $summary = "自荐 Issue $($script:PeriodData.counts.selfIntroPosts) 条；工具项目及线索：$($script:PeriodData.counts.projects) 项。"
+  }
   $classificationSummary = ''
   if ($html -match '<li>((?:人工目录已分类：|已知工具（已分类）：)[^<]+)</li>') { $classificationSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
+  elseif ($script:PeriodData -and $f.BaseName -eq "$($script:PeriodData.stamp)-tools") {
+    $classificationSummary = "人工目录已分类：$($script:PeriodData.counts.manual) 项；标题+正文双信号自动分类：$($script:PeriodData.counts.auto) 项；待人工复核：$($script:PeriodData.counts.pending) 项"
+  }
   $syncSummary = ''
   if ($html -match '<li>(同步窗口：[^<]+)</li>') { $syncSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
   $generated = $null
@@ -216,44 +312,60 @@ foreach ($m in $dailyMeta) {
   Set-Content -Path (Join-Path $weekly "$($m.Name).html") -Value (Clean-Links $raw) -Encoding utf8 -NoNewline
 }
 
-# ── 年度目录：按分类分组（catalog 已人工整理）
+# ── 目录：仅展示标题含「自荐」的 Issue 投稿，完整保留标题和正文。
+$selfIntroPattern = '自荐'
+$nonToolPattern = '文章|资料|招聘|勘误|错别字|事实错误|错误指正|404|撤回|已关闭|测试'
+$issueAliases = @{ '14417'='14416'; '12447'='12442'; '12710'='12737'; '13710'='13728' }
+function Get-CanonicalIssueNumber([string]$Number) {
+  if ($issueAliases.ContainsKey($Number)) { return [string]$issueAliases[$Number] }
+  return $Number
+}
+$issueByNumber = @{}
+foreach ($iss in $issues) { if ($iss.number) { $issueByNumber[[string]$iss.number] = $iss } }
+$catalogByIssue = @{}
+foreach ($c in $catalog) { $catalogByIssue[[string]$c.issue] = $c }
+. (Join-Path $PSScriptRoot 'classify.ps1')
+. (Join-Path $PSScriptRoot 'exclusions.ps1')
+
 $catRows = foreach ($c in $catalog) {
-  $iss = $issues | Where-Object number -eq ([int]$c.issue) | Select-Object -First 1
+  $canonicalIssue = Get-CanonicalIssueNumber ([string]$c.issue)
+  $iss = $issueByNumber[$canonicalIssue]
+  if (-not $iss -or [string]$iss.title -notmatch $selfIntroPattern) { continue }
+  if (Test-ExcludedIssue ([string]$c.issue)) { continue }
+  if ([string]$iss.title -match $nonToolPattern -or (Test-NonToolSubmission ([string]$iss.title))) { continue }
   [pscustomobject]@{
     Category = $c.category
-    Name     = if ($iss -and $iss.title) { [string]$iss.title -replace '^\[[^\]]+\]\s*', '' -replace '^【[^】]+】\s*', '' } else { $c.name }
-    Intro    = if ($iss -and $iss.body) { $text = Clear-MarkdownNoise ([string]$iss.body); $text.Substring(0, [Math]::Min(160, $text.Length)) } else { $c.intro }
-    Issue    = "https://github.com/ruanyf/weekly/issues/$($c.issue)"
+    Name     = [string]$iss.title
+    Intro    = [string]$iss.body
+    Body     = [string]$iss.body
+    Links    = @(Get-BodyLinks ([string]$iss.body))
+    Issue    = "https://github.com/ruanyf/weekly/issues/$canonicalIssue"
     Created  = if ($iss) { ([datetimeoffset]$iss.created).ToOffset($zone).ToString('yyyy-MM-dd') } else { '' }
     Title    = if ($iss) { [string]$iss.title } else { '' }
   }
 }
 
-# ── 补充本周新线索：目录里没有、但 Issue 已能取到标题+正文的自动分类项目
-# 分类由 classify.ps1 的双信号规则决定；未双命中则标记待核验，不猜分类。
+# ── 补充目录未收录的自荐 Issue；分类仍使用标题与正文双信号。
 . (Join-Path $PSScriptRoot 'classify.ps1')
 . (Join-Path $PSScriptRoot 'exclusions.ps1')
 $catalogIssues = @{}
-foreach ($c in $catalog) { $catalogIssues[[string]$c.issue] = $true }
-$weekCutoff = [datetimeoffset]::Now.ToOffset($zone).AddDays(-30)
-# 非工具类 Issue：招聘、勘误、错别字、404 反馈等，不作为工具条目展示。
-$nonToolPattern = '谁在招人|招聘|勘误|错别字|事实错误|错误指正|404|撤回|已关闭|测试'
+foreach ($c in $catalog) { $catalogIssues[(Get-CanonicalIssueNumber ([string]$c.issue))] = $true }
 $autoRows = foreach ($iss in $issues) {
   $num = [string]$iss.number
   if ($catalogIssues.ContainsKey($num)) { continue }
   if (Test-ExcludedIssue $num) { continue }
-  if (-not $iss.title -or -not $iss.created) { continue }
+  if (-not $iss.title -or -not $iss.created -or [string]$iss.title -notmatch $selfIntroPattern) { continue }
   if ([string]$iss.title -match $nonToolPattern) { continue }
   # 文章 / 资料投稿不是工具，正文里的技术词不构成工具分类依据。
   if (Test-NonToolSubmission ([string]$iss.title)) { continue }
-  if (([datetimeoffset]$iss.created).ToOffset($zone) -lt $weekCutoff) { continue }
-  $bodyText = Clear-MarkdownNoise ((([string]$iss.body) -replace '<[^>]+>', ' ') -replace '\s+', ' ')
-  $auto = Get-CategoryFromTwoSignals -Title ([string]$iss.title) -Body $bodyText.Trim()
-  $name = (([string]$iss.title) -replace '^\[[^\]]+\]\s*','' -replace '^【[^】]+】\s*','' -replace '^(工具推荐|网站推荐)[:：]?\s*','')
+  $bodyText = [string]$iss.body
+  $auto = Get-CategoryFromTwoSignals -Title ([string]$iss.title) -Body (Clear-MarkdownNoise $bodyText)
   [pscustomobject]@{
     Category = if ($auto) { $auto.Category } else { '待分类（名称已识别）' }
-    Name     = if ($name) { $name } else { "待识别 #$num" }
-    Intro    = if ($bodyText.Trim()) { $bodyText.Trim().Substring(0, [Math]::Min(160, $bodyText.Trim().Length)) } else { 'Issue 正文为空，待补充。' }
+    Name     = [string]$iss.title
+    Intro    = $bodyText
+    Body     = $bodyText
+    Links    = @(Get-BodyLinks $bodyText)
     Issue    = "https://github.com/ruanyf/weekly/issues/$num"
     Created  = ([datetimeoffset]$iss.created).ToOffset($zone).ToString('yyyy-MM-dd')
     Title    = [string]$iss.title
@@ -297,7 +409,7 @@ $syncNote = if ($sync.windowFromUtc -and $sync.windowToUtc) {
   $to = ([datetimeoffset]$sync.windowToUtc).ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')
   "最近同步窗口：$from 至 $to（北京时间）；新增 $($sync.fetchedCount) 条。"
 } else { '最近同步窗口尚未记录。' }
-if ($sync.coverageGap) { $syncNote += ' RSS 最新 100 条未覆盖完整检查点。' }
+if ($sync.coverageGap) { $syncNote += ' 源接口窗口未覆盖完整检查点。' }
 if ($sync.checkpointHeld) { $syncNote += ' Issue 刷新失败，保留数据检查点，下一轮重试。' }
 
 # ── 样式表
@@ -312,12 +424,12 @@ $css = @'
 .discovery-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}.discovery-head h2{font-size:28px;line-height:1.1;margin:0;letter-spacing:-.03em}.discovery-head p{color:var(--muted);margin:7px 0 0;font-size:13px}.freshness{font-size:11px;color:var(--muted);text-align:right}.search-box{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #cbd6d5;border-radius:12px;padding:5px 7px 5px 17px;box-shadow:0 7px 24px rgba(20,40,56,.06);margin-bottom:17px}.search-icon{display:flex;color:#768b8e}.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:11px 0;font-size:16px}.search-box input::placeholder{color:#9aa6ad}.search-box:focus-within{outline:3px solid #c7e2db;border-color:var(--teal)}.search-box button{border:0;border-radius:8px;background:#eef2ef;padding:8px 12px;cursor:pointer;font-size:12px}.search-box button:disabled{opacity:.45;cursor:default}.key-hint{font-size:10px;color:#829097;white-space:nowrap;padding-right:8px}.key-hint kbd{border:1px solid #d9dfdf;background:#f7f8f6;border-radius:4px;padding:2px 4px;font:inherit;color:#596970}
 .discovery-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}.category-rail{position:sticky;top:18px;padding:10px;background:#e8eeeb;border:1px solid #d9e1dd;border-radius:12px}.rail-title{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#74817d;font-weight:800;padding:5px 9px 9px}.category-option{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:8px;padding:9px 10px;font-size:12px;cursor:pointer}.category-option:hover{background:#f8faf8}.category-option[aria-pressed="true"]{background:var(--navy);color:#fff;font-weight:700}.category-option .count{color:#73817d;font-size:11px}.opt-label{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.category-option[aria-pressed="true"] .count{color:var(--accent)}.category-option-new:not([aria-pressed="true"]){color:var(--teal);font-weight:750}.category-option-today:not([aria-pressed="true"]){color:#a8451f;font-weight:800}.category-option-today:not([aria-pressed="true"]) .count{color:#a8451f}.new-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin-top:9px;background:#f0f6d6;color:#556b12;border:1px solid #dceaa9;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:750}.new-badge-today{background:#fdeade;color:#a8451f;border-color:#f3cdb4}.new-badge+h3{margin-top:7px}
 .results-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}.result-count{font-size:12px;color:var(--muted)}.view-controls{display:flex;gap:8px;align-items:center}.view-controls select{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px;font-size:12px;color:#41515f}.view-toggle{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;cursor:pointer;color:#5f6f79;font-size:12px}.view-toggle[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tool-card[hidden]{display:none!important}.tool-card{display:flex;flex-direction:column;min-height:205px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px 13px;box-shadow:0 2px 9px rgba(20,39,56,.025);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}.tool-card:hover{transform:translateY(-2px);border-color:#aabdb9;box-shadow:0 12px 24px rgba(20,39,56,.08)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.tool-category{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:calc(100% - 76px);font-size:10px;letter-spacing:.02em;color:var(--teal);font-weight:750;background:#e8f1ed;padding:4px 7px;border-radius:5px}.issue-link{flex:0 0 auto;white-space:nowrap;font-size:10px;color:#7c8994}.tool-category>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tool-card h3{font-size:17px;line-height:1.25;margin:13px 0 7px;letter-spacing:-.015em}.tool-card p{font-size:12px;line-height:1.55;color:#657383;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card-footer{margin-top:auto;border-top:1px solid #edf0f1;padding-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}.tool-date{font-size:10px;color:#89949d}.card-action{font-size:11px;font-weight:750;color:var(--teal)}.card-action:hover{text-decoration:underline}.tool-grid.list-view{grid-template-columns:1fr}.tool-grid.list-view .tool-card{min-height:0;display:grid;grid-template-columns:minmax(150px,.9fr) minmax(220px,2fr) auto;align-items:center;column-gap:16px;padding:12px 15px}.tool-grid.list-view .card-top{grid-column:1}.tool-grid.list-view .tool-card h3{grid-column:1;margin:6px 0 0}.tool-grid.list-view .tool-card p{grid-column:2;grid-row:1/3;margin:0;display:block}.tool-grid.list-view .card-footer{grid-column:3;grid-row:1/3;border:0;padding:0;display:flex;flex-direction:column;align-items:flex-end}.empty-state{display:none;text-align:center;padding:42px 20px;border:1px dashed #bbc9c7;border-radius:12px;color:var(--muted);background:#fff}
+.tool-grid{display:grid;grid-template-columns:1fr;gap:12px}.tool-card[hidden]{display:none!important}.tool-card{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 2px 9px rgba(20,39,56,.025);transition:border-color .16s ease,box-shadow .16s ease}.tool-card:hover{border-color:#aabdb9;box-shadow:0 12px 24px rgba(20,39,56,.08)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.tool-category{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:calc(100% - 76px);font-size:10px;letter-spacing:.02em;color:var(--teal);font-weight:750;background:#e8f1ed;padding:4px 7px;border-radius:5px}.issue-link{flex:0 0 auto;white-space:nowrap;font-size:10px;color:#7c8994}.tool-category>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tool-card h3{font-size:19px;line-height:1.35;margin:12px 0;letter-spacing:-.015em}.tool-card p{font-size:13px;line-height:1.75;color:#526273;margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}.source-links{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.source-chip{display:inline-flex;max-width:100%;align-items:center;border:1px solid #c8e2dc;background:#e6f3f0;color:#0f7a72;border-radius:8px;padding:5px 9px;font-size:11px;overflow-wrap:anywhere;word-break:break-word}.source-chip:hover{text-decoration:underline}.card-footer{margin-top:auto;border-top:1px solid #edf0f1;padding-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}.tool-date{font-size:10px;color:#89949d}.card-action{font-size:11px;font-weight:750;color:var(--teal)}.card-action:hover{text-decoration:underline}.tool-grid.list-view{grid-template-columns:1fr}.tool-grid.list-view .tool-card{display:flex;flex-direction:column;align-items:stretch}.tool-grid.list-view .tool-card h3{margin:12px 0}.tool-grid.list-view .tool-card p{display:block;margin-bottom:14px}.empty-state{display:none;text-align:center;padding:42px 20px;border:1px dashed #bbc9c7;border-radius:12px;color:var(--muted);background:#fff}
 .support-sections{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin:54px 0 0}.support-section h2{font-size:16px;margin:0 0 12px}.report-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin:0;list-style:none}.report-list li{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.report-list li a{font-size:12px;font-weight:750}.report-list .sub{font-size:10px;margin-top:4px;line-height:1.4}.report-list .badge{display:none}.methodology{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}.methodology summary{cursor:pointer;font-weight:700;font-size:12px}.methodology ul{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:11px}.methodology li+li{margin-top:5px}footer{margin:36px 0 0;padding:18px 0 24px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 .ico{width:14px;height:14px;flex:0 0 auto;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.ico-sm{width:12px;height:12px;stroke-width:2}.new-badge .ico{width:11px;height:11px;stroke-width:2}.brand-mark{width:26px;height:26px;flex:0 0 auto}.ico-lg{width:19px;height:19px;stroke-width:1.7}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:20;background:#fff;padding:10px;border:2px solid var(--teal)}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #a8d8c8;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
-@media (max-width:1000px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-layout{grid-template-columns:185px minmax(0,1fr);gap:16px}.tool-grid.list-view .tool-card{grid-template-columns:minmax(120px,.9fr) minmax(180px,1.5fr) auto}.tool-grid.list-view .tool-card p{grid-column:2}}
+@media (max-width:1000px){.tool-grid{grid-template-columns:1fr}.discovery-layout{grid-template-columns:185px minmax(0,1fr);gap:16px}}
 @media (max-width:700px){.wrap{width:min(100% - 28px,520px)}.topbar-inner{min-height:60px;align-items:center}.brand{font-size:15px}.brand small{font-size:9px}.main-nav{gap:2px}.main-nav a{padding:7px 8px;font-size:11px}.main-nav a:nth-child(2){display:none}.hero{grid-template-columns:1fr;padding:30px 0 22px;gap:16px}.hero h1{font-size:38px}.hero-copy{font-size:14px}.hero-stat{border-left:0;border-top:1px solid #cbd5d4;padding:12px 0 0;display:flex;align-items:baseline;gap:10px}.hero-stat strong{font-size:28px}.latest-strip{margin-bottom:25px;padding:12px 13px}.latest-strip strong{font-size:14px}.latest-meta{font-size:10px!important}.latest-action{font-size:10px;padding:7px 9px}.discovery-head{align-items:flex-start}.discovery-head h2{font-size:24px}.freshness{font-size:9px;max-width:116px}.search-box{gap:8px;padding-left:11px}.search-box input{font-size:14px}.key-hint{display:none}.discovery-layout{grid-template-columns:1fr;gap:10px}.category-rail{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;overflow:visible;white-space:normal;padding:7px}.rail-title{grid-column:1/-1}.category-option{width:100%;padding:7px 9px;font-size:10px}.category-option .count{margin-left:3px}.results-toolbar{align-items:center}.tool-grid{grid-template-columns:1fr;gap:9px}.tool-card{min-height:0;padding:13px 14px}.tool-card h3{margin-top:10px}.tool-grid.list-view .tool-card{display:flex;align-items:stretch}.tool-grid.list-view .card-top{order:0}.tool-grid.list-view .tool-card h3{order:1}.tool-grid.list-view .tool-card p{order:2;display:-webkit-box;margin-bottom:12px}.tool-grid.list-view .card-footer{order:3;flex-direction:row;align-items:center;border-top:1px solid #edf0f1;padding-top:9px}.support-sections{grid-template-columns:1fr;gap:26px;margin-top:38px}.report-list{grid-template-columns:1fr 1fr}.support-section h2{font-size:15px}.brand-mark{width:22px;height:22px}.opt-label{gap:5px}.opt-label .ico{width:12px;height:12px}.tool-category{gap:4px}.tool-category .ico-sm{width:11px;height:11px}}
 @media (max-width:390px){.main-nav a{font-size:10px;padding:6px}.hero h1{font-size:34px}.view-controls select{max-width:116px}.report-list{grid-template-columns:1fr}}
 '@
@@ -356,7 +468,7 @@ if ($latest) {
 }
 
 # 搜索、分类筛选、排序与卡片/列表视图
-AddLine "<section id=`"directory`" aria-labelledby=`"directory-title`"><div class=`"discovery-head`"><div><h2 id=`"directory-title`">工具发现</h2><p>搜索名称、介绍或 Issue 编号；分类可组合浏览。</p></div><div class=`"freshness`">Issue RSS 快照：$snapMin — $snapMax<br>UTC+8 · 最近 100 条 Issue 窗口，非全年全量</div></div>"
+AddLine "<section id=`"directory`" aria-labelledby=`"directory-title`"><div class=`"discovery-head`"><div><h2 id=`"directory-title`">工具发现</h2><p>搜索名称、完整 Issue 正文或编号；分类可组合浏览。</p></div><div class=`"freshness`">Issue 快照：$snapMin — $snapMax<br>UTC+8 · GitHub API 分页拉取 · 自荐投稿口径</div></div>"
 AddLine '<div class="search-box"><span class="search-icon" aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.3" y2="16.3"/></svg></span><input id="tool-search" type="search" placeholder="试试：本地知识库、截图、AI Agent…" aria-label="搜索工具、功能说明或 Issue 编号" autocomplete="off"><span class="key-hint"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd></span><button id="clear-search" type="button" disabled>清除</button></div>'
 AddLine '<div class="discovery-layout"><aside class="category-rail" aria-label="按分类筛选"><div class="rail-title">分类</div>'
 $groupIndex = 0
@@ -368,7 +480,7 @@ if ($newThisWeek.Count -gt 0) {
   AddLine "<button class='category-option category-option-new' type='button' data-filter='new' aria-pressed='false' title=`"Issue 创建日期：$weekStartDate 至 $($todayLocal.ToString('yyyy-MM-dd'))（北京时间）`"><span class=`"opt-label`">$(New-CategoryIcon '本周新增')<span>本周新增</span></span><span class='count'>$($newThisWeek.Count)</span></button>"
 }
 foreach ($g in $catGroups) { AddLine "<button class='category-option' type='button' data-filter='cat-$groupIndex' aria-pressed='false'><span class=`"opt-label`">$(New-CategoryIcon $g.Name)<span>$(& $esc $g.Name)</span></span><span class='count'>$($g.Count)</span></button>"; $groupIndex++ }
-AddLine '</aside><div class="result-main"><div class="results-toolbar"><span id="result-count" class="result-count" aria-live="polite">显示全部工具</span><div class="view-controls"><select id="sort-select" aria-label="排序方式"><option value="name">名称 A–Z</option><option value="category">按分类</option><option value="newest">投稿时间新→旧</option></select><button class="view-toggle" type="button" data-view="grid" aria-pressed="true" aria-label="卡片视图">卡片</button><button class="view-toggle" type="button" data-view="list" aria-pressed="false" aria-label="列表视图">列表</button></div></div><div id="tool-grid" class="tool-grid">'
+AddLine '</aside><div class="result-main"><div class="results-toolbar"><span id="result-count" class="result-count" aria-live="polite">显示全部工具</span><div class="view-controls"><select id="sort-select" aria-label="排序方式"><option value="name">名称 A–Z</option><option value="category">按分类</option><option value="newest">投稿时间新→旧</option></select><button class="view-toggle" type="button" data-view="grid" aria-pressed="false" aria-label="卡片视图">卡片</button><button class="view-toggle" type="button" data-view="list" aria-pressed="true" aria-label="列表视图">列表</button></div></div><div id="tool-grid" class="tool-grid">'
 $categoryLookup = @{}
 $groupIndex = 0
 foreach ($g in $catGroups) { $categoryLookup[$g.Name] = "cat-$groupIndex"; $groupIndex++ }
@@ -385,7 +497,12 @@ foreach ($r in $catRows) {
   $badgeTodayIcon = New-CategoryIcon "今日新增" "ico-sm"
   $badgeWeekIcon = New-CategoryIcon "本周新增" "ico-sm"
   $newBadge = if ($r.IsToday) { "<span class=`"new-badge new-badge-today`">$badgeTodayIcon<span>今日新增</span></span>" } elseif ($r.IsNew) { "<span class=`"new-badge`">$badgeWeekIcon<span>本周新增</span></span>" } else { "" }
-  AddLine "<article class='tool-card' data-category='$categoryId' data-new='$newAttr' data-today='$todayAttr' data-name=`"$nameAttr`" data-created='$dateAttr' data-search=`"$searchText`"><div class='card-top'><span class='tool-category'>$(New-CategoryIcon $r.Category 'ico-sm')<span>$(& $esc $r.Category)</span></span><a class='issue-link' href='$($r.Issue)' aria-label='查看 Issue $issueNum'>ISSUE #$issueNum ↗</a></div>$newBadge<h3>$(& $esc $r.Name)</h3><p>$(& $esc $r.Intro)</p><div class='card-footer'><span class='tool-date'>$dateLabel</span><a class='card-action' href='$($r.Issue)'>查看项目线索 ↗</a></div></article>"
+  $chips = foreach ($url in @($r.Links)) {
+    $safeUrl = & $esc $url
+    "<a class=`"source-chip`" href=`"$safeUrl`" target=`"_blank`" rel=`"noopener`">↗ $safeUrl</a>"
+  }
+  $linksHtml = if ($chips) { '<div class="source-links" aria-label="正文源 URL">' + ($chips -join '') + '</div>' } else { '' }
+  AddLine "<article class='tool-card' data-category='$categoryId' data-new='$newAttr' data-today='$todayAttr' data-name=`"$nameAttr`" data-created='$dateAttr' data-search=`"$searchText`"><div class='card-top'><span class='tool-category'>$(New-CategoryIcon $r.Category 'ico-sm')<span>$(& $esc $r.Category)</span></span><a class='issue-link' href='$($r.Issue)' target='_blank' rel='noopener' aria-label='查看 Issue $issueNum'>ISSUE #$issueNum ↗</a></div>$newBadge<h3>$(& $esc $r.Name)</h3><div class='full-body'>$(New-BodyHtml ([string]$r.Body))</div>$linksHtml<div class='card-footer'><span class='tool-date'>$dateLabel</span><a class='card-action' href='$($r.Issue)' target='_blank' rel='noopener'>查看原始投稿 ↗</a></div></article>"
 }
 AddLine '</div><div class="empty-state" id="empty-state">没有匹配结果。清除筛选，或试试更短的关键词。</div></div></div></section>'
 
@@ -397,14 +514,14 @@ foreach ($m in ($dailyMeta | Select-Object -First 8)) {
   AddLine "<li><a href='$href'>$($m.Date) 周报 ↗</a><div class='sub'>$summary</div></li>"
 }
 AddLine '</ul></section><section class="support-section"><h2>数据与口径</h2><details class="methodology"><summary>展开来源、同步状态和统计范围</summary><ul>'
-AddLine '<li>数据源为本地 RSSHub 的 ruanyf/weekly Issue RSS。RSS 每次最多返回最近 100 条 Issue，报告为当前窗口快照，不等于全年全量。</li>'
+AddLine '<li>数据源为 GitHub Issues API（gh CLI 认证分页拉取 Issue 投稿帖）；统计口径仅含工具自荐投稿，窗口按 Issue 创建时间计。</li>'
 AddLine "<li>当前 RSS 快照 $($items.Count) 条，覆盖 $snapMin 至 $snapMax（北京时间 UTC+8）。</li>"
 AddLine "<li>$syncNote</li><li>$rateNote</li>"
-AddLine '<li>目录按人工整理归类，含待核验条目；投稿时间取 Issue 创建时间，非软件首发时间。重复 Issue 合并，招聘、勘误及撤回项排除。</li>'
+AddLine '<li>仅展示 Issue 标题包含“自荐”的工具投稿；正文与标题按原文完整呈现，文章、资料、招聘、勘误和撤回项排除。</li>'
 AddLine '</ul></details></section></div>'
 AddLine "<footer>《ruanyf/weekly》工具发现页 · 生成时间 $([datetimeoffset]::Now.ToOffset($zone).ToString('yyyy-MM-dd HH:mm:ss')) Asia/Shanghai · <a href='https://github.com/GFigting/weekly-tool-stats'>查看数据仓库 ↗</a></footer>"
 AddLine '</main>'
-AddLine '<script>(function(){const input=document.getElementById("tool-search"),clear=document.getElementById("clear-search"),count=document.getElementById("result-count"),empty=document.getElementById("empty-state"),grid=document.getElementById("tool-grid"),cards=[...grid.querySelectorAll(".tool-card")],filters=[...document.querySelectorAll(".category-option")],sort=document.getElementById("sort-select"),views=[...document.querySelectorAll(".view-toggle")];let category="*",view="grid";function render(){const q=input.value.trim().toLocaleLowerCase();const visible=[];for(const card of cards){const match=(category==="*"||(category==="today"?card.dataset.today==="true":category==="new"?card.dataset.new==="true":card.dataset.category===category))&&(!q||card.dataset.search.toLocaleLowerCase().includes(q));card.hidden=!match;if(match)visible.push(card)}const mode=sort.value;visible.sort((a,b)=>mode==="category"?a.dataset.category.localeCompare(b.dataset.category)||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):mode==="newest"?(b.dataset.created||"").localeCompare(a.dataset.created||"")||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):a.dataset.name.localeCompare(b.dataset.name,"zh-CN"));visible.forEach(card=>grid.appendChild(card));grid.classList.toggle("list-view",view==="list");count.textContent=q||category!=="*"?`显示 ${visible.length} / ${cards.length} 个项目`:`共 ${cards.length} 个项目`;clear.disabled=!q&&category==="*";empty.style.display=visible.length?"none":"block"}function reset(){input.value="";category="*";filters.forEach(button=>button.setAttribute("aria-pressed",button.dataset.filter==="*"?"true":"false"));render()}input.addEventListener("input",render);sort.addEventListener("change",render);clear.addEventListener("click",()=>{reset();input.focus()});filters.forEach(button=>button.addEventListener("click",()=>{category=button.dataset.filter;filters.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));views.forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;views.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));document.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();input.focus()}if(event.key==="Escape"&&document.activeElement===input)reset()});render()})();</script>'
+AddLine '<script>(function(){const input=document.getElementById("tool-search"),clear=document.getElementById("clear-search"),count=document.getElementById("result-count"),empty=document.getElementById("empty-state"),grid=document.getElementById("tool-grid"),cards=[...grid.querySelectorAll(".tool-card")],filters=[...document.querySelectorAll(".category-option")],sort=document.getElementById("sort-select"),views=[...document.querySelectorAll(".view-toggle")];let category="*",view="list";function render(){const q=input.value.trim().toLocaleLowerCase();const visible=[];for(const card of cards){const match=(category==="*"||(category==="today"?card.dataset.today==="true":category==="new"?card.dataset.new==="true":card.dataset.category===category))&&(!q||card.dataset.search.toLocaleLowerCase().includes(q));card.hidden=!match;if(match)visible.push(card)}const mode=sort.value;visible.sort((a,b)=>mode==="category"?a.dataset.category.localeCompare(b.dataset.category)||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):mode==="newest"?(b.dataset.created||"").localeCompare(a.dataset.created||"")||a.dataset.name.localeCompare(b.dataset.name,"zh-CN"):a.dataset.name.localeCompare(b.dataset.name,"zh-CN"));visible.forEach(card=>grid.appendChild(card));grid.classList.toggle("list-view",view==="list");count.textContent=q||category!=="*"?`显示 ${visible.length} / ${cards.length} 个项目`:`共 ${cards.length} 个项目`;clear.disabled=!q&&category==="*";empty.style.display=visible.length?"none":"block"}function reset(){input.value="";category="*";filters.forEach(button=>button.setAttribute("aria-pressed",button.dataset.filter==="*"?"true":"false"));render()}input.addEventListener("input",render);sort.addEventListener("change",render);clear.addEventListener("click",()=>{reset();input.focus()});filters.forEach(button=>button.addEventListener("click",()=>{category=button.dataset.filter;filters.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));views.forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;views.forEach(x=>x.setAttribute("aria-pressed",x===button?"true":"false"));render()}));document.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();input.focus()}if(event.key==="Escape"&&document.activeElement===input)reset()});render()})();</script>'
 AddLine '</body></html>'
 $sb.ToString() | Set-Content -Path (Join-Path $docs 'index.html') -Encoding utf8
 
@@ -429,13 +546,15 @@ foreach ($m in $dailyMeta) {
   # RSS content:encoded is a standalone, responsive card layout. Split the rare
   # CDATA terminator safely so user-submitted text cannot close the XML section.
   $contentHtml = New-RssMobileContent $m $BaseUrl
+  # XML 1.0 不允许的控制字符会让整个 feed 无法解析，统一在此剔除。
+  $contentHtml = Remove-InvalidXmlChars $contentHtml
   $contentHtml = $contentHtml.Replace(']]>', ']]]]><![CDATA[>')
   AddXml '<item>'
-  AddXml "<title>$(& $esc $m.Title)</title>"
+  AddXml "<title>$(& $esc (Remove-InvalidXmlChars $m.Title))</title>"
   AddXml "<link>$link</link>"
   AddXml "<guid isPermaLink=`"false`">${BaseUrl}weekly/$($m.Name).html</guid>"
   AddXml "<pubDate>$(& $rfc822 $m.Generated)</pubDate>"
-  AddXml "<description>$(& $esc $description)</description>"
+  AddXml "<description>$(& $esc (Remove-InvalidXmlChars $description))</description>"
   AddXml '<dc:language>zh-CN</dc:language>'
   AddXml '<content:encoded><![CDATA['
   AddXml $contentHtml

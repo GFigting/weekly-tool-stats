@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'stop'
 $root = Split-Path -Parent $PSScriptRoot
 
-# ① 捕获本次同步上界，抓取 (上次成功检查点, 本次上界] 的评论并合并快照
+# ① 捕获同步上界，分页抓取 Issue 投稿帖；不请求 Issue comments 列表。
 & (Join-Path $PSScriptRoot 'fetch.ps1') -DeferCheckpoint
 
 # ② 刷新 GitHub Issue 元数据（有缓存则直接使用，遇到 403 rate‑limit 则跳过重试，保留上次快照）
@@ -11,7 +11,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $refresh = Get-Content -Raw (Join-Path $root 'data/refresh-status.json') | ConvertFrom-Json
 $logPath = Join-Path $root 'data/run-log.json'
 $sync = Get-Content -Raw $logPath | ConvertFrom-Json -DateKind String
-if ($refresh.success) {
+if ($refresh.success -and -not $sync.coverageGap) {
     $sync.lastSyncAtUtc = $sync.windowToUtc
     $sync.lastFetchedUtc = $sync.windowToUtc
     $sync.checkpointHeld = $false
