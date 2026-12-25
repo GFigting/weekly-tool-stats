@@ -13,8 +13,18 @@ function Test-SelfIntroIssueTitle([string]$Title) {
 }
 function New-BodyHtml([string]$text) {
     $text = Remove-InvalidXmlChars $text
-    $encoded = [System.Net.WebUtility]::HtmlEncode($text).Replace(' ', '&#32;').Replace("`t", '&#9;').Replace("`r", '&#13;')
-    return '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + $encoded + '</div>'
+    if (-not $text) { return '<div class="body-rich empty">（Issue 正文为空）</div>' }
+    $encoded = [System.Net.WebUtility]::HtmlEncode($text).Replace("`r`n", "`n").Replace("`r", "`n")
+    # 在已编码文本上做有限 Markdown 排版：只转换常见强调、行内代码、标题和列表，
+    # 其余内容继续按原文显示，避免把用户正文当作 HTML 执行。
+    $encoded = [regex]::Replace($encoded, '\[([^\]]+)\]\((https?://[^)\s]+)\)', '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    $encoded = [regex]::Replace($encoded, '\*\*([^*\n]+)\*\*', '<strong>$1</strong>')
+    $encoded = [regex]::Replace($encoded, '__([^_\n]+)__', '<strong>$1</strong>')
+    $encoded = [regex]::Replace($encoded, '`([^`\n]+)`', '<code>$1</code>')
+    $encoded = [regex]::Replace($encoded, '(?m)^#{1,6}\s+(.+)$', '<span class="body-heading">$1</span>')
+    $encoded = [regex]::Replace($encoded, '(?m)^\s*[-*]\s+', '<span class="body-bullet">•</span> ')
+    $encoded = $encoded -replace "`n", '<br>'
+    return '<div class="body-rich">' + $encoded + '</div>'
 }
 function Get-ExtractedLinks([string]$text) {
     $urls = [System.Collections.Generic.List[string]]::new()
