@@ -1,7 +1,7 @@
 {
   "stamp": "2026-12-25",
   "title": "2026-12-25 周刊工具统计（自荐投稿 · 每日增量）",
-  "generated": "2026-12-25 14:05:38",
+  "generated": "2026-12-25 16:29:29",
   "syncFrom": "2026-12-24 10:53:10",
   "syncTo": "2026-12-25 09:52:36",
   "syncNote": "同步窗口：2026-12-24 10:53:10 至 2026-12-25 09:52:36（北京时间，左开右闭）；本次新增自荐 Issue 34 条。已按自荐口径剔除非自荐 Issue 3 条。",
@@ -168,7 +168,6 @@
       "正文": "我开发了 [Agent for Research](https://github.com/ZakeryZhu/Agent-for-Research)，把 AI 科研助手集成到 Zotero 中。你可以在这里检索文献、精读 PDF、梳理研究进展和核查引用。\n\n插件适用于 Zotero 8–11，可直连 Codex、Claude Code、DeepSeek Harness 和 Antigravity，也支持使用自己的 API Key。\n\n1. **PDF 精读**　针对全文、选中段落或图表中的文字提问。\n2. **多篇研读**　跨收藏夹勾选论文，梳理研究主题、归纳结论或对比方法。\n3. **引用核查**　点击回答中的引用，预览原文并跳转到 PDF 对应页。\n4. **库内检索与 OCR**　在指定收藏夹或整个文献库中检索正文，支持扫描版 PDF 的本地 OCR 识别。\n5. **联网检索知网、Web of Science 等数据库**　使用模型 API 时，可通过 Chrome 或 Edge 扩展在 Zotero 中查找论文，沿用浏览器的登录状态和学校订阅权限读取全文，点击引用即可核对来源。\n\n![Zotero 阅读器中的论文和 Agent for Research 问答界面](https://raw.githubusercontent.com/ZakeryZhu/Agent-for-Research/v0.3.73/assets/screenshots/paper-reading-zh-CN.png)\n\n[中文演示](https://github.com/user-attachments/assets/3af0e1d0-09f1-4d62-b986-f9ed8c60cc86) · [插件下载](https://github.com/ZakeryZhu/Agent-for-Research/releases/latest) · [安装说明](https://github.com/ZakeryZhu/Agent-for-Research/blob/main/README.zh-CN.md#快速安装)",
       "链接": [
         "https://github.com/ZakeryZhu/Agent-for-Research",
-        "https://raw.githubusercontent.com/ZakeryZhu/Agent-for-Research/v0.3.73/assets/screenshots/paper-reading-zh-CN.png",
         "https://github.com/user-attachments/assets/3af0e1d0-09f1-4d62-b986-f9ed8c60cc86",
         "https://github.com/ZakeryZhu/Agent-for-Research/releases/latest",
         "https://github.com/ZakeryZhu/Agent-for-Research/blob/main/README.zh-CN.md#"
@@ -207,10 +206,7 @@
       "正文": "<big>个人独立开发的开源塔罗智能体，可一键接入微信、豆包、WorkBuddy 等多个平台，也能作为技能模块集成到自有 Agent 中，把完整的塔罗占卜流程搬进对话场景，和常见的 “一键随机发牌” 类 AI 塔罗产品有明显区别。</big>\n\n## **快速开始**\n- **项目地址**：https://github.com/meteor-liu11/TarotReader_ClawBot\n- **使用指南**：https://github.com/meteor-liu11/TarotReader_ClawBot/blob/main/GUIDE.md\n- **WorkBuddy**：技能商店搜索「口袋里的塔罗师·阿布」，免费安装。\n\n\n<table>\n  <tr>\n    <td><img src=\"https://github.com/meteor-liu11/TarotReader_ClawBot/raw/main/demo-shuffle.gif\" width=\"100%\" alt=\"洗牌\"></td>\n    <td><img src=\"https://github.com/meteor-liu11/TarotReader_ClawBot/raw/main/demo-cut.gif\" width=\"100%\" alt=\"切牌\"></td>\n    <td><img src=\"https://github.com/meteor-liu11/TarotReader_ClawBot/raw/main/demo-reveal.gif\" width=\"100%\" alt=\"抽牌\"></td>\n  </tr>\n  <tr>\n    <td align=\"center\">洗牌</td>\n    <td align=\"center\">切牌</td>\n    <td align=\"center\">抽牌</td>\n  </tr>\n</table>\n\n\n## **功能特点**：\n\n- **完整仪式感交互**：对话提问后生成专属一次性抽牌链接，网页端支持手动洗牌、切牌、抽牌，选齐后统一翻牌，解读自动回传对话窗口\n- **抽牌真实可审计**：完整 78 张牌库，牌阵、牌位、正逆位由服务端生成并落库，用户操作行为计入随机种子，单局结果可复核，链接 10 分钟过期\n- **智能牌阵适配**：自动识别感情 / 事业 / 选择 / 运势等问题场景匹配对应牌阵，也支持自定义观察角度，动态生成专属牌阵\n- **本土化高质量解读**：基于 800 份真实塔罗案例提炼解读逻辑，以牌面图像为核心，表达直接不堆砌冗余牌义\n- **轻量零依赖部署**：后端仅使用 Node 内置模块，兼容所有 OpenAI 兼容接口，无 API Key 也可通过内置离线模板跑通全流程\n- **多端开箱即用**：提供微信一键部署脚本、豆包插件包、WorkBuddy 上架技能，也可打包为技能文件接入自有 Agent 系统\n\n这是我个人独立开发的项目，欢迎大家体验使用，有任何建议或问题都可以提 Issue，我会持续优化更新。",
       "链接": [
         "https://github.com/meteor-liu11/TarotReader_ClawBot",
-        "https://github.com/meteor-liu11/TarotReader_ClawBot/blob/main/GUIDE.md",
-        "https://github.com/meteor-liu11/TarotReader_ClawBot/raw/main/demo-shuffle.gif",
-        "https://github.com/meteor-liu11/TarotReader_ClawBot/raw/main/demo-cut.gif",
-        "https://github.com/meteor-liu11/TarotReader_ClawBot/raw/main/demo-reveal.gif"
+        "https://github.com/meteor-liu11/TarotReader_ClawBot/blob/main/GUIDE.md"
       ],
       "项目链接": "https://github.com/meteor-liu11/TarotReader_ClawBot",
       "投稿时间": "2026-12-24 11:45",
@@ -227,8 +223,7 @@
       "介绍": "https://github.com/lyuangg/dbtab-releases/releases <img width=\"1439\" height=\"899\" alt=\"截屏2026-12-24 16 41 19\" src=\"https://github.com/user-attachments/assets/99aeea9e-2b07-40ba-b4b6-9db3d5843e9d\" />",
       "正文": "\n\nhttps://github.com/lyuangg/dbtab-releases/releases\n\n\n<img width=\"1439\" height=\"899\" alt=\"截屏2026-12-24 16 41 19\" src=\"https://github.com/user-attachments/assets/99aeea9e-2b07-40ba-b4b6-9db3d5843e9d\" />",
       "链接": [
-        "https://github.com/lyuangg/dbtab-releases/releases",
-        "https://github.com/user-attachments/assets/99aeea9e-2b07-40ba-b4b6-9db3d5843e9d"
+        "https://github.com/lyuangg/dbtab-releases/releases"
       ],
       "项目链接": "https://github.com/lyuangg/dbtab-releases/releases",
       "投稿时间": "2026-12-24 11:54",
@@ -245,8 +240,7 @@
       "介绍": "项目名称：AI Chat Backup Manager 仓库地址：https://github.com/chy1145141919810/ai-chat-backup-manager 简介：防封号、只增不删的本地 AI 聊天记录保险库，把 Claude Code / Codex / Antigravity 的本地会话与 ChatGPT / Claude / Gemini 官方网页导出包统一归档到单个 SQLite 文件中。 核心特点： 数据库级防删触发器 + 源端已删保底标记，账号被封或本地清理后记录不丢； 支持中英文及两字中文词亚秒级全文检索（SQLite FTS5 trigram + CJK 二字索引）； 一键脱敏打包续聊 Markdown（自动遮盖 API Key、Token 和本机路径）； 零外网请求、凭据黑名单、跨平台定时静默同步与在线热备份，Release 提供免 Node.js 的自包含 Python wheel 安装包，支持中英文界面。",
       "正文": "- **项目名称**：AI Chat Backup Manager\n- **仓库地址**：https://github.com/chy1145141919810/ai-chat-backup-manager\n- **简介**：防封号、只增不删的本地 AI 聊天记录保险库，把 Claude Code / Codex / Antigravity 的本地会话与 ChatGPT / Claude / Gemini 官方网页导出包统一归档到单个 SQLite 文件中。\n- **核心特点**：\n  - 数据库级防删触发器 + 源端已删保底标记，账号被封或本地清理后记录不丢；\n  - 支持中英文及两字中文词亚秒级全文检索（SQLite FTS5 trigram + CJK 二字索引）；\n  - 一键脱敏打包续聊 Markdown（自动遮盖 API Key、Token 和本机路径）；\n  - 零外网请求、凭据黑名单、跨平台定时静默同步与在线热备份，Release 提供免 Node.js 的自包含 Python wheel 安装包，支持中英文界面。\n\n![主界面截图](https://raw.githubusercontent.com/chy1145141919810/ai-chat-backup-manager/main/docs/screenshots/main-dark.webp)",
       "链接": [
-        "https://github.com/chy1145141919810/ai-chat-backup-manager",
-        "https://raw.githubusercontent.com/chy1145141919810/ai-chat-backup-manager/main/docs/screenshots/main-dark.webp"
+        "https://github.com/chy1145141919810/ai-chat-backup-manager"
       ],
       "项目链接": "https://github.com/chy1145141919810/ai-chat-backup-manager",
       "投稿时间": "2026-12-24 11:56",
@@ -263,8 +257,7 @@
       "介绍": "解决什么问题 给客户交付网站时，确认和验收常靠聊天记录和口头确认。Capture Signoff 为自由职业者和代理机构做网站交付审批：截取截图证据，生成客户签收回执，只对改过的页面重新确认。 官网：https://capturesignoff.com/",
       "正文": "## 解决什么问题\n\n给客户交付网站时，确认和验收常靠聊天记录和口头确认。Capture Signoff 为自由职业者和代理机构做网站交付审批：截取截图证据，生成客户签收回执，只对改过的页面重新确认。\n\n官网：https://capturesignoff.com/\n\n![Capture Signoff](https://capturesignoff.com/og-capture-signoff.png)\n",
       "链接": [
-        "https://capturesignoff.com/",
-        "https://capturesignoff.com/og-capture-signoff.png"
+        "https://capturesignoff.com/"
       ],
       "项目链接": "https://capturesignoff.com/",
       "投稿时间": "2026-12-24 12:36",
@@ -281,11 +274,10 @@
       "介绍": "大家好，EdgeDock 是我一个人做的开源小工具（代码是和 AI 一起写的）。现在用的人还很少，发出来主要是想听听建议。 想解决的问题 我平时 Claude Code、Codex、Antigravity 一起开。最烦的是不知道谁在等我：经常切回某个窗口才发现，它早就停在那里等我点「允许」了。 它怎么做 屏幕边上一条细侧栏，每个会话一个书签，谁在干活、谁做完了、谁在等你，扫一眼就知道。 会话自动出现，原来的 App 照常用 Claude Code 和 Codex 要权限时，可以直接在侧栏允许或拒绝 三家的剩余额度和重置时间放在一起看 新加的功能：让三家 AI 一起做一个任务 跟正在做事的会话说一句「把 Codex 拉进来一起做」，它就成了主会话，负责拉人、派活。成员可以是 Claude、Codex 或 Antigravity，每个都有自己的会话，随时能点开单独聊。 可以分工合作、各干各的，也可以同一道题各做一遍，再讨论出最好的结果 项目用 Git 管理时，每个成员在自己的副本里改，不会互相覆盖 普通的权限请求先由主会话处理，删除、发布这类仍然由你决定 和 Orca 有什么不同 同类产品里，Orca 做得很好，功能也比我这个全得多。它是把各家 AI 放进它自己的应用里来用。而我有时候不想离开 Claude、Codex 这些原生 App，所以 EdgeDock 只在旁边加一条侧栏，活还是在原来的 App 里干。想要一个应用管全部，Orca 更合适；想留在原生 App 里，可以试试这个。 目前的不足 只支持 Apple 芯片的 Mac（macOS 13 以上） 没有苹果的付费签名，第一次打开会被系统拦一下，README 里写了怎么放行 想请教大家 1. 你同时开几个 AI 会话？「不知道谁在等我」对你来说是真问题吗？ 2. 你会让不同家的 AI 一起做一个任务吗？会怎么分工？ 3. 如果你试了又不想用，是卡在哪一步？ 我希望它能真的解决问题，批评也欢迎，直接在这里回复就行。 仓库（MIT）：https://github.com/z5396120-maker/edgedock",
       "正文": "大家好，EdgeDock 是我一个人做的开源小工具（代码是和 AI 一起写的）。现在用的人还很少，发出来主要是想听听建议。\n\n**想解决的问题**\n\n我平时 Claude Code、Codex、Antigravity 一起开。最烦的是不知道谁在等我：经常切回某个窗口才发现，它早就停在那里等我点「允许」了。\n\n**它怎么做**\n\n屏幕边上一条细侧栏，每个会话一个书签，谁在干活、谁做完了、谁在等你，扫一眼就知道。\n\n- 会话自动出现，原来的 App 照常用\n- Claude Code 和 Codex 要权限时，可以直接在侧栏允许或拒绝\n- 三家的剩余额度和重置时间放在一起看\n\n![演示](https://raw.githubusercontent.com/z5396120-maker/edgedock/main/docs/media/zh/overview.webp)\n\n**新加的功能：让三家 AI 一起做一个任务**\n\n跟正在做事的会话说一句「把 Codex 拉进来一起做」，它就成了主会话，负责拉人、派活。成员可以是 Claude、Codex 或 Antigravity，每个都有自己的会话，随时能点开单独聊。\n\n- 可以分工合作、各干各的，也可以同一道题各做一遍，再讨论出最好的结果\n- 项目用 Git 管理时，每个成员在自己的副本里改，不会互相覆盖\n- 普通的权限请求先由主会话处理，删除、发布这类仍然由你决定\n\n**和 Orca 有什么不同**\n\n同类产品里，[Orca](https://github.com/stablyai/orca) 做得很好，功能也比我这个全得多。它是把各家 AI 放进它自己的应用里来用。而我有时候不想离开 Claude、Codex 这些原生 App，所以 EdgeDock 只在旁边加一条侧栏，活还是在原来的 App 里干。想要一个应用管全部，Orca 更合适；想留在原生 App 里，可以试试这个。\n\n**目前的不足**\n\n- 只支持 Apple 芯片的 Mac（macOS 13 以上）\n- 没有苹果的付费签名，第一次打开会被系统拦一下，README 里写了怎么放行\n\n**想请教大家**\n\n1. 你同时开几个 AI 会话？「不知道谁在等我」对你来说是真问题吗？\n2. 你会让不同家的 AI 一起做一个任务吗？会怎么分工？\n3. 如果你试了又不想用，是卡在哪一步？\n\n我希望它能真的解决问题，批评也欢迎，直接在这里回复就行。\n\n仓库（MIT）：https://github.com/z5396120-maker/edgedock",
       "链接": [
-        "https://raw.githubusercontent.com/z5396120-maker/edgedock/main/docs/media/zh/overview.webp",
         "https://github.com/stablyai/orca",
         "https://github.com/z5396120-maker/edgedock"
       ],
-      "项目链接": "https://raw.githubusercontent.com/z5396120-maker/edgedock/main/docs/media/zh/overview.webp",
+      "项目链接": "https://github.com/stablyai/orca",
       "投稿时间": "2026-12-24 12:40",
       "本周最后评论": "2026-12-24 12:40",
       "评论数": 0,
@@ -301,7 +293,6 @@
       "正文": "https://github.com/ashuwhy/mcp-nap\n\n用 Rust 写的小工具，包装本地 stdio MCP 服务器，只有当 Claude Code、Cursor 或 VS Code 调用工具时才启动。4 个闲置的 npx 服务器，每个会话内存从 1124 MB 降到 8 MB。\n\n![](https://raw.githubusercontent.com/ashuwhy/mcp-nap/main/assets/demo.webp)\n\n\nhttps://github.com/user-attachments/assets/ebe97b5c-4145-4e8d-b359-2a406b7b6d03\n",
       "链接": [
         "https://github.com/ashuwhy/mcp-nap",
-        "https://raw.githubusercontent.com/ashuwhy/mcp-nap/main/assets/demo.webp",
         "https://github.com/user-attachments/assets/ebe97b5c-4145-4e8d-b359-2a406b7b6d03"
       ],
       "项目链接": "https://github.com/ashuwhy/mcp-nap",
@@ -321,9 +312,7 @@
       "链接": [
         "https://github.com/a8655099449/markLite",
         "https://a8655099449.github.io/markLite/",
-        "https://a8655099449.github.io/markLite/app/",
-        "https://raw.githubusercontent.com/a8655099449/markLite/main/docs/screenshots/hero-wysiwyg.png",
-        "https://raw.githubusercontent.com/a8655099449/markLite/main/docs/screenshots/feature-direct-preview.png"
+        "https://a8655099449.github.io/markLite/app/"
       ],
       "项目链接": "https://github.com/a8655099449/markLite",
       "投稿时间": "2026-12-24 14:03",
@@ -341,9 +330,7 @@
       "正文": "- 网址：[nav.imbingo.top](https://nav.imbingo.top/?ref=ruanyf-weekly)\n- 仓库：https://github.com/bingoYB/website-navigation （MIT 协议）\n\n仙人指路是一个中文网址导航站。首页是一幅山水画，天色随你当地的时间变化，分晨曦、白昼、暮色、夜色四种，夜色就是深色主题；画里还有月相、节气诗句和随季节变化的飘落物。\n\n- 收录 700 多个实用网站，分为工具、开发、设计、知识、资讯、生活、娱乐 7 类\n- 每天自动检查链接，持续打不开的网站会标记失效，恢复后自动取消\n- 任何页面按 `⌘K`（Windows 为 `Ctrl K`）就能查找网站\n- 常用网站可以自己增删和排序，默认只保存在浏览器里\n- 免费，无需注册；也可以部署到自己的 Cloudflare Workers\n\n![白天的首页：山水背景上是时钟、搜索框和常用网站](https://raw.githubusercontent.com/bingoYB/website-navigation/704805118ea98de6f069f46d01a78caf2a263380/.github/readme/home-light.webp)\n\n![夜晚的首页](https://raw.githubusercontent.com/bingoYB/website-navigation/704805118ea98de6f069f46d01a78caf2a263380/.github/readme/home-dark.webp)\n",
       "链接": [
         "https://nav.imbingo.top/?ref=ruanyf-weekly",
-        "https://github.com/bingoYB/website-navigation",
-        "https://raw.githubusercontent.com/bingoYB/website-navigation/704805118ea98de6f069f46d01a78caf2a263380/.github/readme/home-light.webp",
-        "https://raw.githubusercontent.com/bingoYB/website-navigation/704805118ea98de6f069f46d01a78caf2a263380/.github/readme/home-dark.webp"
+        "https://github.com/bingoYB/website-navigation"
       ],
       "项目链接": "https://nav.imbingo.top/?ref=ruanyf-weekly",
       "投稿时间": "2026-12-24 14:07",
@@ -361,8 +348,6 @@
       "正文": "网址：[https://brew.hua.me](https://brew.hua.me)\n仓库：[https://github.com/kisexu/brew-finder](https://github.com/kisexu/brew-finder)\n\n\n我自己习惯使用 Homebrew 管理 MacOS 上的命令包和应用。\n\n虽然很多应用在下载安装文档中会提供 brew 命令，但是还有大量的有 brew 安装源的包及应用并未直接在网站里声明相关安装方式。这时，就需要自己使用 brew search命令搜索，并要判断搜索结果是不是自己想要的应用。即使现在有了官方的 Homebrew GUI 应用，搜索这步操作仍不可避免。\n\n<img width=\"618\" height=\"237\" alt=\"9Tj7eOCnRyn0bBdIuSlESb5GuQnpZvmQL9BkYRFL\" src=\"https://github.com/user-attachments/assets/2d559af7-d1c2-4aac-810c-1df0cab1b95d\" />\n\n所以我开发了这个浏览器扩展 —— Brew Finder\n\n安装这个扩展后，当你访问包含 Homebrew 源应用的网站时，就可以看到当前网站有几个 brew 包，并能获取对应的安装命令。比如这款 Git 客户端（Fork），并未在官网上声明 Homebrew 安装方式，你也可以通过 Brew Finder 获取相应的安装命令。\n\n<img width=\"1022\" height=\"456\" alt=\"6PAHKtBtgzj750DymnD5LBfLkMkGXqIohsYdIJTp\" src=\"https://github.com/user-attachments/assets/9576d358-4a2c-44b2-9438-b743a249b5db\" />\n\n目前扩展已经上线 [Chrome Webstore](https://chromewebstore.google.com/detail/brew-finder/kjcbapmmfbemenipkkbiblaifanjljbo) ，你也可以访问 [Brew Finder 的介绍页面](https://brew.hua.me/) 和 [Github项目](https://github.com/kisexu/brew-finder) 查看更详细的内容。\n\n值得一提的是 Brew Finder 没有使用动态获取数据源，无需额外网络权限。所有 brew 源数据是定期自动清洗更新内嵌在扩展包内，由 Chrome Webstore 审核后自动更新。",
       "链接": [
         "https://github.com/kisexu/brew-finder](https://github.com/kisexu/brew-finder)",
-        "https://github.com/user-attachments/assets/2d559af7-d1c2-4aac-810c-1df0cab1b95d",
-        "https://github.com/user-attachments/assets/9576d358-4a2c-44b2-9438-b743a249b5db",
         "https://chromewebstore.google.com/detail/brew-finder/kjcbapmmfbemenipkkbiblaifanjljbo",
         "https://brew.hua.me/",
         "https://github.com/kisexu/brew-finder"
@@ -425,15 +410,7 @@
       "正文": "项目地址：https://github.com/tomiaa12/Multara\n官网：https://tomiaa12.github.io/Multara/\n\n# [Multara](https://tomiaa12.github.io/Multara/)\n\n最近在折腾各种 AI Coding 工具，用过不少 Agent CLI 统一管理类的软件。\n\n但在实际在公司内开发全栈需求，使用的这些软件遇到的一些问题：\n\n1. 大多数都是类似 codex、claude desktop 的对话界面，在一些复杂需求没有像 cursor 一样有编辑器\n2. 这些agent开发软件大多数是纯对话甚至终端，修改了代码没有像 cursor 一样对代码改动的块进行审查保留或撤销，git 的操作也没有类似 VSCode 的界面化操作方便\n3. 但使用 cursor 开发一个需求需要创建一个窗口或工作区，管理起来很不方便\n4. 在遇到一个 git 仓库会有多个需求并行开发，或一个需求对应多个项目，没有按需求维度来创建 worktree 的管理\n5. 很多 coding 软件没有类似 cursor 一样每一次发送，AI 修改的代码能按代码段进行保留或撤销的 diff 检查\n## Multara 想解决什么问题？\n\n可以把多个本地仓库或文件夹关联到同一个需求中。\n\n一个需求可以涉及前端、后端、服务端等多个项目，再把不同工作交给不同的 Agent 并行处理。\n\nGit 项目支持 Worktree 隔离，让不同任务可以在独立的工作目录中执行，减少代码相互影响。\n\n![需求](https://tomiaa12.github.io/Multara/shots/zh-CN/projects.png)\n\n也有 cursor 一样的界面\n\n![需求](https://tomiaa12.github.io/Multara/shots/zh-CN/workbench.png)\n\n也可以纯对话形式\n\n![需求](https://tomiaa12.github.io/Multara/shots/zh-CN/projects-chat.png)\n\n## 任务\n\n在不是开发一个需求时，并不需要对项目进行开发，可能是生成一个文档或看一个 bug\n\n![multara 任务](https://tomiaa12.github.io/Multara/shots/zh-CN/tasks.png)\n\n## 支持可复用的智能体角色和小队\n\n很多软件都有也不做过多介绍\n\n![小队&智能体](https://tomiaa12.github.io/Multara/shots/zh-CN/squad.png)\n\n## Skills 和 MCP 统一管理\n\n除了管理 multara 的 skills 或 MCP，你也可以直接使用电脑中其他开发工具的 skills 和 MCP，也可以把 cursor、Claude 的 skills、MCP 一键迁移到 multara，也可以复制到其他的 agent 工具目录\n\n![skills\\&mcp](https://tomiaa12.github.io/Multara/shots/zh-CN/skills-copy.png)\n\n## 不局限于一台电脑和一个桌面窗口\n\n除了本机使用，也支持另一台电脑 multara 联机\n\n也支持另一台设备 iOS、iPad 浏览器访问\n\n![多设备](https://tomiaa12.github.io/Multara/shots/zh-CN/device-host.png)\n\n## 集成\n\n也可以通过飞书、Slack、微信、钉钉等渠道集成，在飞书 微信 QQ 对话调用 multara\n\n可以对不同的人配置不同的智能体和权限\n\n![集成](https://tomiaa12.github.io/Multara/shots/zh-CN/channels.png)\n\n## 结语\n\n目前 Multara 还在持续迭代，很多功能也在不断完善。\n\n如果你也在使用多个 AI Coding 工具，欢迎体验和交流。\n\n官网：<https://tomiaa12.github.io/Multara/>\n\nGitHub：<https://github.com/tomiaa12/Multara>\n\n欢迎 Star、提 Issue，也欢迎提出你认为应该加入的功能。\n\n这是一个独立开发项目，希望能和大家一起把它做得更好。\n",
       "链接": [
         "https://github.com/tomiaa12/Multara",
-        "https://tomiaa12.github.io/Multara/",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/projects.png",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/workbench.png",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/projects-chat.png",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/tasks.png",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/squad.png",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/skills-copy.png",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/device-host.png",
-        "https://tomiaa12.github.io/Multara/shots/zh-CN/channels.png"
+        "https://tomiaa12.github.io/Multara/"
       ],
       "项目链接": "https://github.com/tomiaa12/Multara",
       "投稿时间": "2026-12-24 15:12",
@@ -450,8 +427,7 @@
       "介绍": "https://github.com/DhanushKenkiri/ctrlwhy 代码库里总有一行看起来没用、其实有原因的代码。有人删掉它，老 bug 就回来了。 Ctrl+Why 会读 git 历史和 PR（支持 GitHub 和 GitLab），告诉你这行代码为什么在那里，直接引用作者当时写的原话。 不用安装就能试：在 GitHub 上打开任意一行代码的链接，把网址里的 github.com 换成 ctrlwhy.web.app。 完整版有命令行（npm install -g ctrlwhy）、VS Code 扩展和 MCP 服务器。在本地运行，不用注册，不用 AI 模型，MIT 协议。",
       "正文": "https://github.com/DhanushKenkiri/ctrlwhy\n\n代码库里总有一行看起来没用、其实有原因的代码。有人删掉它，老 bug 就回来了。\n\nCtrl+Why 会读 git 历史和 PR（支持 GitHub 和 GitLab），告诉你这行代码为什么在那里，直接引用作者当时写的原话。\n\n不用安装就能试：在 GitHub 上打开任意一行代码的链接，把网址里的 `github.com` 换成 `ctrlwhy.web.app`。\n\n![](https://ctrlwhy.web.app/img/try.gif)\n\n完整版有命令行（`npm install -g ctrlwhy`）、VS Code 扩展和 MCP 服务器。在本地运行，不用注册，不用 AI 模型，MIT 协议。\n",
       "链接": [
-        "https://github.com/DhanushKenkiri/ctrlwhy",
-        "https://ctrlwhy.web.app/img/try.gif"
+        "https://github.com/DhanushKenkiri/ctrlwhy"
       ],
       "项目链接": "https://github.com/DhanushKenkiri/ctrlwhy",
       "投稿时间": "2026-12-24 15:40",
@@ -469,10 +445,7 @@
       "正文": "## 项目名称：AI Price Memory\n\n### 简介\n\n[AI Price Memory（ai.pricememo.cn）](https://ai.pricememo.cn/) 是一个**基于 MIT 协议开源的 AI 订阅公开报价聚合与 API 中转站实测监控平台**。\n\n面对市面上五花八门的 ChatGPT、Claude、Gemini、Grok、Cursor 第三方订阅渠道与 API 中转站，很多人常遇到**低价体验号混充月付、号池伪装独享、中转站悄悄降智或假缓存**等踩坑问题。本项目通过自动化采集与标准化清洗，把分散在公开店铺中的报价整理成可对比、可追溯来源的公开目录，同时对 API 中转站进行每小时真实模型探活与画作实测。\n\n> 说明：本站仅聚合无需登录即可访问的公开报价信息，**不参与交易、不代收款、不对第三方商家背书**，每条报价均保留原站链接与观测时间，方便购买前自行核对。\n\n### 核心功能\n\n- **口径区分的可比报价目录**：自动区分「标准订阅 / 官方直充 / 成品账号 / 半成品号 / 共享号池 / 体验号 / 中转服务」，只用可直接比较的同口径有货报价计算主最低价，并识别异常低价，避免“1 天租号”或引流价污染行情。\n- **90 天价格趋势与同款聚合同屏比价**：按标题、交付形态、周期与质保生成同款指纹，默认折叠跨店铺重复条目；支持按品牌、套餐档位、来源平台、交付方式、月付、质保、自动发货等维度组合筛选，并查看 7/30/90 天历史价格与库存走势。\n- **店铺客观信号与公开纠错**：提供店铺收录天数、报价存活中位数、近 30 天上新/下架与调价频率、异常低价占比等纯客观统计（不合成主观看板分），并支持用户公开纠错与商家回应。\n- **API 中转站每小时探活与「鹈鹕测智」**：实时追踪中转站的响应总耗时、站点 PING、7 天可用率、首字延迟 P50 与 **24 小时重复输入缓存命中率（Prompt Cache）**；并每小时调用模型生成「鹈鹕骑自行车」SVG 2D 动画（近 7 天画作可在沙箱内全屏回看），直观检验是否降智或套壳。\n- **实用工具与开放数据协议**：\n  - 内置降价榜、Team 车提醒、每周价格周报、在线 2FA 验证器、订阅 vs API 成本计算器、AI 模型对比与 Skills 技能库。\n  - 提供只读公开 REST API、免账号价格监控 Atom Feed（`/api/v1/watch.atom`），以及面向 AI Agent 的 `/.well-known/price-radar.json` 与不可变静态 JSON 快照流（`/data/latest.json`）。\n\n### 当前覆盖范围（实时快照）\n\n- **来源店铺**：1,055 家公开店铺（覆盖链动小铺、云猫寄售、16688、卡密小店、Dujiao-Next、Merchant JSON Feed 及独立站）\n- **标准产品与报价**：72 个公开标准产品目录，43,500+ 条公开报价（其中 2.7 万+ 条实时有货），覆盖 OpenAI（ChatGPT Plus / Pro / Business / Go / API）、Claude（Pro / Max / Team）、Gemini（Plus / Pro / Ultra）、Grok、Cursor、X 等主流 AI 品牌及邮箱、接码、虚拟卡等配套类目\n- **API 中转站监控**：35 个中转站持续每小时探活\n\n### 技术栈\n\n- **前端**：Next.js 15、React 19、Tailwind CSS 4\n- **后端与数据管道**：FastAPI、SQLAlchemy 2、PostgreSQL 16、Playwright + SQLite 原子快照同步，支持 Docker Compose 一键自部署\n\n### 相关链接\n\n- 在线站点：https://ai.pricememo.cn/\n\n<img width=\"1024\" height=\"640\" alt=\"01-homepage\" src=\"https://github.com/user-attachments/assets/ee990850-32f5-4489-a2e1-0e3d828adb3a\" />\n\n<img width=\"1024\" height=\"640\" alt=\"02-product-compare\" src=\"https://github.com/user-attachments/assets/8d306c4d-0818-4ec6-8320-1b0dc34018f0\" />\n\n- 中转站监控与「鹈鹕测智」：https://ai.pricememo.cn/relays\n\n<img width=\"1024\" height=\"640\" alt=\"03-relay-pelican-monitor\" src=\"https://github.com/user-attachments/assets/099168e4-6efe-4328-b813-ce1827a1094c\" />\n\n- 开发者 API 与 Agent 快照说明：https://ai.pricememo.cn/developers\n- 开源仓库（MIT）：https://github.com/BeterXie/ai_price_radar\n\n---\n\n### 附：周刊推荐语（供参考）\n\n**[AI Price Memory](https://ai.pricememo.cn/)**（[GitHub](https://github.com/BeterXie/ai_price_radar)）\n\n一个开源的 AI 订阅报价聚合与 API 中转站监控平台。它聚合了上千家公开店铺的 4.3 万多条 ChatGPT / Claude / Gemini / Cursor 等报价，按交付形态区分可比价并追踪 90 天趋势；还每小时对 35 个 API 中转站做可用率、首字延迟、Prompt Cache 缓存命中率检测以及「鹈鹕骑自行车」SVG 实测，并提供开放只读 API 和免登录 Atom 降价订阅。\n",
       "链接": [
         "https://ai.pricememo.cn/",
-        "https://github.com/user-attachments/assets/ee990850-32f5-4489-a2e1-0e3d828adb3a",
-        "https://github.com/user-attachments/assets/8d306c4d-0818-4ec6-8320-1b0dc34018f0",
         "https://ai.pricememo.cn/relays",
-        "https://github.com/user-attachments/assets/099168e4-6efe-4328-b813-ce1827a1094c",
         "https://ai.pricememo.cn/developers",
         "https://github.com/BeterXie/ai_price_radar",
         "https://ai.pricememo.cn/)**（[GitHub](https://github.com/BeterXie/ai_price_radar)）"
@@ -493,9 +466,7 @@
       "正文": "- 项目地址：https://github.com/ytton/AudioDesk （MIT 协议，免费）\n- 平台：Windows，安装包约 5.5 MB，模型按需下载\n\nAudioDesk 是一个在自己电脑上运行的音频工作台，底层用的是开源推理引擎 [audio.cpp](https://github.com/0xShug0/audio.cpp)。\n\n**它想解决什么**\n\nAI 助手能写代码、能写文章，却发不出声音。把 README 里的一段话复制给 Claude Code、Codex 这类支持 MCP 的助手，它会自己装好软件、按显卡选引擎、下载模型，之后你直接说「给这段文案配个音」「写首歌」就行。助手做的每一条结果都会出现在软件里，可以试听、修改、重做。\n\n不用 AI 助手，也可以当普通桌面软件手动操作。\n\n**能做什么**\n\n- 配音：内置音色、克隆音色，或用一句话描述设计一个新声音\n- 音乐：写歌、翻唱，歌词跟随播放，外语歌词可一键翻译，也能训练自己的 LoRA\n- 音效：用文字描述生成\n- 音频处理：转文字、人声分离、降噪、声音转换\n\n![工作台](https://raw.githubusercontent.com/ytton/AudioDesk/master/docs/images/workspace.webp)\n\n![语音创作](https://raw.githubusercontent.com/ytton/AudioDesk/master/docs/images/speech.webp)\n\n**先说清楚**\n\n- 目前只支持 Windows；训练需要 NVIDIA 显卡，写歌也建议有一块\n- 各个模型沿用原作者的协议，有些不能商用，使用前请先看说明\n- 克隆声音请只用你有权使用的录音\n\n欢迎试用和提 issue。\n",
       "链接": [
         "https://github.com/ytton/AudioDesk",
-        "https://github.com/0xShug0/audio.cpp",
-        "https://raw.githubusercontent.com/ytton/AudioDesk/master/docs/images/workspace.webp",
-        "https://raw.githubusercontent.com/ytton/AudioDesk/master/docs/images/speech.webp"
+        "https://github.com/0xShug0/audio.cpp"
       ],
       "项目链接": "https://github.com/ytton/AudioDesk",
       "投稿时间": "2026-12-24 15:52",
@@ -530,8 +501,7 @@
       "正文": "- **项目地址**：https://github.com/loubaji083-rgb/ai-burn-audit\n- **开源协议**：MIT\n- **一句话简介**：零第三方依赖、纯本地只读的 AI 编程花费法医工具，帮 Claude Code / Codex 开发者查清“冤枉钱”烧在哪，并一秒实测 API 中转站是否静默丢弃 Prompt Cache。\n\n### 解决的痛点与核心亮点\n\n1. **不只记账，更查“冤枉钱”根因**：只读解析本机 Claude Code（`~/.claude/projects`）与 Codex（`~/.codex/sessions`）日志，通过 5 条确定性规则量化 5 类典型浪费——中转站静默丢缓存、5 分钟 TTL 闲置重铸、超长会话滚雪球、MCP 静态上下文税（同时检出 Windows 裸 `npx` 缺 `cmd /c` 与明文密钥风险）以及 5 小时滚动限流高峰，并支持自定义人民币汇率（`--rate`）与中转站计费倍率（`--multiplier`）。\n2. **中转站 Prompt Cache 真伪探针（`probe`）**：默认完全不发网；用户主动调用时发送 2 笔极小 `max_tokens: 16` 请求（携带 `cache_control: ephemeral`），实测第 2 笔是否真实返回 `cache_read_input_tokens > 0` 与 TTFT 延迟变化，同时提供 `--mock` 离线演练模式，密钥绝不落盘、不回显。\n3. **零依赖、自动脱敏与零门槛体验**：基于 Node.js >= 18 原生 ESM，无任何第三方运行时依赖（无需 `npm install`）；内置本地 Web 仪表盘（暗黑/暖纸双主题、中英双语）、`.claudeignore` 只读瘦身处方，以及一键导出的脱敏 SVG 体检成绩单（自动遮蔽本机路径、API Key 与邮箱）；附带 `--demo` 离线演示数据，克隆后 1 秒即可运行体验。\n\n### 快速体验\n\n```bash\ngit clone https://github.com/loubaji083-rgb/ai-burn-audit.git\ncd ai-burn-audit\nnode bin/cli.js audit --demo\nnode bin/cli.js web --demo\n```\n\n![ai-burn-audit 脱敏体检成绩单](https://raw.githubusercontent.com/loubaji083-rgb/ai-burn-audit/main/assets/demo-card-zh.svg)\n\n@loubaji083-rgb 投稿\n",
       "链接": [
         "https://github.com/loubaji083-rgb/ai-burn-audit",
-        "https://github.com/loubaji083-rgb/ai-burn-audit.git",
-        "https://raw.githubusercontent.com/loubaji083-rgb/ai-burn-audit/main/assets/demo-card-zh.svg"
+        "https://github.com/loubaji083-rgb/ai-burn-audit.git"
       ],
       "项目链接": "https://github.com/loubaji083-rgb/ai-burn-audit",
       "投稿时间": "2026-12-24 16:04",
@@ -550,7 +520,6 @@
       "链接": [
         "https://kamilkrzywanski.github.io/barleader/",
         "https://github.com/kamilkrzywanski/barleader",
-        "https://raw.githubusercontent.com/kamilkrzywanski/barleader/master/docs/images/comparison.jpg",
         "https://doi.org/10.5220/0002811600050011)（CC",
         "https://github.com/zxing-cpp/zxing-cpp",
         "https://github.com/kamilkrzywanski/barleader#accuracy",
@@ -573,7 +542,6 @@
       "正文": "我是 AgentRewind 的维护者，想向周刊推荐一个 MIT 开源的小工具。\n\n假如 Codex 连续改了几版搜索函数，你想拿回中间那一版的某一行，却没有对应的 Git 提交，可以先查查本机还在的会话记录。\n\n[在线示例](https://zwz18906910826-ship-it.github.io/AgentRewind/)里有个具体例子。点「查看一行被删掉的代码」，再点「查看补丁」，就能看到原来的一行判断被替换成了哪两行。\n\n![合成示例中的旧搜索条件和替换内容](https://raw.githubusercontent.com/zwz18906910826-ship-it/AgentRewind/v0.3.0/assets/removed-line.png)\n\n查自己的会话时，下载单文件 HTML，用本地浏览器打开一份 Codex JSONL 即可。Windows 版还能跨会话搜索、比较版本和批量导出。两版都只导出副本，不执行历史命令。日志里只有补丁时，能找到的可能就只是几行，已经丢失的日志也无法复原。\n\n[项目源码和中文说明](https://github.com/zwz18906910826-ship-it/AgentRewind/blob/main/README.zh-CN.md) · [下载](https://github.com/zwz18906910826-ship-it/AgentRewind/releases/tag/v0.3.0)\n\n如果有读者用自己的会话试过，欢迎只说是找回了、只找到片段，还是没找到。请不要公开真实日志、路径、代码或密钥。",
       "链接": [
         "https://zwz18906910826-ship-it.github.io/AgentRewind/",
-        "https://raw.githubusercontent.com/zwz18906910826-ship-it/AgentRewind/v0.3.0/assets/removed-line.png",
         "https://github.com/zwz18906910826-ship-it/AgentRewind/blob/main/README.zh-CN.md",
         "https://github.com/zwz18906910826-ship-it/AgentRewind/releases/tag/v0.3.0"
       ],
@@ -592,8 +560,7 @@
       "介绍": "https://github.com/superaligned-to/superaligned 同时用 Claude Code 和 Codex 的时候，有个问题很烦：在一个工具里说过的事，另一个工具完全不知道，每次都要重新解释一遍。 Superaligned 让它们共用一份记忆。比如在 Claude Code 里说一句\"下午 6 点前不要跑数据库迁移，结账会出问题\"，之后在 Codex 里问\"现在下午 2 点，可以跑迁移吗？\"，它会直接回答：不行，等到 6 点以后。 上面是真实录屏，只剪掉了等待时间。 默认在自己的电脑上运行，不用注册，也不用 API key 查找记忆时不调用模型 事情变了可以更正，旧的内容仍保留在历史里 支持 Claude Code、Codex、Cursor、OpenCode、Hermes、OpenClaw 等工具 用 Rust 写的，MIT 协议，支持 macOS、Linux 和 Windows。",
       "正文": "https://github.com/superaligned-to/superaligned\n\n同时用 Claude Code 和 Codex 的时候，有个问题很烦：在一个工具里说过的事，另一个工具完全不知道，每次都要重新解释一遍。\n\nSuperaligned 让它们共用一份记忆。比如在 Claude Code 里说一句\"下午 6 点前不要跑数据库迁移，结账会出问题\"，之后在 Codex 里问\"现在下午 2 点，可以跑迁移吗？\"，它会直接回答：不行，等到 6 点以后。\n\n![](https://raw.githubusercontent.com/superaligned-to/superaligned/main/assets/demo.gif)\n\n上面是真实录屏，只剪掉了等待时间。\n\n- 默认在自己的电脑上运行，不用注册，也不用 API key\n- 查找记忆时不调用模型\n- 事情变了可以更正，旧的内容仍保留在历史里\n- 支持 Claude Code、Codex、Cursor、OpenCode、Hermes、OpenClaw 等工具\n\n用 Rust 写的，MIT 协议，支持 macOS、Linux 和 Windows。\n",
       "链接": [
-        "https://github.com/superaligned-to/superaligned",
-        "https://raw.githubusercontent.com/superaligned-to/superaligned/main/assets/demo.gif"
+        "https://github.com/superaligned-to/superaligned"
       ],
       "项目链接": "https://github.com/superaligned-to/superaligned",
       "投稿时间": "2026-12-24 17:05",
@@ -664,10 +631,9 @@
       "介绍": "同时开着 ChatGPT、Claude、Gemini 的时候，常常是回头一看才发现，某个对话十分钟前就回答好了，或者它停下来问了你一个问题，一直在那儿等着。 AgentJump 把这些对话排进同一个看板和 Mac 的刘海：红色和紫色在等你，黄色还在忙，绿色已经好了，点一下就回到那个对话。浏览器标签页（Safari、Chrome）、桌面 App、Cowork 任务，以及 Claude Code、Codex 等写代码的工具都支持，另有搭配使用的 iPhone 版。 不开源。Mac 版免费下载，需要 macOS 14 或更高版本 官网列出的 Pro 订阅还没有开卖，目前所有功能都可以免费使用。开卖以后，免费版照样能看到所有对话的状态、额度和通知，只是“点一下直接打开对话”限看板最上面的两个，刘海灯光只有两种效果；订阅上线之前就在用的老用户，永久享有完整功能 只读取对话的标题、状态和用量，没有统计分析或跟踪 https://agentjump.app/zh-hans/",
       "正文": "同时开着 ChatGPT、Claude、Gemini 的时候，常常是回头一看才发现，某个对话十分钟前就回答好了，或者它停下来问了你一个问题，一直在那儿等着。\n\nAgentJump 把这些对话排进同一个看板和 Mac 的刘海：红色和紫色在等你，黄色还在忙，绿色已经好了，点一下就回到那个对话。浏览器标签页（Safari、Chrome）、桌面 App、Cowork 任务，以及 Claude Code、Codex 等写代码的工具都支持，另有搭配使用的 iPhone 版。\n\n![AgentJump](https://agentjump.app/claude/og-zh-Hans.jpg)\n\n- 不开源。Mac 版免费下载，需要 macOS 14 或更高版本\n- 官网列出的 Pro 订阅还没有开卖，目前所有功能都可以免费使用。开卖以后，免费版照样能看到所有对话的状态、额度和通知，只是“点一下直接打开对话”限看板最上面的两个，刘海灯光只有两种效果；订阅上线之前就在用的老用户，永久享有完整功能\n- 只读取对话的标题、状态和用量，没有统计分析或跟踪\n\nhttps://agentjump.app/zh-hans/\n",
       "链接": [
-        "https://agentjump.app/claude/og-zh-Hans.jpg",
         "https://agentjump.app/zh-hans/"
       ],
-      "项目链接": "https://agentjump.app/claude/og-zh-Hans.jpg",
+      "项目链接": "https://agentjump.app/zh-hans/",
       "投稿时间": "2026-12-24 19:05",
       "本周最后评论": "2026-12-24 19:05",
       "评论数": 0,
@@ -699,11 +665,10 @@
       "介绍": "学单片机，光看代码不知道电路里发生了什么；手边没有开发板，又没法动手。εmul 想解决这个问题：在网页上放一块开发板，连上 LED、屏幕、传感器，拖入固件运行，就能看到电流怎么流、波形怎么变。 在线体验：https://emul.digituni.org 源码：https://github.com/ChernihivPolytechnicNationalUniversity/emul （Apache-2.0） 直接运行 STM32CubeIDE 编译出的 .elf、Arduino 程序和 PIC 的 .hex，固件不用改 芯片外面的电路实时求解，可以接 LED、74HC595、LCD、超声波传感器等元件 自带示波器和逻辑分析仪 输出短路、电源接反、给 GPIO 加 12 V，都会看到相应的后果 可以把电路分享成链接，多人实时一起编辑 我是作者之一，来自乌克兰切尔尼戈夫理工大学。最想听的反馈是：你常用的哪块板子或哪个外设还缺。",
       "正文": "学单片机，光看代码不知道电路里发生了什么；手边没有开发板，又没法动手。εmul 想解决这个问题：在网页上放一块开发板，连上 LED、屏幕、传感器，拖入固件运行，就能看到电流怎么流、波形怎么变。\n\n![εmul](https://github.com/ChernihivPolytechnicNationalUniversity/emul/raw/main/.github/assets/hero.webp)\n\n在线体验：https://emul.digituni.org\n源码：https://github.com/ChernihivPolytechnicNationalUniversity/emul （Apache-2.0）\n\n- 直接运行 STM32CubeIDE 编译出的 .elf、Arduino 程序和 PIC 的 .hex，固件不用改\n- 芯片外面的电路实时求解，可以接 LED、74HC595、LCD、超声波传感器等元件\n- 自带示波器和逻辑分析仪\n- 输出短路、电源接反、给 GPIO 加 12 V，都会看到相应的后果\n- 可以把电路分享成链接，多人实时一起编辑\n\n我是作者之一，来自乌克兰切尔尼戈夫理工大学。最想听的反馈是：你常用的哪块板子或哪个外设还缺。",
       "链接": [
-        "https://github.com/ChernihivPolytechnicNationalUniversity/emul/raw/main/.github/assets/hero.webp",
         "https://emul.digituni.org",
         "https://github.com/ChernihivPolytechnicNationalUniversity/emul"
       ],
-      "项目链接": "https://github.com/ChernihivPolytechnicNationalUniversity/emul/raw/main/.github/assets/hero.webp",
+      "项目链接": "https://emul.digituni.org",
       "投稿时间": "2026-12-24 19:49",
       "本周最后评论": "2026-12-24 19:49",
       "评论数": 0,
@@ -719,10 +684,7 @@
       "正文": "Tentako 是一款漂亮的开源 GitHub 安卓客户端，用来替代官方 App。收件箱、代码审查、Issue、代码和 Actions 都在一个应用里，界面由你决定。\n\n- 好看也好玩：划掉一条通知，它会碎成一片彩色小方块\n- 随你布置：拖动标签页，自己搭建桌面小组件，还有 Catppuccin、Nord、Tokyo Night 等主题\n- 真的能干活：逐行审查 PR、编辑代码、实时查看 Actions 的运行进度\n- 看过的内容离线也能打开\n- 自由开源（FOSS），支持简体中文\n\n不登录也可以用演示模式先看看。\n\nGitHub：https://github.com/ProfessorEngineergit/tentako\n官网：https://tentako.org\n\n许可证：GPL-3.0。我不会中文，这段文字是翻译的，如有不通顺的地方请见谅。\n\n![Inbox](https://raw.githubusercontent.com/ProfessorEngineergit/tentako/main/docs/screenshots/inbox.png)\n![Diff](https://raw.githubusercontent.com/ProfessorEngineergit/tentako/main/docs/screenshots/diff.png)\n![Widgets](https://raw.githubusercontent.com/ProfessorEngineergit/tentako/main/docs/screenshots/widgets.png)\n",
       "链接": [
         "https://github.com/ProfessorEngineergit/tentako",
-        "https://tentako.org",
-        "https://raw.githubusercontent.com/ProfessorEngineergit/tentako/main/docs/screenshots/inbox.png",
-        "https://raw.githubusercontent.com/ProfessorEngineergit/tentako/main/docs/screenshots/diff.png",
-        "https://raw.githubusercontent.com/ProfessorEngineergit/tentako/main/docs/screenshots/widgets.png"
+        "https://tentako.org"
       ],
       "项目链接": "https://github.com/ProfessorEngineergit/tentako",
       "投稿时间": "2026-12-24 21:53",
