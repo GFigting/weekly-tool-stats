@@ -218,6 +218,7 @@
       '<button type="button" id="sync-import-btn" class="sync-btn ghost">导入</button></div>' +
       '<input id="sync-import" type="file" accept="application/json" hidden>' +
       '<button type="button" id="sync-code-copy" class="sync-btn ghost wide">复制同步码</button>' +
+      '<button type="button" id="sync-code-paste" class="sync-btn ghost wide">粘贴同步码</button>' +
       '<p class="sync-hint" id="sync-hint">跨设备：连接同一个 Gist，或复制同步码到另一台设备导入。</p>';
     rail.appendChild(panel);
 
@@ -271,6 +272,16 @@
       } catch (error) {
         window.prompt('复制下面的同步码：', code);
       }
+    });
+    panel.querySelector('#sync-code-paste').addEventListener('click', () => {
+      const code = window.prompt('粘贴另一台设备复制的同步码：');
+      if (!code) return;
+      try {
+        const merged = mergeMarks(fromCode(code));
+        query(false);
+        scheduleSync();
+        setSyncStatus(merged ? '已合并同步码' : '同步码没有新的记录', 'ok');
+      } catch (error) { setSyncStatus('同步码无效', 'error'); }
     });
 
     if (sync.token) {
