@@ -520,7 +520,8 @@ for ($rowIndex = 0; $rowIndex -lt $sortedCatRows.Count; $rowIndex++) {
 }
 $catalogIndex = [ordered]@{ icons = $iconMap; todayIcon = $todayIconHtml; weekIcon = $weekIconHtml; rows = @($catalogRows | ForEach-Object { $_ }) }
 ConvertTo-Json -InputObject $catalogIndex -Depth 6 | Set-Content (Join-Path $docs 'catalog.json') -Encoding utf8
-AddLine '</div><p class="homepage-limit" id="homepage-limit">首页按页浏览全部 ' + $catRows.Count + ' 条自荐投稿，每页 60 条；完整正文与历史项目也可打开 <a href="reports/2026-tools.html" target="_blank" rel="noopener">年度完整目录 ↗</a>。</p><div class="empty-state" id="empty-state">没有匹配结果。清除筛选，或试试更短的关键词。</div></div></div></section>'
+$homepageLimitText = "</div><p class=`"homepage-limit`" id=`"homepage-limit`">首页按页浏览全部 $($catRows.Count) 条自荐投稿，每页 60 条；完整正文与历史项目也可打开 <a href=`"reports/2026-tools.html`" target=`"_blank`" rel=`"noopener`">年度完整目录 ↗</a>。</p><div class=`"empty-state`" id=`"empty-state`">没有匹配结果。清除筛选，或试试更短的关键词。</div></div></div></section>"
+AddLine $homepageLimitText
 
 # 辅助信息：归档与数据口径下沉
 AddLine '<div class="support-sections"><section id="reports" class="support-section"><h2>周报归档</h2><ul class="report-list">'
