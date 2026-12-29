@@ -94,6 +94,9 @@ function New-RssContentFromPeriodData($pd, [string]$baseUrl) {
   [void]$sb.AppendLine('<style>.rt{background:#fff;border:1px solid #dce4e9;border-radius:12px;padding:14px;margin:0 0 12px;overflow:hidden}.rt-top{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.rt-cat{display:inline-flex;align-items:center;gap:4px;background:#e6f3f0;color:#0f7a72;font-size:11px;font-weight:750;border-radius:6px;padding:4px 8px}.rt-status{font-size:10px;border-radius:999px;padding:4px 9px;font-weight:650}.rt-st-manual{background:#e8f4e3;color:#2e6d33}.rt-st-auto{background:#fdf1e6;color:#a8551e}.rt-st-pending{background:#eef2f5;color:#5a6a78}.rt h3{font-size:17px;line-height:1.35;margin:11px 0 3px}.rt h3 a{color:#10243a}.rt-meta{font-size:11px;color:#68788a;margin:0 0 10px}.rt-meta a{font-weight:700}.rt-body{font-size:13px;line-height:1.72;color:#3d4e60;border-top:1px dashed #e2e8ec;padding-top:10px;overflow-wrap:anywhere;word-break:break-word}.rt-body a{color:#0f7a72}.rt-links{margin-top:11px}.rt-links-label{font-size:10px;color:#68788a;font-weight:750;display:block;margin-bottom:5px;letter-spacing:.04em}.rt-chiprow{display:flex;flex-wrap:wrap;gap:6px}.rt-link{display:inline-flex;align-items:center;background:#e6f3f0;border:1px solid #c8e2dc;color:#0f7a72;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:650;text-decoration:none}.rt-link:hover{background:#d8eee9}.rt-ico{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:3px}.rt-section{font-size:16px;margin:20px 2px 10px;color:#10243a}.rt-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.rt-pill{display:inline-flex;align-items:center;gap:4px;background:#eef4f0;color:#0f7a72;border:1px solid #d3e3dc;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:650}.rt-week{background:#f0f4f8;border:1px solid #d6e0e9;border-radius:10px;padding:11px 13px;font-size:12px;color:#3d5266;margin:18px 0 6px}.rt-note{background:#eef4f0;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:12px;color:#42565c}</style>')
   [void]$sb.AppendLine("<div class=`"rt-note`"><b>同步窗口</b>：$(& $esc $pd.syncFrom) 至 $(& $esc $pd.syncTo)（北京时间，左开右闭）；本次新增自荐 Issue $($pd.counts.selfIntroPosts) 条（剔除 $($pd.excludedNonIntro) 条非自荐）。</div>")
   [void]$sb.AppendLine("<div class=`"rt-note`">$(& $esc $pd.refreshNote)</div>")
+  $titleCount = @($pd.rows | Where-Object 分类依据 -eq '标题').Count
+  $bodyCount = @($pd.rows | Where-Object 分类依据 -eq '正文兜底').Count
+  [void]$sb.AppendLine("<div class=`"rt-note`">人工目录已分类 $($pd.counts.manual) 项；自动分类 $($pd.counts.auto) 项（标题 $titleCount，正文兜底 $bodyCount）；待人工复核 $($pd.counts.pending) 项。</div>")
   if ($pd.categories -and $pd.categories.Count -gt 0) {
     [void]$sb.AppendLine('<div class="rt-section">分类概览</div><div class="rt-pills">')
     foreach ($cat in $pd.categories) {
@@ -121,7 +124,7 @@ function New-RssContentFromPeriodData($pd, [string]$baseUrl) {
     [void]$sb.AppendLine("<article class=`"rt`"><div class=`"rt-top`"><span class=`"rt-cat`">$(New-CategoryIcon $r.分类 'rt-ico')$(& $esc $r.分类)</span><span class=`"rt-status $stClass`">$(& $esc $r.状态)</span></div><h3><a href=`"$(& $esc $r.Issue)`" target=`"_blank`" rel=`"noopener`">$(& $esc $r.Issue标题)</a></h3><div class=`"rt-meta`"><a href=`"$(& $esc $r.Issue)`" target=`"_blank`" rel=`"noopener`">Issue #$issueNum ↗</a> · 投稿 $(& $esc $r.投稿时间) · 最后评论 $(& $esc $r.本周最后评论) · 评论 $($r.评论数)</div><div class=`"rt-body`">$bodyHtml</div>$chips</article>")
   }
   [void]$sb.AppendLine("<div class=`"rt-week`"><b>本周累计</b>：自荐 Issue $($pd.week.posts) 条；项目与线索 $($pd.week.projects) 项；人工 $($pd.week.manual) / 自动 $($pd.week.auto) / 待复核 $($pd.week.pending)。</div>")
-  [void]$sb.AppendLine("<div class=`"rt-note`">统计口径：仅统计工具自荐 Issue 投稿帖（人工目录收录或标题带自荐/推荐/投稿标记），文章/资料/勘误/招聘剔除；Issue 快照 $($pd.snapshotCount) 条，覆盖 $($pd.snapshotFrom) 至 $($pd.snapshotTo)。正文中的源项目 URL 已拆分为外链。生成时间：$(& $esc $pd.generated) Asia/Shanghai。</div>")
+  [void]$sb.AppendLine("<div class=`"rt-note`">统计口径：只统计标题含「自荐」的工具 Issue，文章/资料/勘误/招聘剔除；人工目录优先，分类先标题，标题未命中或冲突再用正文兜底，标题明确时正文不覆盖。Issue 快照 $($pd.snapshotCount) 条，覆盖 $($pd.snapshotFrom) 至 $($pd.snapshotTo)。正文中的源项目 URL 已拆分为外链。生成时间：$(& $esc $pd.generated) Asia/Shanghai。</div>")
   [void]$sb.AppendLine("<p style=`"text-align:center;margin:14px 0`"><a class=`"rss-open`" href=`"${baseUrl}weekly/$($pd.stamp)-tools.html`">打开网页完整周报 ↗</a></p>")
   return $sb.ToString()
 }
@@ -283,7 +286,9 @@ $dailyMeta = foreach ($f in $daily) {
   $classificationSummary = ''
   if ($html -match '<li>((?:人工目录已分类：|已知工具（已分类）：)[^<]+)</li>') { $classificationSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
   elseif ($script:PeriodData -and $f.BaseName -eq "$($script:PeriodData.stamp)-tools") {
-    $classificationSummary = "人工目录已分类：$($script:PeriodData.counts.manual) 项；标题自动分类：$($script:PeriodData.counts.auto) 项；待人工复核：$($script:PeriodData.counts.pending) 项"
+    $titleCount = @($script:PeriodData.rows | Where-Object 分类依据 -eq '标题').Count
+    $bodyCount = @($script:PeriodData.rows | Where-Object 分类依据 -eq '正文兜底').Count
+    $classificationSummary = "人工目录已分类：$($script:PeriodData.counts.manual) 项；自动分类（标题优先，正文兜底）：$($script:PeriodData.counts.auto) 项（标题 $titleCount，正文兜底 $bodyCount）；待人工复核：$($script:PeriodData.counts.pending) 项"
   }
   $syncSummary = ''
   if ($html -match '<li>(同步窗口：[^<]+)</li>') { $syncSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
@@ -340,7 +345,7 @@ $catRows = foreach ($c in $catalog) {
   }
 }
 
-# ── 补充目录未收录的自荐 Issue；分类以标题为准，正文仅用于介绍。
+# ── 补充目录未收录的自荐 Issue；分类先标题，未命中或冲突再正文。
 . (Join-Path $PSScriptRoot 'classify.ps1')
 . (Join-Path $PSScriptRoot 'exclusions.ps1')
 $catalogIssues = @{}
@@ -354,7 +359,7 @@ $autoRows = foreach ($iss in $issues) {
   # 文章 / 资料投稿不是工具，正文里的技术词不构成工具分类依据。
   if (Test-NonToolSubmission ([string]$iss.title)) { continue }
   $bodyText = [string]$iss.body
-  $auto = Get-CategoryFromTitle -Title ([string]$iss.title)
+  $auto = Get-CategoryByPriority -Title ([string]$iss.title) -Body $bodyText
   [pscustomobject]@{
     Category = if ($auto) { $auto.Category } else { '待分类（名称已识别）' }
     Name     = [string]$iss.title

@@ -25,12 +25,19 @@ Assert ($items.Count -eq @($items.issue | Sort-Object -Unique).Count) 'Issue sna
 $cache = @(Get-Content -Raw "$root/data/issues.json" | ConvertFrom-Json)
 $lookup = @{}; foreach ($i in $cache) { $lookup[[string]$i.number] = $i }
 $period = Get-Content -Raw "$root/data/period-current.json" | ConvertFrom-Json
+. (Join-Path $PSScriptRoot 'classify.ps1')
 foreach ($r in @($period.rows) + @($period.today.rows)) {
     Assert (Test-SelfIntroIssueTitle $r.Issue标题) "Non self introduction row: $($r.Issue)"
     $number = $r.Issue -replace '.*/',''
     Assert ($r.Issue标题 -ceq $lookup[$number].title) "Title truncated: $number"
     Assert ($r.正文 -ceq $lookup[$number].body) "Body truncated: $number"
+    $titleResult = Get-CategoryFromTitle $r.Issue标题
+    if ($titleResult -and $r.分类依据 -ne '目录') {
+        Assert ($r.分类依据 -eq '标题' -and $r.分类 -eq $titleResult.Category) "Body overrode title: $number"
+    }
 }
+$siteCatalog = Get-Content -Raw "$root/docs/catalog.json" | ConvertFrom-Json
+foreach ($row in $siteCatalog.rows) { Assert (Test-SelfIntroIssueTitle $row.n) "Non self introduction catalog row: $($row.i)" }
 [xml]$rss = Get-Content -Raw "$root/docs/feed.xml"
 Assert (@($rss.rss.channel.item).Count -gt 0) 'RSS missing items'
 $page = Get-Content -Raw "$root/docs/index.html"

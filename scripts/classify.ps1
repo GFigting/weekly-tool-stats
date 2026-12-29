@@ -1,4 +1,4 @@
-# 工具分类器：以 Issue 标题为准，命中「核心用途」分类才自动归类；正文仅用于介绍。
+# 工具分类器：先按 Issue 标题分类，未命中或冲突时再用正文兜底。
 # 供 period-report.ps1 与 gen-site.ps1 共用，避免两处规则漂移。
 #
 # 设计要点：
@@ -328,4 +328,24 @@ function Get-CategoryFromTitle {
     Total      = $top.Total
     RunnerUp   = if ($second) { $second.Category } else { $null }
   }
+}
+
+function Get-CategoryByPriority {
+  param([string]$Title, [string]$Body)
+  # 收录范围先由标题限定；正文出现「自荐」不替代标题要求。
+  if ($Title -notmatch '自荐') {
+    $script:LastClassification = [pscustomobject]@{ Status='excluded'; Candidates=@(); Reason='Issue 标题不含自荐' }
+    return $null
+  }
+  $result = Get-CategoryFromTitle -Title $Title
+  if ($result) { return $result }
+  $titleReason = $script:LastClassification.Reason
+  $result = Get-CategoryFromTitle -Title ($Body -replace '<[^>]+>', ' ')
+  if ($result) {
+    $result.Basis = '正文兜底'
+    return $result
+  }
+  $bodyReason = $script:LastClassification.Reason -replace '标题', '正文'
+  $script:LastClassification.Reason = "$titleReason；$bodyReason"
+  return $null
 }

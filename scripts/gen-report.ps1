@@ -50,7 +50,7 @@ $rows = @(foreach ($iss in $issues) {
     if (-not $bodyFull) { $bodyFull = ($comments | Select-Object -First 1).text }
     $allLinks = Get-ExtractedLinks "$bodyFull`n$allText"
 
-    $auto = Get-CategoryFromTitle -Title ([string]$iss.title)
+    $auto = Get-CategoryByPriority -Title ([string]$iss.title) -Body ([string]$iss.body)
     [pscustomobject][ordered]@{
         '分类'    = if ($c) { $c.category } elseif ($auto) { $auto.Category } else { '待人工复核' }
         '工具'    = if ($iss.title) { [string]$iss.title } else { $c.name }
