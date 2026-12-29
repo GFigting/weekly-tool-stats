@@ -79,10 +79,9 @@ function Get-ToolRows {
         $allLinks = Get-ExtractedLinks "$bodyText0`n$allText"
         $projectUrl = if ($allLinks.Count -gt 0) { $allLinks[0] } else { '' }
 
-        # 分类双信号：① 人工目录 ② Issue 标题 + 正文关键词同时命中。
+        # 人工目录优先；未收录项目以 Issue 标题分类，正文仅用于介绍。
         $catalogSignal = [bool]$c
-        $issueBody = if ($m) { (($m.body -replace '<[^>]+>', ' ') -replace '\s+', ' ').Trim() } else { '' }
-        $auto = if ($m -and $m.title) { Get-CategoryFromTwoSignals -Title ([string]$m.title) -Body $issueBody } else { $null }
+        $auto = if ($m -and $m.title) { Get-CategoryFromTitle -Title ([string]$m.title) } else { $null }
         if ($catalogSignal) {
             $category = $c.category
             $categoryNote = if ($auto -and $auto.Category -ne $c.category) { "自动判定为 $($auto.Category)，与目录不一致" } else { $null }
@@ -93,7 +92,7 @@ function Get-ToolRows {
             $categoryBasis = $auto.Basis
         } elseif ($m -and $m.title) {
             $category = '待分类（名称已识别）'
-            $categoryNote = if ($script:LastClassification.Reason) { $script:LastClassification.Reason } else { '标题与正文未同时命中同一分类' }
+            $categoryNote = if ($script:LastClassification.Reason) { $script:LastClassification.Reason } else { '标题未命中用途分类' }
             $categoryBasis = '无'
         } else {
             $category = '待核验（身份未识别）'; $categoryNote = $null; $categoryBasis = '无'
@@ -109,7 +108,7 @@ function Get-ToolRows {
         $status = if ($catalogSignal) {
             if ($m) { if ($categoryNote) { "已分类；$categoryNote" } else { '已分类' } } else { '已分类；投稿时间待核验' }
         } elseif ($auto) {
-            '自动分类（标题+正文双信号）；待人工复核'
+            '自动分类（以标题为准）'
         } elseif ($m) {
             "名称已识别；分类待复核；$categoryNote"
         } else {
@@ -287,7 +286,7 @@ $lines += '<section class="stats" aria-label="本次同步统计">'
 $lines += "<div class=`"stat`"><strong>Issue 自荐帖</strong><span class=`"v`">$($syncItems.Count)</span><span class=`"s`">条 · 窗口内（剔除 $excludedNonIntro 条非自荐）</span></div>"
 $lines += "<div class=`"stat`"><strong>项目与线索</strong><span class=`"v`">$($rows.Count)</span><span class=`"s`">项 · 按 Issue 归并</span></div>"
 $lines += "<div class=`"stat`"><strong>人工目录已分类</strong><span class=`"v`">$($counts.Manual)</span><span class=`"s`">项</span></div>"
-$lines += "<div class=`"stat`"><strong>双信号自动分类</strong><span class=`"v`">$($counts.Auto)</span><span class=`"s`">项 · 待人工复核</span></div>"
+$lines += "<div class=`"stat`"><strong>标题自动分类</strong><span class=`"v`">$($counts.Auto)</span><span class=`"s`">项 · 以标题为准</span></div>"
 $lines += "<div class=`"stat`"><strong>待人工复核</strong><span class=`"v`">$($counts.Pending)</span><span class=`"s`">项 · 元数据缺失 $($counts.Unverified)</span></div>"
 $lines += '</section>'
 $lines += "<section class=`"note`"><ul><li>$syncNote</li><li>$refreshNote</li><li>Issue 投稿快照：$($items.Count) 条，覆盖 $snapshotFrom 至 $snapshotTo（GitHub Issues API 分页拉取，无 100 条容量上限）。</li><li>统计口径：仅统计工具自荐投稿（人工目录收录，或标题带「自荐」标记且非文章/资料/勘误/招聘）；Issue 数量不等于工具数。</li></ul></section>"
@@ -308,12 +307,12 @@ $lines += '<div class="cards" id="cards">'
 $lines += @($mainCards)
 $lines += '</div><p id="empty" style="display:none;color:var(--muted);font-size:13px;margin:14px 2px">没有匹配结果。清除搜索或切换分类试试。</p>'
 
-$lines += "<section class=`"week-band`"><strong>本周累计（周一 00:00 至生成时间，自荐口径）</strong><br>本周自荐 Issue：$($week.Count) 条；项目与线索：$($weekRows.Count) 项；人工目录已分类 $($weekCounts.Manual) 项；标题+正文双信号自动分类 $($weekCounts.Auto) 项；待人工复核 $($weekCounts.Pending) 项（元数据缺失 $($weekCounts.Unverified) 项）。</section>"
+$lines += "<section class=`"week-band`"><strong>本周累计（周一 00:00 至生成时间，自荐口径）</strong><br>本周自荐 Issue：$($week.Count) 条；项目与线索：$($weekRows.Count) 项；人工目录已分类 $($weekCounts.Manual) 项；标题自动分类 $($weekCounts.Auto) 项；待人工复核 $($weekCounts.Pending) 项（元数据缺失 $($weekCounts.Unverified) 项）。</section>"
 $lines += '<section class="method"><h2>统计口径</h2><ul>'
 $lines += '<li>数据源：GitHub Issues API（gh CLI 认证分页拉取 Issue 投稿帖；窗口按 Issue 创建时间统计），完整分页覆盖，无 RSS「最近 100 条」容量限制。</li>'
 $lines += '<li>只统计自荐投稿：人工目录收录的项目，或 Issue 标题带「自荐」标记的投稿；文章自荐、资料投稿、周刊勘误、招聘与撤回项一律剔除，剔除数已在上方注明。</li>'
 $lines += '<li>项目卡片展示 Issue 完整标题与正文；正文中的源项目 URL 已拆分为外链，点击在新标签页打开。</li>'
-$lines += '<li>分类规则：人工目录为已核实信号；未收录项目须 Issue 标题与正文双信号命中同一分类才自动分类，单信号或冲突保留待人工复核。</li>'
+$lines += '<li>分类规则：人工目录为已核实信号且优先；未收录项目以 Issue 标题为准自动分类，正文仅用于介绍，不要求标题与正文一致；标题未命中或标题用途冲突保留待人工复核。</li>'
 $lines += '<li>投稿时间取 Issue 创建时间（北京时间）；合并重复自荐；项目链接取自 Issue 正文与自荐 Issue中提取的全部外链。</li>'
 $lines += '</ul><p class="gen-time">生成时间：' + $now.ToString('yyyy-MM-dd HH:mm:ss') + ' Asia/Shanghai</p></section>'
 $lines += '</main>'

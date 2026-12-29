@@ -1,4 +1,4 @@
-# 工具分类器：Issue 标题 + 正文双信号，命中唯一「核心用途」分类才自动归类。
+# 工具分类器：以 Issue 标题为准，命中「核心用途」分类才自动归类；正文仅用于介绍。
 # 供 period-report.ps1 与 gen-site.ps1 共用，避免两处规则漂移。
 #
 # 设计要点：
@@ -8,7 +8,7 @@
 # 3. 英文关键词按词边界匹配并先剔除 URL，避免 UI 命中 GPUI、AI 命中 mail 或链接路径。
 # 4. 同分时按固定优先级消歧（产品形态优先于能力修饰）；两个非 AI 用途同分才算真冲突。
 # 5. 分类按「产品形态」划分，不按技术栈。新增分类只在现有分类都无法表达用途时才加，
-#    并且要给标题和正文各自都能命中的形态词，避免把平台词（Windows / Mac / 浏览器）当分类。
+#    并且要给标题能命中的形态词，避免把平台词（Windows / Mac / 浏览器）当分类。
 
 $script:CategoryConcepts = [ordered]@{
   '求职与职场' = @(
@@ -259,25 +259,23 @@ function Get-TextSignalScore {
   return $score
 }
 
-function Get-CategoryFromTwoSignals {
+function Get-CategoryFromTitle {
   <#
-    返回 { Category, Basis, TitleScore, BodyScore, Total } 或 $null。
-    - 标题与正文同时命中同一分类 → 自动归类（双信号）
-    - 单侧命中、或两个非 AI 分类同分 → 返回 $null，交由人工复核
+    返回 { Category, Basis, TitleScore, Total } 或 $null。
+    - 仅按 Issue 标题计分；正文缺失或用途不同均不影响分类
+    - 标题未命中、或两个非 AI 分类同分 → 返回 $null，交由人工复核
     诊断信息写入 $script:LastClassification，供报告说明待复核原因。
   #>
-  param([string]$Title, [string]$Body)
+  param([string]$Title)
 
   $candidates = @()
   foreach ($category in $script:CategoryConcepts.Keys) {
     $titleScore = Get-TextSignalScore -Text $Title -Category $category
-    $bodyScore = Get-TextSignalScore -Text $Body -Category $category
-    if ($titleScore -le 0 -or $bodyScore -le 0) { continue }
+    if ($titleScore -le 0) { continue }
     $candidates += [pscustomobject]@{
       Category   = $category
       TitleScore = $titleScore
-      BodyScore  = $bodyScore
-      Total      = $titleScore * 2 + $bodyScore
+      Total      = $titleScore
     }
   }
 
@@ -288,7 +286,7 @@ function Get-CategoryFromTwoSignals {
   }
 
   if ($candidates.Count -eq 0) {
-    $script:LastClassification.Reason = '标题与正文未同时命中同一分类'
+    $script:LastClassification.Reason = '标题未命中用途分类'
     return $null
   }
 
@@ -313,7 +311,7 @@ function Get-CategoryFromTwoSignals {
     $script:LastClassification = [pscustomobject]@{
       Status     = 'conflict'
       Candidates = @($top.Category, $second.Category)
-      Reason     = "用途冲突：$($top.Category) / $($second.Category)"
+      Reason     = "标题用途冲突：$($top.Category) / $($second.Category)"
     }
     return $null
   }
@@ -325,9 +323,8 @@ function Get-CategoryFromTwoSignals {
   }
   return [pscustomobject]@{
     Category   = $top.Category
-    Basis      = '标题+正文'
+    Basis      = '标题'
     TitleScore = $top.TitleScore
-    BodyScore  = $top.BodyScore
     Total      = $top.Total
     RunnerUp   = if ($second) { $second.Category } else { $null }
   }

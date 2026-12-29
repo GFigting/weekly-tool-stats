@@ -174,10 +174,11 @@ function New-RssMobileContent($meta, [string]$baseUrl) {
     $stats.Add([pscustomobject]@{ Label='已分类'; Value="$($classificationMatch.Groups[1].Value) 项" })
     $stats.Add([pscustomobject]@{ Label='待核验'; Value="$($classificationMatch.Groups[4].Value) 项" })
   }
-  $currentClassification = [regex]::Match([string]$meta.ClassificationSummary, '人工目录已分类：\s*(\d+)\s*项；标题\+正文双信号自动分类：\s*(\d+)\s*项；待人工复核：\s*(\d+)\s*项')
+  $currentClassification = [regex]::Match([string]$meta.ClassificationSummary, '人工目录已分类：\s*(\d+)\s*项；标题(?:\+正文双信号)?自动分类：\s*(\d+)\s*项；待人工复核：\s*(\d+)\s*项')
   if ($currentClassification.Success) {
     $stats.Add([pscustomobject]@{ Label='人工分类'; Value="$($currentClassification.Groups[1].Value) 项" })
-    $stats.Add([pscustomobject]@{ Label='双信号自动分类'; Value="$($currentClassification.Groups[2].Value) 项" })
+    $autoLabel = if ($meta.ClassificationSummary -match '双信号') { '双信号自动分类（历史口径）' } else { '标题自动分类' }
+    $stats.Add([pscustomobject]@{ Label=$autoLabel; Value="$($currentClassification.Groups[2].Value) 项" })
     $stats.Add([pscustomobject]@{ Label='待人工复核'; Value="$($currentClassification.Groups[3].Value) 项" })
   }
 
@@ -282,7 +283,7 @@ $dailyMeta = foreach ($f in $daily) {
   $classificationSummary = ''
   if ($html -match '<li>((?:人工目录已分类：|已知工具（已分类）：)[^<]+)</li>') { $classificationSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
   elseif ($script:PeriodData -and $f.BaseName -eq "$($script:PeriodData.stamp)-tools") {
-    $classificationSummary = "人工目录已分类：$($script:PeriodData.counts.manual) 项；标题+正文双信号自动分类：$($script:PeriodData.counts.auto) 项；待人工复核：$($script:PeriodData.counts.pending) 项"
+    $classificationSummary = "人工目录已分类：$($script:PeriodData.counts.manual) 项；标题自动分类：$($script:PeriodData.counts.auto) 项；待人工复核：$($script:PeriodData.counts.pending) 项"
   }
   $syncSummary = ''
   if ($html -match '<li>(同步窗口：[^<]+)</li>') { $syncSummary = [System.Net.WebUtility]::HtmlDecode($Matches[1]) }
@@ -339,7 +340,7 @@ $catRows = foreach ($c in $catalog) {
   }
 }
 
-# ── 补充目录未收录的自荐 Issue；分类仍使用标题与正文双信号。
+# ── 补充目录未收录的自荐 Issue；分类以标题为准，正文仅用于介绍。
 . (Join-Path $PSScriptRoot 'classify.ps1')
 . (Join-Path $PSScriptRoot 'exclusions.ps1')
 $catalogIssues = @{}
@@ -353,7 +354,7 @@ $autoRows = foreach ($iss in $issues) {
   # 文章 / 资料投稿不是工具，正文里的技术词不构成工具分类依据。
   if (Test-NonToolSubmission ([string]$iss.title)) { continue }
   $bodyText = [string]$iss.body
-  $auto = Get-CategoryFromTwoSignals -Title ([string]$iss.title) -Body (Clear-MarkdownNoise $bodyText)
+  $auto = Get-CategoryFromTitle -Title ([string]$iss.title)
   [pscustomobject]@{
     Category = if ($auto) { $auto.Category } else { '待分类（名称已识别）' }
     Name     = [string]$iss.title
