@@ -23,7 +23,7 @@
   const state = {
     rows: [],
     icons: {},
-    todayIcon: '',
+    dailyIcon: '',
     weekIcon: '',
     ready: false,
     pending: null,
@@ -291,14 +291,14 @@
 
   // ═════════ 卡片与列表 ═════════
   function cardHtml(row) {
-    const badge = row.td
-      ? `<span class="new-badge new-badge-today">${state.todayIcon}<span>今日新增</span></span>`
+    const badge = row.dr
+      ? `<span class="new-badge new-badge-daily">${state.dailyIcon}<span>当日周报</span></span>`
       : row.nw ? `<span class="new-badge">${state.weekIcon}<span>本周新增</span></span>` : '';
     const icon = state.icons[row.c] || '';
     const num = String(row.num);
     const isFav = hasFav(num);
     const isRead = hasRead(num);
-    return `<article class="tool-card${isRead ? ' is-read' : ''}" data-category="${esc(row.c)}" data-new="${row.nw}" data-today="${row.td}" data-name="${esc(row.n)}" data-created="${esc(row.d)}" data-num="${esc(num)}">` +
+    return `<article class="tool-card${isRead ? ' is-read' : ''}" data-category="${esc(row.c)}" data-new="${row.nw}" data-daily="${row.dr}" data-name="${esc(row.n)}" data-created="${esc(row.d)}" data-num="${esc(num)}">` +
       `<div class="card-top"><span class="tool-category">${icon}<span>${esc(row.k)}</span></span>` +
       `<a class="issue-link" href="${esc(row.i)}" target="_blank" rel="noopener" aria-label="查看 Issue ${esc(row.num)}">ISSUE #${esc(row.num)} ↗</a></div>` +
       `${badge}<h3>${esc(row.n)}</h3><div class="full-body">${row.b}</div>${row.l}` +
@@ -315,7 +315,7 @@
       .then(res => { if (!res.ok) throw new Error(`catalog.json ${res.status}`); return res.json(); })
       .then(data => {
         state.icons = data.icons || {};
-        state.todayIcon = data.todayIcon || '';
+        state.dailyIcon = data.dailyIcon || '';
         state.weekIcon = data.weekIcon || '';
         state.rows = (data.rows || []).map(row => ({ ...row, s: norm(row.s) }));
         state.ready = true;
@@ -348,7 +348,7 @@
     const q = terms(state.query);
     if (q.length && !q.every(term => row.s.includes(term))) return false;
     if (state.category === '*') return true;
-    if (state.category === 'today') return !!row.td;
+    if (state.category === 'daily') return !!row.dr;
     if (state.category === 'new') return !!row.nw;
     if (state.category === 'fav') return hasFav(row.num);
     if (state.category === 'unread') return !hasRead(row.num);

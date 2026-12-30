@@ -1,7 +1,7 @@
 {
   "stamp": "2026-12-30",
-  "title": "2026-12-30 周刊工具统计（自荐投稿 · 每日增量）",
-  "generated": "2026-12-30 09:18:33",
+  "title": "2026-12-30 当日周报（自荐投稿 · 同步增量）",
+  "generated": "2026-12-30 10:47:57",
   "syncFrom": "2026-12-29 09:06:21",
   "syncTo": "2026-12-30 09:15:39",
   "syncNote": "同步窗口：2026-12-29 09:06:21 至 2026-12-30 09:15:39（北京时间，左开右闭）；本次新增自荐 Issue 71 条。已按自荐口径剔除非自荐 Issue 10 条。",
@@ -22,33 +22,6 @@
     "auto": 214,
     "pending": 29,
     "unverified": 0
-  },
-  "today": {
-    "date": "2026-12-30",
-    "posts": 1,
-    "projects": 1,
-    "rows": [
-      {
-        "Issue": "https://github.com/ruanyf/weekly/issues/16529",
-        "工具": "MossDL：Rust 驱动的跨平台全能下载管理器（IDM + JDownloader + yt-dlp 平替）",
-        "分类": "媒体与下载",
-        "介绍": "项目名称：MossDL (MossDownloader) 开源协议：GPL-3.0 仓库地址：https://github.com/alecvs3/MossDL 中文说明：https://github.com/alecvs3/MossDL/blob/main/docs/readme/zh-Hans.md 中文官网：https://mossdownloader.com/zh-hans/ 简介 MossDL 是一个面向 Windows、macOS 和 Linux 的开源下载管理器，旨在用一个无广告、无 Java、非 Electron 的桌面应用覆盖“找链接 → 过页面 → 高速下载 → 自动解压”的完整流程。下载与解压核心采用 Rust 编写（transfer-core、mossdl-archive），网站解析与媒体工具作为按需启动的引擎运行。 主要特点 性能：在 Windows 11 NVMe 本地 9 客户端基准测试（SHA-256 校验，默认设置）中 1 GiB 单文件达 1,206.2 MiB/s（比 IDM 快 4.17 倍，比 JDownloader 2 快 4.64 倍），百文件批量快 21.3 倍。数据与 CSV：https://mossdownloader.com/compare/ 全站内置支持：95+ 原生网盘/文件托管插件（MEGA、Google Drive、OneDrive、Hugging Face、MediaFire、Gofile、Pixeldrain、TeraBox 等）+ 3,194+ 视频/音频/图库站点（内置 yt-dlp、gallery-dl）+ Click’N’Load（CNL2）。 页面探索与过滤：自动过滤广告链接（uBlock Origin 规则）、等待倒计时、识别或移交验证码，并把文件夹与镜像展示为可勾选的文件树。 纯 Rust 自动解压与丰富设置：原生支持 ZIP/7z/TAR/gzip 及分卷 RAR 1.5–7；提供线程/并发/限速/队列、单任务 WireGuard 或 HTTP/SOCKS5 代理分流（防泄漏）、剪贴板监听、26 种语言、多套主题与自定义快捷键。 浏览器扩展：官方 Chrome / Edge / Firefox 扩展，支持一键接管、媒体嗅探与站点 Cookie 同步。 （注：当前安装包暂未商业代码签名，发布页均提供 SHA256SUMS.txt 与 VirusTotal 扫描链接，支持完整源码构建。）",
-        "正文": "- **项目名称**：MossDL (MossDownloader)\n- **开源协议**：GPL-3.0\n- **仓库地址**：https://github.com/alecvs3/MossDL\n- **中文说明**：https://github.com/alecvs3/MossDL/blob/main/docs/readme/zh-Hans.md\n- **中文官网**：https://mossdownloader.com/zh-hans/\n\n**简介**\nMossDL 是一个面向 Windows、macOS 和 Linux 的开源下载管理器，旨在用一个无广告、无 Java、非 Electron 的桌面应用覆盖“找链接 → 过页面 → 高速下载 → 自动解压”的完整流程。下载与解压核心采用 Rust 编写（`transfer-core`、`mossdl-archive`），网站解析与媒体工具作为按需启动的引擎运行。\n\n**主要特点**\n- **性能**：在 Windows 11 NVMe 本地 9 客户端基准测试（SHA-256 校验，默认设置）中 1 GiB 单文件达 **1,206.2 MiB/s**（比 IDM 快 4.17 倍，比 JDownloader 2 快 4.64 倍），百文件批量快 21.3 倍。数据与 CSV：https://mossdownloader.com/compare/\n- **全站内置支持**：95+ 原生网盘/文件托管插件（MEGA、Google Drive、OneDrive、Hugging Face、MediaFire、Gofile、Pixeldrain、TeraBox 等）+ 3,194+ 视频/音频/图库站点（内置 `yt-dlp`、`gallery-dl`）+ Click’N’Load（CNL2）。\n- **页面探索与过滤**：自动过滤广告链接（uBlock Origin 规则）、等待倒计时、识别或移交验证码，并把文件夹与镜像展示为可勾选的文件树。\n- **纯 Rust 自动解压与丰富设置**：原生支持 ZIP/7z/TAR/gzip 及分卷 RAR 1.5–7；提供线程/并发/限速/队列、单任务 WireGuard 或 HTTP/SOCKS5 代理分流（防泄漏）、剪贴板监听、26 种语言、多套主题与自定义快捷键。\n- **浏览器扩展**：官方 Chrome / Edge / Firefox 扩展，支持一键接管、媒体嗅探与站点 Cookie 同步。\n\n![MossDL 演示](https://raw.githubusercontent.com/alecvs3/MossDL/main/docs/brand/demo-dark.gif)\n\n![MossDL 9 款下载器基准测试](https://raw.githubusercontent.com/alecvs3/MossDL/main/docs/brand/bench-1g-dark.webp)\n\n（注：当前安装包暂未商业代码签名，发布页均提供 `SHA256SUMS.txt` 与 VirusTotal 扫描链接，支持完整源码构建。）",
-        "链接": [
-          "https://github.com/alecvs3/MossDL",
-          "https://github.com/alecvs3/MossDL/blob/main/docs/readme/zh-Hans.md",
-          "https://mossdownloader.com/zh-hans/",
-          "https://mossdownloader.com/compare/"
-        ],
-        "项目链接": "https://github.com/alecvs3/MossDL",
-        "投稿时间": "2026-12-30 00:18",
-        "本周最后评论": "2026-12-30 00:18",
-        "评论数": 0,
-        "状态": "自动分类（正文兜底）",
-        "Issue标题": "【开源自荐】MossDL：Rust 驱动的跨平台全能下载管理器（IDM + JDownloader + yt-dlp 平替）",
-        "分类依据": "正文兜底"
-      }
-    ]
   },
   "categories": [
     {

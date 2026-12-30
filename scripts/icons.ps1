@@ -9,7 +9,7 @@
 $script:CategoryIconPaths = [ordered]@{
   # 筛选入口
   '全部工具'   = '<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>'
-  '今日新增'   = '<polygon points="13 2 4 13 11 13 10 22 20 10 13 10 13 2"/>'
+  '当日周报'   = '<polygon points="13 2 4 13 11 13 10 22 20 10 13 10 13 2"/>'
   '本周新增'   = '<rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="15" x2="9.01" y2="15"/><line x1="13" y1="15" x2="13.01" y2="15"/>'
 
   # 分类

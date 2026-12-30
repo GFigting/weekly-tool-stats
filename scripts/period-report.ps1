@@ -139,14 +139,6 @@ $week = @($items | Where-Object { $dt = [datetimeoffset]::Parse($_.utc, [Globali
 $weekRows = @(Get-ToolRows -SourceItems $week -At $now)
 $weekCounts = Get-ClassificationCounts -ToolRows $weekRows
 
-$dayStart = [datetimeoffset]::new($now.Year, $now.Month, $now.Day, 0, 0, 0, $zone)
-$today = @($items | Where-Object {
-    $dt = [datetimeoffset]::Parse($_.utc, [Globalization.CultureInfo]::InvariantCulture)
-    $dt -ge $dayStart -and $dt -le $now -and (Test-SelfIntroIssue ([string]$_.issue))
-})
-$todayRows = @(Get-ToolRows -SourceItems $today -At $now)
-$todayCounts = Get-ClassificationCounts -ToolRows $todayRows
-
 $refresh = Get-Content -Raw "$root/data/refresh-status.json" | ConvertFrom-Json
 $sync = Get-Content -Raw "$root/data/run-log.json" | ConvertFrom-Json -DateKind String
 $hasSyncWindow = [bool]($sync.windowFromUtc -and $sync.windowToUtc)
@@ -203,7 +195,6 @@ function New-CardHtml {
     return "<article class=`"tool-card`" data-cat=`"$safeCat`" data-issue=`"$issueNum`"><div class=`"card-head`"><span class=`"cat-badge`">$(New-CategoryIcon $r.分类 'ico-sm')$safeCat</span><span class=`"status-badge $statusClass`">$safeStatus</span></div><h3 class=`"card-title`"><a href=`"$($r.Issue)`" target=`"_blank`" rel=`"noopener`">$fullIssueTitle</a></h3><div class=`"card-meta`"><a class=`"issue-ref`" href=`"$($r.Issue)`" target=`"_blank`" rel=`"noopener`">Issue #$issueNum ↗</a><span>投稿 $safeCreated</span><span>最后评论 $safeLast</span><span>评论 $($r.评论数)</span></div><div class=`"card-body`">$bodyHtml</div>$linksHtml</article>"
 }
 
-$todayCards = foreach ($r in ($todayRows | Sort-Object 投稿时间 -Descending)) { New-CardHtml $r }
 $mainCards = foreach ($r in ($rows | Sort-Object 本周最后评论 -Descending)) { New-CardHtml $r }
 
 $pillHtml = foreach ($g in $groupsByCategory) {
@@ -211,7 +202,7 @@ $pillHtml = foreach ($g in $groupsByCategory) {
     "<button type=`"button`" class=`"pill`" data-cat=`"$safeG`" aria-pressed=`"false`">$(New-CategoryIcon $g.Name 'ico-sm')$safeG <b>$($g.Count)</b></button>"
 }
 
-$lines = @('<!doctype html>','<html lang="zh-CN"><head><meta charset="utf-8">',"<meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>$stamp 周刊工具统计（自荐投稿 · 每日增量）</title>",'')
+$lines = @('<!doctype html>','<html lang="zh-CN"><head><meta charset="utf-8">',"<meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>$stamp 当日周报（自荐投稿 · 同步增量）</title>",'')
 $lines += @'
 <style>
 :root{--ink:#182a3d;--body:#3d4e60;--muted:#68788a;--line:#dbe3ea;--navy:#10243a;--teal:#0f7a72;--teal-bg:#e6f3f0;--accent:#d7fa70;--canvas:#f3f6f5;--card:#ffffff;--amber:#a8551e;--amber-bg:#fdf1e6;--grey-bg:#eef2f5}
@@ -234,8 +225,6 @@ main.wrap{max-width:1180px;margin:0 auto;padding:20px 22px 44px}
 .note ul{margin:6px 0 0;padding-left:20px}
 .note li{margin:3px 0}
 h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.02em}
-.today-band{background:linear-gradient(135deg,#f2f9ee,#e8f4e3);border:1px solid #cfe6c4;border-radius:14px;padding:16px 18px;margin:0 0 8px}
-.today-band p{margin:6px 0 0;font-size:13px;color:#41584a}
 .toolbar{position:sticky;top:0;z-index:9;background:var(--canvas);padding:12px 0 10px;margin:0 0 6px;border-bottom:1px solid var(--line)}
 .search-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid #c9d5dd;border-radius:11px;padding:4px 6px 4px 14px;box-shadow:0 4px 18px rgba(16,36,58,.05)}
 .search-row:focus-within{border-color:var(--teal);outline:3px solid #bfe2da}
@@ -280,7 +269,7 @@ h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.02em}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style></head><body>
 '@
-$lines += "<header class=`"page-head`"><div class=`"wrap`"><div class=`"kicker`">RUANYF WEEKLY · 自荐工具统计</div><h1>$stamp 周刊工具统计（自荐投稿 · 每日增量）</h1><div class=`"range`">同步窗口：$syncFrom 至 $syncTo · 本周累计：$($start.ToString('yyyy-MM-dd HH:mm')) 起（北京时间 UTC+8）</div></div></header>"
+$lines += "<header class=`"page-head`"><div class=`"wrap`"><div class=`"kicker`">RUANYF WEEKLY · 自荐工具统计</div><h1>$stamp 当日周报（自荐投稿 · 同步增量）</h1><div class=`"range`">同步窗口：$syncFrom 至 $syncTo · 本周累计：$($start.ToString('yyyy-MM-dd HH:mm')) 起（北京时间 UTC+8）</div></div></header>"
 $lines += '<main class="wrap">'
 $lines += '<section class="stats" aria-label="本次同步统计">'
 $lines += "<div class=`"stat`"><strong>Issue 自荐帖</strong><span class=`"v`">$($syncItems.Count)</span><span class=`"s`">条 · 窗口内（剔除 $excludedNonIntro 条非自荐）</span></div>"
@@ -291,17 +280,7 @@ $lines += "<div class=`"stat`"><strong>待人工复核</strong><span class=`"v`"
 $lines += '</section>'
 $lines += "<section class=`"note`"><ul><li>$syncNote</li><li>$refreshNote</li><li>Issue 投稿快照：$($items.Count) 条，覆盖 $snapshotFrom 至 $snapshotTo（GitHub Issues API 分页拉取，无 100 条容量上限）。</li><li>统计口径：只统计标题含「自荐」的工具 Issue，人工目录不绕过此筛选，文章/资料/勘误/招聘剔除；Issue 数量不等于工具数。</li></ul></section>"
 
-$lines += '<section class="today-band"><h2 style="margin:0">今日新增（' + $now.ToString('yyyy-MM-dd') + ' 投稿）</h2>'
-$lines += "<p>今日投稿 Issue：$($today.Count) 条；项目与线索：$($todayRows.Count) 项；人工 $($todayCounts.Manual) / 自动 $($todayCounts.Auto) / 待复核 $($todayCounts.Pending)。</p></section>"
-if ($todayCards) {
-    $lines += '<div class="cards">'
-    $lines += @($todayCards)
-    $lines += '</div>'
-} else {
-    $lines += '<p class="week-band" style="margin-top:10px">今日暂无新增自荐投稿。本节按 Issue 创建日期统计，与同步窗口口径独立。</p>'
-}
-
-$lines += '<h2>本次同步项目明细（完整自荐内容）</h2>'
+$lines += '<h2>当日周报项目明细（同步窗口 · 完整自荐内容）</h2>'
 $lines += '<div class="toolbar" id="toolbar"><div class="search-row"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.3" y2="16.3"/></svg><input id="q" type="search" placeholder="搜索标题、正文、链接或 Issue 编号…" aria-label="搜索项目" autocomplete="off"><button id="clear" type="button" style="border:0;background:#eef2f5;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:12px" disabled>清除</button></div><div class="pill-row"><button type="button" class="pill" data-cat="*" aria-pressed="true">全部 <b>' + $rows.Count + '</b></button>' + (@($pillHtml) -join '') + '<span class="result-count" id="count" aria-live="polite"></span></div></div>'
 $lines += '<div class="cards" id="cards">'
 $lines += @($mainCards)
@@ -355,7 +334,7 @@ $lines | Set-Content $htmlPath -Encoding utf8
 # 结构化数据：供站点 RSS 卡片直接消费，避免从 HTML 正则解析。
 $periodData = [ordered]@{
     stamp = $stamp
-    title = "$stamp 周刊工具统计（自荐投稿 · 每日增量）"
+    title = "$stamp 当日周报（自荐投稿 · 同步增量）"
     generated = $now.ToString('yyyy-MM-dd HH:mm:ss')
     syncFrom = $syncFrom
     syncTo = $syncTo
@@ -364,7 +343,6 @@ $periodData = [ordered]@{
     excludedNonIntro = $excludedNonIntro
     counts = [ordered]@{ selfIntroPosts = $syncItems.Count; projects = $rows.Count; manual = $counts.Manual; auto = $counts.Auto; pending = $counts.Pending; unverified = $counts.Unverified }
     week = [ordered]@{ posts = $week.Count; projects = $weekRows.Count; manual = $weekCounts.Manual; auto = $weekCounts.Auto; pending = $weekCounts.Pending; unverified = $weekCounts.Unverified }
-    today = [ordered]@{ date = $now.ToString('yyyy-MM-dd'); posts = $today.Count; projects = $todayRows.Count; rows = @($todayRows) }
     categories = @($groupsByCategory | ForEach-Object { [ordered]@{ name = [string]$_.Name; count = $_.Count } })
     snapshotCount = $items.Count
     snapshotFrom = $snapshotFrom

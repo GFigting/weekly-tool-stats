@@ -26,7 +26,7 @@ $cache = @(Get-Content -Raw "$root/data/issues.json" | ConvertFrom-Json)
 $lookup = @{}; foreach ($i in $cache) { $lookup[[string]$i.number] = $i }
 $period = Get-Content -Raw "$root/data/period-current.json" | ConvertFrom-Json
 . (Join-Path $PSScriptRoot 'classify.ps1')
-foreach ($r in @($period.rows) + @($period.today.rows)) {
+foreach ($r in @($period.rows)) {
     Assert (Test-SelfIntroIssueTitle $r.Issue标题) "Non self introduction row: $($r.Issue)"
     $number = $r.Issue -replace '.*/',''
     Assert ($r.Issue标题 -ceq $lookup[$number].title) "Title truncated: $number"
@@ -38,10 +38,18 @@ foreach ($r in @($period.rows) + @($period.today.rows)) {
 }
 $siteCatalog = Get-Content -Raw "$root/docs/catalog.json" | ConvertFrom-Json
 foreach ($row in $siteCatalog.rows) { Assert (Test-SelfIntroIssueTitle $row.n) "Non self introduction catalog row: $($row.i)" }
+$dailyRows = @($siteCatalog.rows | Where-Object dr)
+Assert ($dailyRows.Count -eq $period.counts.projects) 'Daily report filter count mismatch'
+foreach ($row in $dailyRows) { Assert ($row.i -in $period.rows.Issue) 'Daily report filter contains extra Issue' }
+Assert (-not $period.PSObject.Properties['today']) 'Today dataset still present'
 [xml]$rss = Get-Content -Raw "$root/docs/feed.xml"
 Assert (@($rss.rss.channel.item).Count -gt 0) 'RSS missing items'
 $page = Get-Content -Raw "$root/docs/index.html"
 Assert ($page.Contains('view="list"')) 'Default view is not list'
 Assert ($page -notmatch 'line-clamp') 'Body line clamp present'
 Assert ($page.Contains('target="_blank"')) 'External target missing'
+Assert ($page.Contains("data-filter='daily'")) 'Daily report filter missing'
+Assert (-not $page.Contains("data-filter='today'")) 'Today filter still present'
+$dailyReport = Get-Content -Raw "$root/reports/$($period.stamp)-tools.html"
+Assert (-not $dailyReport.Contains('class="today-band"')) 'Today section still present'
 'PASS: self-intro filtering, exact title/body, URL extraction, unique Issues, RSS XML, default list'
